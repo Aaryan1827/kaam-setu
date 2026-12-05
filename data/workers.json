@@ -1,0 +1,401 @@
+[
+  {
+    "id": "KS-0001",
+    "name": "Rameshwar Kumawat",
+    "trade": "Mason",
+    "skills": ["Marble & Vitrified Tiling", "Waterproof Plastering", "Brick Masonry", "Bathroom Remodeling"],
+    "experienceYears": 14,
+    "city": "Jaipur",
+    "area": "Vaishali Nagar",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98290 11204",
+    "bio": "Master mason with 14 years across Jaipur homes and villas. Known for laser-leveled flooring, zero-seepage bathroom waterproofing, and clean stone cladding.",
+    "photo": "/avatars/ks-0001.svg",
+    "dailyRate": "₹950 / day",
+    "projects": [
+      {
+        "id": "PRJ-101",
+        "title": "Living Room Italian Tile & Skirting",
+        "category": "Tiling & Flooring",
+        "description": "Replaced uneven cement floor with 4x2 vitrified tiles using spacer leveling and epoxy grouting.",
+        "beforeImg": "/portfolio/mason-wall-before.svg",
+        "afterImg": "/portfolio/mason-wall-after.svg",
+        "date": "2026-09-18"
+      },
+      {
+        "id": "PRJ-102",
+        "title": "Terrace Damp-Proofing & Parapet",
+        "category": "Waterproofing",
+        "description": "Chipped damaged plaster, applied two-coat chemical waterproofing, and finished with smooth slope screed.",
+        "beforeImg": "/portfolio/mason-wall-before.svg",
+        "afterImg": "/portfolio/mason-wall-after.svg",
+        "date": "2026-07-04"
+      }
+    ]
+  },
+  {
+    "id": "KS-0002",
+    "name": "Arvind Sharma",
+    "trade": "Electrician",
+    "skills": ["MCB Distribution Panels", "Inverter & UPS Wiring", "Concealed Conduit", "Smart Switchboards"],
+    "experienceYears": 9,
+    "city": "Delhi NCR",
+    "area": "Indirapuram",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98114 23890",
+    "bio": "Licensed residential and commercial electrician specializing in safe earthing, neat MCB load balancing, and fault diagnostics for apartments and shops.",
+    "photo": "/avatars/ks-0002.svg",
+    "dailyRate": "₹850 / day",
+    "projects": [
+      {
+        "id": "PRJ-103",
+        "title": "3BHK Full MCB Board & Surge Protection",
+        "category": "Panel Upgrade",
+        "description": "Rewired tangled distribution box into labeled 12-way RCCB + MCB board with proper copper earthing.",
+        "beforeImg": "/portfolio/electrician-panel-before.svg",
+        "afterImg": "/portfolio/electrician-panel-after.svg",
+        "date": "2026-10-12"
+      }
+    ]
+  },
+  {
+    "id": "KS-0003",
+    "name": "Mahesh Verma",
+    "trade": "Plumber",
+    "skills": ["CPVC & UPVC Piping", "Concealed Cisterns", "Solar Heater Line", "Leak Detection"],
+    "experienceYears": 11,
+    "city": "Pune",
+    "area": "Kothrud",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 97650 44123",
+    "bio": "Experienced plumber handling full bathroom pipelines, pressure pump setups, and concealed diverter installations without breaking extra tiles.",
+    "photo": "/avatars/ks-0003.svg",
+    "dailyRate": "₹800 / day",
+    "projects": [
+      {
+        "id": "PRJ-104",
+        "title": "Master Bath CPVC Conversion & Diverter",
+        "category": "Bathroom Plumbing",
+        "description": "Replaced corroded GI pipes with insulated CPVC lines and fitted wall-hung vanity mixer.",
+        "beforeImg": "/portfolio/plumber-bath-before.svg",
+        "afterImg": "/portfolio/plumber-bath-after.svg",
+        "date": "2026-08-29"
+      }
+    ]
+  },
+  {
+    "id": "KS-0004",
+    "name": "Suresh Prajapati",
+    "trade": "Carpenter",
+    "skills": ["Modular Kitchens", "Sliding Wardrobes", "Teak Door Frames", "Hinge & Channel Repair"],
+    "experienceYears": 16,
+    "city": "Ahmedabad",
+    "area": "Satellite",
+    "availability": "Busy",
+    "verified": true,
+    "phone": "+91 98251 77432",
+    "bio": "Precision woodworker crafting durable BWP plywood kitchens, soft-close wardrobes, and custom pooja mandirs with clean laminate edge-banding.",
+    "photo": "/avatars/ks-0004.svg",
+    "dailyRate": "₹1,000 / day",
+    "projects": [
+      {
+        "id": "PRJ-105",
+        "title": "L-Shaped BWP Modular Kitchen",
+        "category": "Modular Kitchen",
+        "description": "Built marine-ply base cabinets, tandem drawers, and matte acrylic upper shutters in 10 days.",
+        "beforeImg": "/portfolio/carpenter-kitchen-before.svg",
+        "afterImg": "/portfolio/carpenter-kitchen-after.svg",
+        "date": "2026-10-03"
+      }
+    ]
+  },
+  {
+    "id": "KS-0005",
+    "name": "Imran Khan",
+    "trade": "Painter",
+    "skills": ["Putty & Primer", "Texture Accent Walls", "Waterproof Exterior Coat", "Wood Polish"],
+    "experienceYears": 8,
+    "city": "Lucknow",
+    "area": "Gomti Nagar",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 94150 66219",
+    "bio": "Detail-oriented painter delivering dust-free sanding, smooth Birla putty leveling, and washable Royale finishes for homes and clinics.",
+    "photo": "/avatars/ks-0005.svg",
+    "dailyRate": "₹750 / day",
+    "projects": [
+      {
+        "id": "PRJ-106",
+        "title": "2BHK Damp Treatment & Pastel Repaint",
+        "category": "Interior Painting",
+        "description": "Scraped flaking damp patches, applied damp-block primer, two coats of putty, and washable emulsion.",
+        "beforeImg": "/portfolio/painter-room-before.svg",
+        "afterImg": "/portfolio/painter-room-after.svg",
+        "date": "2026-09-25"
+      }
+    ]
+  },
+  {
+    "id": "KS-0006",
+    "name": "Rajeshwar Gowda",
+    "trade": "Welder",
+    "skills": ["MS Safety Grills", "Sliding Main Gates", "SS Staircase Railings", "Shed Fabrication"],
+    "experienceYears": 12,
+    "city": "Bengaluru",
+    "area": "Jayanagar",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98450 55312",
+    "bio": "Fabrication and arc/MIG welding specialist making rust-primed balcony grills, terrace pergolas, and heavy-duty sliding gates.",
+    "photo": "/avatars/ks-0006.svg",
+    "dailyRate": "₹950 / day",
+    "projects": [
+      {
+        "id": "PRJ-107",
+        "title": "Custom Laser-Cut Steel Entry Gate",
+        "category": "Gate Fabrication",
+        "description": "Replaced rusted swing gate with heavy-gauge MS frame, red-oxide primer, and satin black coat.",
+        "beforeImg": "/portfolio/welder-gate-before.svg",
+        "afterImg": "/portfolio/welder-gate-after.svg",
+        "date": "2026-10-21"
+      }
+    ]
+  },
+  {
+    "id": "KS-0007",
+    "name": "Dinesh Kumar",
+    "trade": "Electrician",
+    "skills": ["False Ceiling Lighting", "AC Power Lines", "Earthing Pit", "CCTV Cabling"],
+    "experienceYears": 7,
+    "city": "Jaipur",
+    "area": "Malviya Nagar",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 99280 34118",
+    "bio": "Quick-response residential electrician skilled in profile LED strip work, heavy appliance dedicated lines, and inverter backup setups.",
+    "photo": "/avatars/ks-0007.svg",
+    "dailyRate": "₹800 / day",
+    "projects": [
+      {
+        "id": "PRJ-108",
+        "title": "Shopfront Distribution & LED Track Setup",
+        "category": "Commercial Wiring",
+        "description": "Installed 3-phase isolator, balanced lighting circuits, and surge-protected POS sockets.",
+        "beforeImg": "/portfolio/electrician-panel-before.svg",
+        "afterImg": "/portfolio/electrician-panel-after.svg",
+        "date": "2026-08-11"
+      }
+    ]
+  },
+  {
+    "id": "KS-0008",
+    "name": "Nitin Patil",
+    "trade": "Mason",
+    "skills": ["Granite Kitchen Platform", "Interlocking Pavers", "Boundary Wall", "Plaster Repair"],
+    "experienceYears": 10,
+    "city": "Pune",
+    "area": "Wakad",
+    "availability": "Available Soon",
+    "verified": true,
+    "phone": "+91 98223 19045",
+    "bio": "Reliable civil mason experienced in granite kitchen counters, society boundary repairs, and neat exterior cement plastering.",
+    "photo": "/avatars/ks-0008.svg",
+    "dailyRate": "₹900 / day",
+    "projects": [
+      {
+        "id": "PRJ-109",
+        "title": "Utility Balcony Tiling & Wall Plaster",
+        "category": "Civil Renovation",
+        "description": "Re-plastered weathered utility wall and laid anti-skid ceramic tiles with neat drain slope.",
+        "beforeImg": "/portfolio/mason-wall-before.svg",
+        "afterImg": "/portfolio/mason-wall-after.svg",
+        "date": "2026-09-02"
+      }
+    ]
+  },
+  {
+    "id": "KS-0009",
+    "name": "Harpreet Singh",
+    "trade": "Carpenter",
+    "skills": ["Office Workstations", "TV Unit Panels", "Wooden Flooring", "Door Lock Fitting"],
+    "experienceYears": 13,
+    "city": "Delhi NCR",
+    "area": "Dwarka",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98103 88421",
+    "bio": "Custom furniture carpenter delivering crisp fluted-panel TV walls, ergonomic study desks, and smart digital door lock installations.",
+    "photo": "/avatars/ks-0009.svg",
+    "dailyRate": "₹950 / day",
+    "projects": [
+      {
+        "id": "PRJ-110",
+        "title": "Compact Pantry & Tall Storage Unit",
+        "category": "Cabinetry",
+        "description": "Designed floor-to-ceiling pantry unit with pull-out wire baskets and soft-close hinges.",
+        "beforeImg": "/portfolio/carpenter-kitchen-before.svg",
+        "afterImg": "/portfolio/carpenter-kitchen-after.svg",
+        "date": "2026-10-14"
+      }
+    ]
+  },
+  {
+    "id": "KS-0010",
+    "name": "Vinod Tiwari",
+    "trade": "Plumber",
+    "skills": ["Overhead Tank Cleaning & Piping", "Motor Pump Installation", "RO & Geyser Fitting", "Drain Unblocking"],
+    "experienceYears": 6,
+    "city": "Lucknow",
+    "area": "Aliganj",
+    "availability": "Available",
+    "verified": false,
+    "phone": "+91 99350 42107",
+    "bio": "Fast-turnaround plumber for apartment maintenance, booster pump alignment, and leak-free bathroom sanitaryware replacement.",
+    "photo": "/avatars/ks-0010.svg",
+    "dailyRate": "₹700 / day",
+    "projects": [
+      {
+        "id": "PRJ-111",
+        "title": "Guest Washroom Basin & Mixer Upgrade",
+        "category": "Sanitary Fitting",
+        "description": "Replaced old leaking angle valves, fitted ceramic table-top basin, and sealed joints cleanly.",
+        "beforeImg": "/portfolio/plumber-bath-before.svg",
+        "afterImg": "/portfolio/plumber-bath-after.svg",
+        "date": "2026-09-10"
+      }
+    ]
+  },
+  {
+    "id": "KS-0011",
+    "name": "Anil Yadav",
+    "trade": "Painter",
+    "skills": ["Exterior Apex Coating", "Stencil Wall Art", "PU Wood Polish", "Crack Filling"],
+    "experienceYears": 11,
+    "city": "Bengaluru",
+    "area": "Indiranagar",
+    "availability": "Busy",
+    "verified": true,
+    "phone": "+91 97401 61290",
+    "bio": "Interior & exterior painting contractor known for clean masking tape edges, zero floor splatters, and weatherproof terrace wall coatings.",
+    "photo": "/avatars/ks-0011.svg",
+    "dailyRate": "₹850 / day",
+    "projects": [
+      {
+        "id": "PRJ-112",
+        "title": "Cafe Interior Matte Finish & Feature Wall",
+        "category": "Commercial Painting",
+        "description": "Completed full two-coat matte finish and geometric feature wall over a weekend.",
+        "beforeImg": "/portfolio/painter-room-before.svg",
+        "afterImg": "/portfolio/painter-room-after.svg",
+        "date": "2026-10-08"
+      }
+    ]
+  },
+  {
+    "id": "KS-0012",
+    "name": "Prakash Makwana",
+    "trade": "Welder",
+    "skills": ["Window Grills", "Rolling Shutter Repair", "Roof Truss Welding", "Balcony Railing"],
+    "experienceYears": 15,
+    "city": "Ahmedabad",
+    "area": "Navrangpura",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98982 31076",
+    "bio": "Veteran metal fabricator building child-safe invisible-bracket window grills, terrace shed trusses, and smooth-gliding shop shutters.",
+    "photo": "/avatars/ks-0012.svg",
+    "dailyRate": "₹900 / day",
+    "projects": [
+      {
+        "id": "PRJ-113",
+        "title": "Duplex Balcony Safety Grill & Handrail",
+        "category": "Safety Grills",
+        "description": "Fabricated and anchored 12mm solid square-bar safety grill with epoxy anti-rust finish.",
+        "beforeImg": "/portfolio/welder-gate-before.svg",
+        "afterImg": "/portfolio/welder-gate-after.svg",
+        "date": "2026-08-22"
+      }
+    ]
+  },
+  {
+    "id": "KS-0013",
+    "name": "Babu Khan",
+    "trade": "Mason",
+    "skills": ["Kota Stone Flooring", "Brick Partition", "Compound Wall", "Tile Grouting"],
+    "experienceYears": 18,
+    "city": "Lucknow",
+    "area": "Hazratganj",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 94152 70834",
+    "bio": "18 years of structural masonry, Kota stone polishing prep, and heritage facade restoration across Lucknow.",
+    "photo": "/avatars/ks-0013.svg",
+    "dailyRate": "₹900 / day",
+    "projects": [
+      {
+        "id": "PRJ-114",
+        "title": "Courtyard Stone Paving & Drainage",
+        "category": "Flooring",
+        "description": "Laid leveled stone paving with concealed rainwater channel and epoxy joint sealing.",
+        "beforeImg": "/portfolio/mason-wall-before.svg",
+        "afterImg": "/portfolio/mason-wall-after.svg",
+        "date": "2026-07-19"
+      }
+    ]
+  },
+  {
+    "id": "KS-0014",
+    "name": "Sandeep Joshi",
+    "trade": "Electrician",
+    "skills": ["Home Automation Switches", "Three-Phase Balancing", "Fan & Chandelier Mount", "Fault Tracing"],
+    "experienceYears": 5,
+    "city": "Pune",
+    "area": "Baner",
+    "availability": "Available",
+    "verified": false,
+    "phone": "+91 98509 14562",
+    "bio": "Modern apartment electrician trained in Wi-Fi smart relays, BLDC fan setups, and neat concealed conduit troubleshooting.",
+    "photo": "/avatars/ks-0014.svg",
+    "dailyRate": "₹750 / day",
+    "projects": [
+      {
+        "id": "PRJ-115",
+        "title": "Smart Switchboard & Inverter Integration",
+        "category": "Smart Wiring",
+        "description": "Converted 4 rooms to smart touch switches with dedicated inverter backup circuit.",
+        "beforeImg": "/portfolio/electrician-panel-before.svg",
+        "afterImg": "/portfolio/electrician-panel-after.svg",
+        "date": "2026-10-18"
+      }
+    ]
+  },
+  {
+    "id": "KS-0015",
+    "name": "Gurdeep Rathore",
+    "trade": "Plumber",
+    "skills": ["Hydro-Pneumatic Pumps", "Kitchen Sink & Trap", "Bathroom Waterproofing Prep", "PPR Piping"],
+    "experienceYears": 9,
+    "city": "Bengaluru",
+    "area": "Whitefield",
+    "availability": "Available",
+    "verified": true,
+    "phone": "+91 98801 92347",
+    "bio": "Certified plumber serving East Bengaluru apartments for concealed leak fixes, hard-water filter lines, and modern shower panel installs.",
+    "photo": "/avatars/ks-0015.svg",
+    "dailyRate": "₹850 / day",
+    "projects": [
+      {
+        "id": "PRJ-116",
+        "title": "Utility Hard-Water Softener & Bath Line",
+        "category": "Piping & Filtration",
+        "description": "Plumbed whole-home softener bypass loop with pressure gauge and new rain-shower mixer.",
+        "beforeImg": "/portfolio/plumber-bath-before.svg",
+        "afterImg": "/portfolio/plumber-bath-after.svg",
+        "date": "2026-10-27"
+      }
+    ]
+  }
+]
