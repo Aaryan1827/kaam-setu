@@ -6,7 +6,7 @@ import { ArrowRight, MapPin, Star } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { getTradeMeta } from '@/data/trades';
+import { getTradeLabel } from '@/data/trades';
 import { Card } from '@/components/ui/Card';
 import {
   AvailabilityBadge,
@@ -18,7 +18,7 @@ import { TradeIcon } from '@/components/TradeIcon';
 export function WorkerCard({ worker }: { worker: Worker }) {
   const { language, reviews } = useStore();
   const copy = tCopy(language);
-  const tradeMeta = getTradeMeta(worker.trade);
+  const tradeLabel = getTradeLabel(worker.trade, language);
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
     workerReviews.length > 0
@@ -53,15 +53,13 @@ export function WorkerCard({ worker }: { worker: Worker }) {
                 </span>
               </div>
 
-              <h3 className="mt-1.5 truncate text-lg font-bold text-slate-900">
+              <h3 className="mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-slate-900">
                 {worker.name}
               </h3>
 
               <div className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-blue-600">
-                <TradeIcon trade={worker.trade} className="h-4 w-4" />
-                <span>
-                  {language === 'hi' ? tradeMeta.labelHi : tradeMeta.labelEn}
-                </span>
+                <TradeIcon trade={worker.trade} className="h-4 w-4 shrink-0" />
+                <span>{tradeLabel}</span>
                 <span className="text-slate-300">•</span>
                 <span className="text-slate-500">
                   {worker.experienceYears} {copy.workerCard.yearsExp}
@@ -86,8 +84,8 @@ export function WorkerCard({ worker }: { worker: Worker }) {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <div className="flex items-center gap-2">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+          <div className="flex min-w-0 items-center gap-2">
             <AvailabilityBadge
               availability={worker.availability}
               labels={{
@@ -96,13 +94,13 @@ export function WorkerCard({ worker }: { worker: Worker }) {
                 soon: copy.workerCard.soon,
               }}
             />
-            <span className="hidden items-center gap-1 text-xs text-slate-500 sm:inline-flex">
-              <MapPin className="h-3.5 w-3.5 text-slate-400" />
-              {worker.city}
+            <span className="hidden min-w-0 items-center gap-1 truncate text-xs text-slate-500 sm:inline-flex">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <span className="truncate">{worker.city}</span>
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600">
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-600">
             {copy.workerCard.viewProfile}
             <ArrowRight className="h-3.5 w-3.5" />
           </span>

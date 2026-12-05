@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { CITIES, TRADES } from '@/data/trades';
+import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
 import { Card } from '@/components/ui/Card';
 import { PillButton, PrimaryButton } from '@/components/ui/Button';
 import {
@@ -84,7 +84,7 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
                 {[
                   {
-                    value: `${workers.filter((w) => w.verified).length}+`,
+                    value: `${workers.length}`,
                     label: copy.stats.workers,
                   },
                   { value: `${TRADES.length}`, label: copy.stats.trades },
@@ -128,7 +128,7 @@ export default function HomePage() {
                           {spotlight.name}
                         </p>
                         <p className="text-xs text-slate-500">
-                          {spotlight.trade} · {spotlight.area}, {spotlight.city}
+                          {getTradeLabel(spotlight.trade, language)} · {spotlight.area}, {spotlight.city}
                         </p>
                       </div>
                     </div>
@@ -238,38 +238,20 @@ export default function HomePage() {
             {
               icon: IdCard,
               step: '01',
-              title:
-                language === 'hi'
-                  ? 'डिजिटल वर्कर आईडी और QR कार्ड'
-                  : 'Digital Worker ID & QR Card',
-              desc:
-                language === 'hi'
-                  ? 'हर कारीगर को KS-0001 जैसा यूनिक कोड और प्रिंट होने वाला QR पहचान कार्ड मिलता है।'
-                  : 'Every worker receives a unique KS-series ID and printable QR card linked to their verified profile.',
+              title: copy.sections.howSteps[0].title,
+              desc: copy.sections.howSteps[0].desc,
             },
             {
               icon: ShieldCheck,
               step: '02',
-              title:
-                language === 'hi'
-                  ? 'पहले और बाद के काम का सबूत'
-                  : 'Before & After Proof of Work',
-              desc:
-                language === 'hi'
-                  ? 'असली काम की तुलना दिखाएं और ग्राहक समीक्षाओं से तुरंत भरोसा जीतें।'
-                  : 'Showcase interactive before-and-after project sliders and authentic customer reviews.',
+              title: copy.sections.howSteps[1].title,
+              desc: copy.sections.howSteps[1].desc,
             },
             {
               icon: CheckCircle2,
               step: '03',
-              title:
-                language === 'hi'
-                  ? 'सीधा संपर्क, बिना बिचौलिए'
-                  : 'Direct Local Jobs, Zero Middlemen',
-              desc:
-                language === 'hi'
-                  ? 'ग्राहक काम पोस्ट करें या कारीगरों को सीधे कॉल करें; कारीगर एक टैप में आवेदन करें।'
-                  : 'Customers post local jobs or call workers directly; workers apply in one tap using their Worker ID.',
+              title: copy.sections.howSteps[2].title,
+              desc: copy.sections.howSteps[2].desc,
             },
           ].map((item) => {
             const Icon = item.icon;

@@ -2,13 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { TRADES } from '@/data/trades';
+import { TRADES, getTradeLabel, getTradeTagline } from '@/data/trades';
+import { tCopy } from '@/data/i18n';
 import { useStore } from '@/lib/store';
 import { Card } from '@/components/ui/Card';
 import { TradeIcon } from '@/components/TradeIcon';
 
 export function TradeGrid() {
   const { language, workers } = useStore();
+  const copy = tCopy(language);
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
@@ -27,13 +29,13 @@ export function TradeGrid() {
               </div>
               <div className="mt-4">
                 <p className="text-base font-bold text-slate-900">
-                  {language === 'hi' ? trade.labelHi : trade.labelEn}
+                  {getTradeLabel(trade.id, language)}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  {language === 'hi' ? trade.taglineHi : trade.taglineEn}
+                  {getTradeTagline(trade.id, language)}
                 </p>
                 <p className="mt-2 text-xs font-semibold text-blue-600">
-                  {count} {language === 'hi' ? 'कारीगर' : 'workers'}
+                  {count} {copy.nav.workers.toLowerCase()}
                 </p>
               </div>
             </Card>

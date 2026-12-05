@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { IdCard, Search, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { CITIES, TRADES } from '@/data/trades';
+import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -62,7 +62,7 @@ function WorkersDirectoryInner() {
     <div className="min-h-screen bg-slate-50">
       <PageHeader
         title={copy.nav.workers}
-        subtitle={`${filteredWorkers.length} ${language === 'hi' ? 'कारीगर उपलब्ध' : 'skilled profiles found'}`}
+        subtitle={`${filteredWorkers.length} ${copy.nav.workers.toLowerCase()}`}
         backHref="/"
         rightAction={
           <IconSquareButton href="/onboard" label={copy.nav.onboard}>
@@ -109,7 +109,7 @@ function WorkersDirectoryInner() {
                 selected={selectedTrade === t.id}
                 onClick={() => setSelectedTrade(t.id)}
               >
-                {language === 'hi' ? t.labelHi : t.labelEn}
+                {getTradeLabel(t.id, language)}
               </Chip>
             ))}
           </div>

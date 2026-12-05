@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { getTradeMeta } from '@/data/trades';
+import { getTradeLabel } from '@/data/trades';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { IconSquareButton, PrimaryButton } from '@/components/ui/Button';
@@ -61,7 +61,7 @@ function WorkerProfileInner({
     );
   }
 
-  const tradeMeta = getTradeMeta(worker.trade);
+  const tradeLabel = getTradeLabel(worker.trade, language);
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
     workerReviews.length > 0
@@ -91,7 +91,7 @@ function WorkerProfileInner({
     <div className="min-h-screen bg-slate-50">
       <PageHeader
         title={`${worker.name} · ${worker.id}`}
-        subtitle={`${language === 'hi' ? tradeMeta.labelHi : tradeMeta.labelEn} in ${worker.area}, ${worker.city}`}
+        subtitle={`${tradeLabel} · ${worker.area}, ${worker.city}`}
         backHref="/workers"
         rightAction={
           <IconSquareButton href="/jobs/new" label={copy.nav.postJob}>
@@ -132,9 +132,7 @@ function WorkerProfileInner({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-semibold text-blue-600">
                   <TradeIcon trade={worker.trade} className="h-4 w-4" />
-                  <span>
-                    {language === 'hi' ? tradeMeta.labelHi : tradeMeta.labelEn}
-                  </span>
+                  <span>{tradeLabel}</span>
                 </div>
                 <span className="flex items-center gap-1 text-sm text-slate-500">
                   <MapPin className="h-4 w-4 text-slate-400" />

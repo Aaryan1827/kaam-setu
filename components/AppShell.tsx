@@ -82,28 +82,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               role="group"
               aria-label="Language switcher"
             >
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                  language === 'en'
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('hi')}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                  language === 'hi'
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                हिन्दी
-              </button>
+              {(
+                [
+                  { code: 'en', label: 'EN' },
+                  { code: 'hi', label: 'हिन्दी' },
+                  { code: 'mr', label: 'मराठी' },
+                ] as const
+              ).map((langOption) => (
+                <button
+                  key={langOption.code}
+                  type="button"
+                  onClick={() => setLanguage(langOption.code)}
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
+                    language === langOption.code
+                      ? 'bg-white text-blue-600 shadow-sm'
+                      : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  {langOption.label}
+                </button>
+              ))}
             </div>
 
             <button

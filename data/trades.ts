@@ -1,11 +1,13 @@
-import type { Trade } from '@/types';
+import type { Language, Trade } from '@/types';
 
 export interface TradeMeta {
   id: Trade;
   labelEn: string;
   labelHi: string;
+  labelMr: string;
   taglineEn: string;
   taglineHi: string;
+  taglineMr: string;
   accentBg: string;
   accentText: string;
   defaultPortfolio: { beforeImg: string; afterImg: string };
@@ -26,8 +28,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Mason',
     labelEn: 'Mason',
     labelHi: 'राजमिस्त्री',
+    labelMr: 'गवंडी',
     taglineEn: 'Tiling, plastering & civil work',
     taglineHi: 'टाइलिंग, प्लास्टर और निर्माण कार्य',
+    taglineMr: 'टायलिंग, प्लास्टर आणि बांधकाम',
     accentBg: 'bg-sky-50',
     accentText: 'text-blue-600',
     defaultPortfolio: {
@@ -40,8 +44,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Electrician',
     labelEn: 'Electrician',
     labelHi: 'बिजली मिस्त्री',
+    labelMr: 'इलेक्ट्रिशियन',
     taglineEn: 'Wiring, MCB panels & lighting',
     taglineHi: 'वायरिंग, एमसीबी पैनल और लाइटिंग',
+    taglineMr: 'वायरिंग, एमसीबी पॅनेल आणि लाइटिंग',
     accentBg: 'bg-amber-50',
     accentText: 'text-amber-600',
     defaultPortfolio: {
@@ -54,8 +60,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Plumber',
     labelEn: 'Plumber',
     labelHi: 'नल मिस्त्री',
+    labelMr: 'प्लंबर',
     taglineEn: 'Piping, leak fixes & bath fittings',
     taglineHi: 'पाइपिंग, लीकेज और बाथरूम फिटिंग',
+    taglineMr: 'पायपिंग, गळती दुरुस्ती आणि बाथरूम फिटिंग',
     accentBg: 'bg-cyan-50',
     accentText: 'text-cyan-600',
     defaultPortfolio: {
@@ -68,8 +76,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Carpenter',
     labelEn: 'Carpenter',
     labelHi: 'बढ़ई',
+    labelMr: 'सुतार',
     taglineEn: 'Modular kitchens, doors & furniture',
     taglineHi: 'मॉड्यूलर किचन, दरवाजे और फर्नीचर',
+    taglineMr: 'मॉड्यूलर किचन, दरवाजे आणि फर्निचर',
     accentBg: 'bg-orange-50',
     accentText: 'text-orange-600',
     defaultPortfolio: {
@@ -82,8 +92,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Painter',
     labelEn: 'Painter',
     labelHi: 'रंगसाज़',
+    labelMr: 'पेंटर',
     taglineEn: 'Putty, emulsion & damp proofing',
     taglineHi: 'पुट्टी, पेंट और सीलन उपचार',
+    taglineMr: 'पुट्टी, रंगकाम आणि ओल प्रतिबंधक कोट',
     accentBg: 'bg-indigo-50',
     accentText: 'text-indigo-600',
     defaultPortfolio: {
@@ -96,8 +108,10 @@ export const TRADES: TradeMeta[] = [
     id: 'Welder',
     labelEn: 'Welder',
     labelHi: 'वेल्डर',
+    labelMr: 'वेल्डर',
     taglineEn: 'Gates, safety grills & steel work',
     taglineHi: 'गेट, सेफ्टी ग्रिल और स्टील कार्य',
+    taglineMr: 'गेट, सेफ्टी ग्रिल आणि स्टील काम',
     accentBg: 'bg-emerald-50',
     accentText: 'text-emerald-600',
     defaultPortfolio: {
@@ -110,4 +124,18 @@ export const TRADES: TradeMeta[] = [
 
 export function getTradeMeta(trade: Trade): TradeMeta {
   return TRADES.find((t) => t.id === trade) ?? TRADES[0];
+}
+
+export function getTradeLabel(trade: Trade, language: Language): string {
+  const meta = getTradeMeta(trade);
+  if (language === 'mr') return meta.labelMr;
+  if (language === 'hi') return meta.labelHi;
+  return meta.labelEn;
+}
+
+export function getTradeTagline(trade: Trade, language: Language): string {
+  const meta = getTradeMeta(trade);
+  if (language === 'mr') return meta.taglineMr;
+  if (language === 'hi') return meta.taglineHi;
+  return meta.taglineEn;
 }

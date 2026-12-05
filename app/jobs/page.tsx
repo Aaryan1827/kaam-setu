@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { CITIES, TRADES, getTradeMeta } from '@/data/trades';
+import { CITIES, TRADES, getTradeLabel, getTradeMeta } from '@/data/trades';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -117,7 +117,7 @@ export default function JobsPage() {
                 selected={selectedTrade === t.id}
                 onClick={() => setSelectedTrade(t.id)}
               >
-                {language === 'hi' ? t.labelHi : t.labelEn}
+                {getTradeLabel(t.id, language)}
               </Chip>
             ))}
           </div>
@@ -160,9 +160,7 @@ export default function JobsPage() {
                       </span>
                       <div>
                         <span className="text-xs font-semibold text-blue-600">
-                          {language === 'hi'
-                            ? tradeMeta.labelHi
-                            : tradeMeta.labelEn}
+                          {getTradeLabel(job.trade, language)}
                         </span>
                         <p className="font-mono text-xs text-slate-400">
                           {job.id}

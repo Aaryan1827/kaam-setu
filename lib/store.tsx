@@ -57,7 +57,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (parsed.role === 'customer' || parsed.role === 'worker') {
           setRoleState(parsed.role);
         }
-        if (parsed.language === 'en' || parsed.language === 'hi') {
+        if (
+          parsed.language === 'en' ||
+          parsed.language === 'hi' ||
+          parsed.language === 'mr'
+        ) {
           setLanguageState(parsed.language);
         }
         if (typeof parsed.activeWorkerId === 'string' && parsed.activeWorkerId) {

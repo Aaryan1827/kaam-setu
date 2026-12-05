@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, IdCard, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
-import { CITIES, TRADES, getTradeMeta } from '@/data/trades';
+import { CITIES, TRADES, getTradeLabel, getTradeMeta } from '@/data/trades';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -197,13 +197,13 @@ export default function OnboardPage() {
                     >
                       <TradeIcon trade={t.id} className="h-5 w-5 shrink-0" />
                       <div>
-                        <p className="text-sm font-bold">{t.labelEn}</p>
+                        <p className="text-sm font-bold">{getTradeLabel(t.id, language)}</p>
                         <p
                           className={`text-xs ${
                             selected ? 'text-sky-100' : 'text-slate-500'
                           }`}
                         >
-                          {t.labelHi}
+                          {t.labelEn}
                         </p>
                       </div>
                     </button>

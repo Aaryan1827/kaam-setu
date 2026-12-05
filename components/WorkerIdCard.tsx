@@ -6,7 +6,7 @@ import { MapPin, Phone, Printer, Share2, Check } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { getTradeMeta } from '@/data/trades';
+import { getTradeLabel } from '@/data/trades';
 import { Card } from '@/components/ui/Card';
 import { PillButton } from '@/components/ui/Button';
 import {
@@ -18,7 +18,7 @@ import {
 export function WorkerIdCard({ worker }: { worker: Worker }) {
   const { language } = useStore();
   const copy = tCopy(language);
-  const tradeMeta = getTradeMeta(worker.trade);
+  const tradeLabel = getTradeLabel(worker.trade, language);
   const [origin, setOrigin] = useState('https://kaam-setu.in');
   const [copied, setCopied] = useState(false);
 
@@ -81,7 +81,7 @@ export function WorkerIdCard({ worker }: { worker: Worker }) {
                 {worker.name}
               </h2>
               <p className="text-sm font-semibold text-blue-600">
-                {language === 'hi' ? tradeMeta.labelHi : tradeMeta.labelEn} ·{' '}
+                {tradeLabel} ·{' '}
                 {worker.experienceYears} {copy.workerCard.yearsExp}
               </p>
               <div className="mt-2">

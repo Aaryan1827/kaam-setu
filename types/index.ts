@@ -10,7 +10,7 @@ export type Availability = 'Available' | 'Busy' | 'Available Soon';
 
 export type UserRole = 'customer' | 'worker';
 
-export type Language = 'en' | 'hi';
+export type Language = 'en' | 'hi' | 'mr';
 
 export interface Project {
   id: string;

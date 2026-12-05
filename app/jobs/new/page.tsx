@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Briefcase, Sparkles } from 'lucide-react';
 import { useStore } from '@/lib/store';
-import { CITIES, TRADES } from '@/data/trades';
+import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -88,7 +88,7 @@ export default function NewJobPage() {
                     onClick={() => setTrade(t.id)}
                   >
                     <TradeIcon trade={t.id} className="h-4 w-4" />
-                    {language === 'hi' ? t.labelHi : t.labelEn}
+                    {getTradeLabel(t.id, language)}
                   </Chip>
                 ))}
               </div>

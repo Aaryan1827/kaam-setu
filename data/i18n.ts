@@ -1,168 +1,29 @@
+import en from '@/locales/en.json';
+import hi from '@/locales/hi.json';
+import mr from '@/locales/mr.json';
 import type { Language } from '@/types';
 
-export const COPY = {
-  en: {
-    brand: 'KAAM-SETU',
-    tagline: 'Har Hunar Ki Pehchaan. Har Worker Ko Kaam.',
-    nav: {
-      home: 'Home',
-      workers: 'Workers',
-      jobs: 'Jobs',
-      dashboard: 'Dashboard',
-      onboard: 'Get Worker ID',
-      postJob: 'Post a Job',
-    },
-    role: {
-      customer: 'Customer',
-      worker: 'Worker',
-      switchHint: 'Viewing as',
-    },
-    hero: {
-      badge: 'Digital Identity for India’s Skilled Hands',
-      title: 'Verified Skilled Workers. Built on Real Proof of Work.',
-      subtitle:
-        'Every mason, electrician, plumber, carpenter, painter, and welder gets a scannable Kaam-Setu ID card, before-and-after portfolio, and direct access to local jobs.',
-      ctaFind: 'Find Skilled Workers',
-      ctaCreateId: 'Create Worker ID',
-      ctaPostJob: 'Post a Job',
-    },
-    stats: {
-      workers: 'Verified Profiles',
-      trades: 'Core Trades',
-      cities: 'Indian Cities',
-      jobs: 'Active Jobs',
-    },
-    sections: {
-      tradesTitle: 'Browse by Trade',
-      tradesSub: 'Tap any skill category to discover verified local experts',
-      featuredTitle: 'Top Rated Workers',
-      featuredSub: 'Direct phone contact, verified IDs, and real project proof',
-      howTitle: 'How Kaam-Setu Works',
-      viewAll: 'View all',
-    },
-    workerCard: {
-      verified: 'Verified',
-      available: 'Available',
-      busy: 'Busy',
-      soon: 'Available Soon',
-      yearsExp: 'yrs exp',
-      projects: 'projects',
-      viewProfile: 'View ID & Portfolio',
-    },
-    filters: {
-      searchPlaceholder: 'Search by name, skill, area, or KS-ID...',
-      allTrades: 'All Trades',
-      allCities: 'All Cities',
-      verifiedOnly: 'Verified Only',
-      availableOnly: 'Available Now',
-      reset: 'Reset filters',
-    },
-    profile: {
-      qrTitle: 'Digital Worker ID Card',
-      printCard: 'Print ID Card',
-      shareProfile: 'Copy Profile Link',
-      copied: 'Link copied!',
-      callWorker: 'Call Worker',
-      beforeAfter: 'Before & After Proof of Work',
-      dragSlider: 'Drag slider to compare before and after',
-      skills: 'Verified Skills',
-      reviews: 'Customer Reviews',
-      addReview: 'Leave a Review',
-      noProjects: 'No portfolio projects added yet.',
-    },
-    jobs: {
-      title: 'Local Job Board',
-      subtitle: 'Direct home and commercial work posted by verified customers',
-      postNew: 'Post a New Job',
-      applyNow: 'Apply with Worker ID',
-      applied: 'Applied',
-      applicants: 'applicants',
-      budget: 'Budget',
-      duration: 'Duration',
-    },
-  },
-  hi: {
-    brand: 'काम-सेतु',
-    tagline: 'हर हुनर की पहचान। हर वर्कर को काम।',
-    nav: {
-      home: 'होम',
-      workers: 'कारीगर',
-      jobs: 'काम',
-      dashboard: 'डैशबोर्ड',
-      onboard: 'आईडी बनाएं',
-      postJob: 'काम पोस्ट करें',
-    },
-    role: {
-      customer: 'ग्राहक',
-      worker: 'कारीगर',
-      switchHint: 'मोड',
-    },
-    hero: {
-      badge: 'भारत के कुशल कारीगरों की डिजिटल पहचान',
-      title: 'भरोसेमंद कारीगर। असली काम के सबूत के साथ।',
-      subtitle:
-        'हर राजमिस्त्री, बिजली मिस्त्री, प्लंबर, बढ़ई, पेंटर और वेल्डर को मिलता है स्कैन होने वाला काम-सेतु आईडी कार्ड, पहले-और-बाद का पोर्टफोलियो और सीधा स्थानीय काम।',
-      ctaFind: 'कारीगर खोजें',
-      ctaCreateId: 'वर्कर आईडी बनाएं',
-      ctaPostJob: 'काम पोस्ट करें',
-    },
-    stats: {
-      workers: 'सत्यापित प्रोफ़ाइल',
-      trades: 'मुख्य हुनर',
-      cities: 'भारतीय शहर',
-      jobs: 'सक्रिय काम',
-    },
-    sections: {
-      tradesTitle: 'हुनर के अनुसार चुनें',
-      tradesSub: 'अपने शहर के सत्यापित कारीगर देखने के लिए श्रेणी चुनें',
-      featuredTitle: 'प्रमुख कारीगर',
-      featuredSub: 'सीधा संपर्क, सत्यापित आईडी और असली प्रोजेक्ट फोटो',
-      howTitle: 'काम-सेतु कैसे काम करता है',
-      viewAll: 'सभी देखें',
-    },
-    workerCard: {
-      verified: 'सत्यापित',
-      available: 'उपलब्ध',
-      busy: 'व्यस्त',
-      soon: 'जल्द उपलब्ध',
-      yearsExp: 'साल अनुभव',
-      projects: 'प्रोजेक्ट',
-      viewProfile: 'आईडी और पोर्टफोलियो देखें',
-    },
-    filters: {
-      searchPlaceholder: 'नाम, हुनर, क्षेत्र या KS-ID से खोजें...',
-      allTrades: 'सभी हुनर',
-      allCities: 'सभी शहर',
-      verifiedOnly: 'केवल सत्यापित',
-      availableOnly: 'अभी उपलब्ध',
-      reset: 'फ़िल्टर रीसेट करें',
-    },
-    profile: {
-      qrTitle: 'डिजिटल वर्कर आईडी कार्ड',
-      printCard: 'आईडी कार्ड प्रिंट करें',
-      shareProfile: 'प्रोफ़ाइल लिंक कॉपी करें',
-      copied: 'लिंक कॉपी हो गया!',
-      callWorker: 'कॉल करें',
-      beforeAfter: 'पहले और बाद का काम',
-      dragSlider: 'तुलना करने के लिए स्लाइडर खींचें',
-      skills: 'प्रमुख कौशल',
-      reviews: 'ग्राहक समीक्षाएं',
-      addReview: 'समीक्षा लिखें',
-      noProjects: 'अभी कोई प्रोजेक्ट नहीं जोड़ा गया है।',
-    },
-    jobs: {
-      title: 'स्थानीय काम बोर्ड',
-      subtitle: 'ग्राहकों द्वारा पोस्ट किए गए सीधे घरेलू और व्यावसायिक काम',
-      postNew: 'नया काम पोस्ट करें',
-      applyNow: 'वर्कर आईडी से आवेदन करें',
-      applied: 'आवेदन किया गया',
-      applicants: 'आवेदक',
-      budget: 'बजट',
-      duration: 'अवधि',
-    },
-  },
-} as const;
+export type LocaleMessages = typeof en;
 
-export function tCopy(lang: Language) {
-  return COPY[lang];
+export const COPY: Record<Language, LocaleMessages> = {
+  en,
+  hi,
+  mr,
+};
+
+export function tCopy(lang: Language): LocaleMessages {
+  return COPY[lang] ?? COPY.en;
+}
+
+export function t(lang: Language, path: string): string {
+  const parts = path.split('.');
+  let current: unknown = COPY[lang] ?? COPY.en;
+  for (const part of parts) {
+    if (current && typeof current === 'object' && part in current) {
+      current = (current as Record<string, unknown>)[part];
+    } else {
+      return path;
+    }
+  }
+  return typeof current === 'string' ? current : path;
 }
