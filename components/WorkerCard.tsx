@@ -2,9 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bookmark, MapPin, Star } from 'lucide-react';
+import { ArrowRight, Bookmark, CheckSquare, MapPin, Square, Star } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useRole } from '@/lib/role-context';
+import { useCompare } from '@/lib/compare-context';
 import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
@@ -21,11 +22,13 @@ import { TradeIcon } from '@/components/TradeIcon';
 
 export function WorkerCard({ worker }: { worker: Worker }) {
   const { role } = useRole();
+  const { compareIds, toggleCompare } = useCompare();
   const { language, reviews, shortlistedWorkerIds, toggleShortlist } = useStore();
   const copy = tCopy(language);
   const tradeLabel = getTradeLabel(worker.trade, language);
   const isShortlisted = shortlistedWorkerIds.includes(worker.id);
   const canShortlist = can(role, 'shortlistWorker');
+  const isCompared = compareIds.includes(worker.id);
   const kaamScore = computeKaamScore(worker, reviews);
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
@@ -112,15 +115,39 @@ export function WorkerCard({ worker }: { worker: Worker }) {
             {worker.bio}
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {worker.skills.slice(0, 3).map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {worker.skills.slice(0, 3).map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+            {canShortlist && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggleCompare(worker.id, copy.compare.maxToast);
+                }}
+                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  isCompared
+                    ? 'border-blue-500 bg-sky-50 text-blue-700'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                }`}
               >
-                {skill}
-              </span>
-            ))}
+                {isCompared ? (
+                  <CheckSquare className="h-3.5 w-3.5 text-blue-600" />
+                ) : (
+                  <Square className="h-3.5 w-3.5 text-slate-400" />
+                )}
+                <span>{isCompared ? copy.compare.added : copy.compare.btn}</span>
+              </button>
+            )}
           </div>
         </div>
 

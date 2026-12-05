@@ -169,5 +169,34 @@
       "completeness": "Profile Completeness",
       "idVerified": "ID Verification"
     }
+  },
+  "compare": {
+    "btn": "Compare",
+    "added": "Comparing",
+    "maxToast": "You can compare up to 3 workers at a time.",
+    "barSelected": "selected",
+    "compareNow": "Compare now",
+    "clear": "Clear",
+    "pageTitle": "Compare Workers",
+    "pageSubtitle": "Side-by-side comparison of KaamScore, experience, and proof of work",
+    "emptyTitle": "Select at least 2 workers to compare",
+    "emptyDesc": "Browse workers and tap Compare on up to 3 profiles to see them side by side.",
+    "browseWorkers": "Browse Workers",
+    "customerOnly": "Compare workers is available in Customer mode only.",
+    "best": "Best",
+    "contact": "Contact",
+    "hire": "Hire",
+    "remove": "Remove",
+    "rows": {
+      "trade": "Trade",
+      "kaamScore": "KaamScore",
+      "verifiedJobs": "Verified Jobs",
+      "avgRating": "Avg Rating",
+      "experience": "Experience",
+      "city": "City",
+      "availability": "Availability",
+      "topSkills": "Top Skills",
+      "projects": "Portfolio Projects"
+    }
   }
 }

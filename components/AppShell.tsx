@@ -18,6 +18,7 @@ import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { RoleChooserModal } from '@/components/RoleChooserModal';
+import { CompareBar } from '@/components/CompareBar';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -180,6 +181,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1">{children}</main>
+
+      <CompareBar />
 
       {/* Desktop Footer */}
       <footer className="hidden border-t border-slate-200 bg-white py-6 md:block">

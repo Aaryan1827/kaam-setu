@@ -5,13 +5,16 @@ import Link from 'next/link';
 import {
   Bookmark,
   Calendar,
+  CheckSquare,
   MapPin,
   MessageSquarePlus,
   Phone,
   ShieldCheck,
+  Square,
   Star,
 } from 'lucide-react';
 import { useRole } from '@/lib/role-context';
+import { useCompare } from '@/lib/compare-context';
 import { can, canEditProfile } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
@@ -32,6 +35,7 @@ function WorkerProfileInner({
 }) {
   const { id } = use(params);
   const { role, currentWorkerId } = useRole();
+  const { compareIds, toggleCompare } = useCompare();
   const {
     workers,
     reviews,
@@ -88,6 +92,7 @@ function WorkerProfileInner({
   const isOwner = canEditProfile(role, currentWorkerId, worker.id);
   const canShortlist = can(role, 'shortlistWorker');
   const isShortlisted = shortlistedWorkerIds.includes(worker.id);
+  const isCompared = compareIds.includes(worker.id);
   const canPost = can(role, 'postJob');
   const isCustomer = can(role, 'leaveReview');
   const hiredByCustomer = hasHiredWorker(worker.id);
@@ -147,20 +152,36 @@ function WorkerProfileInner({
                 </PrimaryButton>
               </a>
               {canShortlist && (
-                <PillButton
-                  type="button"
-                  onClick={() => toggleShortlist(worker.id)}
-                  className="w-full justify-center"
-                >
-                  <Bookmark
-                    className={`h-4 w-4 ${
-                      isShortlisted ? 'fill-blue-600 text-blue-600' : 'text-blue-600'
+                <div className="grid grid-cols-2 gap-2.5">
+                  <PillButton
+                    type="button"
+                    onClick={() => toggleShortlist(worker.id)}
+                    className="w-full justify-center"
+                  >
+                    <Bookmark
+                      className={`h-4 w-4 ${
+                        isShortlisted ? 'fill-blue-600 text-blue-600' : 'text-blue-600'
+                      }`}
+                    />
+                    {isShortlisted
+                      ? copy.workerCard.shortlisted
+                      : copy.workerCard.shortlist}
+                  </PillButton>
+                  <PillButton
+                    type="button"
+                    onClick={() => toggleCompare(worker.id, copy.compare.maxToast)}
+                    className={`w-full justify-center ${
+                      isCompared ? 'border-blue-500 bg-sky-50 text-blue-700' : ''
                     }`}
-                  />
-                  {isShortlisted
-                    ? copy.workerCard.shortlisted
-                    : copy.workerCard.shortlist}
-                </PillButton>
+                  >
+                    {isCompared ? (
+                      <CheckSquare className="h-4 w-4 text-blue-600" />
+                    ) : (
+                      <Square className="h-4 w-4 text-slate-400" />
+                    )}
+                    {isCompared ? copy.compare.added : copy.compare.btn}
+                  </PillButton>
+                </div>
               )}
               <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm">
                 <span className="flex items-center gap-2 font-medium text-slate-700">

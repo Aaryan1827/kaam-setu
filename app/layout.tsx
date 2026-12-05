@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
 import { RoleProvider } from '@/lib/role-context';
+import { CompareProvider } from '@/lib/compare-context';
 import { StoreProvider } from '@/lib/store';
 import { AppShell } from '@/components/AppShell';
 
@@ -30,9 +31,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className="min-h-full bg-slate-50 font-sans text-slate-900">
         <RoleProvider>
-          <StoreProvider>
-            <AppShell>{children}</AppShell>
-          </StoreProvider>
+          <CompareProvider>
+            <StoreProvider>
+              <AppShell>{children}</AppShell>
+            </StoreProvider>
+          </CompareProvider>
         </RoleProvider>
       </body>
     </html>
