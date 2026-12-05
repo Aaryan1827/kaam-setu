@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, IdCard, Sparkles } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
+import { tCopy } from '@/data/i18n';
 import { CITIES, TRADES, getTradeLabel, getTradeMeta } from '@/data/trades';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -11,10 +13,14 @@ import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { PillButton, PrimaryButton } from '@/components/ui/Button';
 import { TradeIcon } from '@/components/TradeIcon';
+import { RoleGate } from '@/components/RoleGate';
+import Link from 'next/link';
 
-export default function OnboardPage() {
+function OnboardContent() {
   const router = useRouter();
+  const { currentWorkerId } = useRole();
   const { addWorker, workers, language } = useStore();
+  const copy = tCopy(language);
 
   const [name, setName] = useState('');
   const [trade, setTrade] = useState<Trade>('Mason');
@@ -115,8 +121,42 @@ export default function OnboardPage() {
       ],
     });
 
+    if (!created) return;
     router.push(`/worker/${created.id}`);
   };
+
+  if (currentWorkerId) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <PageHeader title={copy.nav.onboard} backHref="/dashboard" />
+        <div className="mx-auto max-w-xl px-4 py-12">
+          <Card className="space-y-4 p-8 text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-blue-600">
+              <IdCard className="h-6 w-6" />
+            </span>
+            <h2 className="text-xl font-bold text-slate-900">
+              {copy.onboard.alreadyOwnedTitle}
+            </h2>
+            <p className="text-sm text-slate-600">
+              {copy.onboard.alreadyOwnedDesc} ({currentWorkerId})
+            </p>
+            <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:justify-center">
+              <Link href={`/worker/${currentWorkerId}`}>
+                <PrimaryButton type="button">
+                  {copy.onboard.goToMyProfile}
+                </PrimaryButton>
+              </Link>
+              <Link href="/dashboard">
+                <PillButton type="button" className="w-full justify-center py-3.5">
+                  {copy.onboard.goToDashboard}
+                </PillButton>
+              </Link>
+            </div>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -353,5 +393,13 @@ export default function OnboardPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function OnboardPage() {
+  return (
+    <RoleGate allowedRole="worker" redirectTo="/dashboard">
+      <OnboardContent />
+    </RoleGate>
   );
 }

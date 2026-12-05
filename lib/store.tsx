@@ -4,40 +4,44 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import initialWorkers from '@/data/workers.json';
 import initialJobs from '@/data/jobs.json';
 import initialReviews from '@/data/reviews.json';
-import type { Job, Language, Project, Review, UserRole, Worker } from '@/types';
+import { useRole } from '@/lib/role-context';
+import { can, canEditProfile } from '@/lib/permissions';
+import type { Job, Language, Project, Review, Worker } from '@/types';
 
 interface StoreState {
   workers: Worker[];
   jobs: Job[];
   reviews: Review[];
-  role: UserRole;
   language: Language;
-  activeWorkerId: string;
   customerName: string;
+  shortlistedWorkerIds: string[];
   hydrated: boolean;
-  setRole: (role: UserRole) => void;
   setLanguage: (lang: Language) => void;
-  setActiveWorkerId: (id: string) => void;
-  addWorker: (worker: Omit<Worker, 'id'>) => Worker;
+  addWorker: (worker: Omit<Worker, 'id'>) => Worker | null;
   updateWorkerAvailability: (id: string, availability: Worker['availability']) => void;
+  updateWorkerBio: (id: string, bio: string) => void;
   addProjectToWorker: (workerId: string, project: Omit<Project, 'id'>) => void;
-  addJob: (job: Omit<Job, 'id' | 'applicants' | 'createdAt' | 'status'>) => Job;
+  addJob: (job: Omit<Job, 'id' | 'applicants' | 'acceptedWorkerIds' | 'isCustomerCreated' | 'createdAt' | 'status'>) => Job | null;
   applyToJob: (jobId: string, workerId: string) => void;
-  addReview: (review: Omit<Review, 'id' | 'date'>) => void;
+  acceptApplicant: (jobId: string, workerId: string) => void;
+  toggleShortlist: (workerId: string) => void;
+  hasHiredWorker: (workerId: string) => boolean;
+  addReview: (review: Omit<Review, 'id' | 'date'>) => boolean;
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'kaam-setu-state-v1';
+const STORAGE_KEY = 'kaam-setu-state-v2';
 
 const StoreContext = createContext<StoreState | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const { role, currentWorkerId, setCurrentWorkerId, resetRoleState } = useRole();
+
   const [workers, setWorkers] = useState<Worker[]>(initialWorkers as Worker[]);
   const [jobs, setJobs] = useState<Job[]>(initialJobs as Job[]);
   const [reviews, setReviews] = useState<Review[]>(initialReviews as Review[]);
-  const [role, setRoleState] = useState<UserRole>('customer');
   const [language, setLanguageState] = useState<Language>('en');
-  const [activeWorkerId, setActiveWorkerIdState] = useState<string>('KS-0001');
+  const [shortlistedWorkerIds, setShortlistedWorkerIds] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -54,9 +58,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (Array.isArray(parsed.reviews)) {
           setReviews(parsed.reviews);
         }
-        if (parsed.role === 'customer' || parsed.role === 'worker') {
-          setRoleState(parsed.role);
-        }
         if (
           parsed.language === 'en' ||
           parsed.language === 'hi' ||
@@ -64,8 +65,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         ) {
           setLanguageState(parsed.language);
         }
-        if (typeof parsed.activeWorkerId === 'string' && parsed.activeWorkerId) {
-          setActiveWorkerIdState(parsed.activeWorkerId);
+        if (Array.isArray(parsed.shortlistedWorkerIds)) {
+          setShortlistedWorkerIds(parsed.shortlistedWorkerIds);
         }
       }
     } catch {
@@ -84,37 +85,47 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           workers,
           jobs,
           reviews,
-          role,
           language,
-          activeWorkerId,
+          shortlistedWorkerIds,
         })
       );
     } catch {
       // Ignore storage quota errors
     }
-  }, [workers, jobs, reviews, role, language, activeWorkerId, hydrated]);
+  }, [workers, jobs, reviews, language, shortlistedWorkerIds, hydrated]);
 
-  const setRole = (nextRole: UserRole) => setRoleState(nextRole);
   const setLanguage = (nextLang: Language) => setLanguageState(nextLang);
-  const setActiveWorkerId = (id: string) => setActiveWorkerIdState(id);
 
-  const addWorker = (input: Omit<Worker, 'id'>): Worker => {
+  const addWorker = (input: Omit<Worker, 'id'>): Worker | null => {
+    if (!can(role, 'createWorkerProfile') || currentWorkerId) {
+      return null;
+    }
     const nextNum = workers.length + 1;
     const id = `KS-${String(nextNum).padStart(4, '0')}`;
     const newWorker: Worker = { ...input, id };
     setWorkers((prev) => [newWorker, ...prev]);
-    setActiveWorkerIdState(id);
-    setRoleState('worker');
+    setCurrentWorkerId(id);
     return newWorker;
   };
 
   const updateWorkerAvailability = (id: string, availability: Worker['availability']) => {
+    if (!canEditProfile(role, currentWorkerId, id)) return;
     setWorkers((prev) =>
       prev.map((w) => (w.id === id ? { ...w, availability } : w))
     );
   };
 
+  const updateWorkerBio = (id: string, bio: string) => {
+    if (!canEditProfile(role, currentWorkerId, id)) return;
+    setWorkers((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, bio } : w))
+    );
+  };
+
   const addProjectToWorker = (workerId: string, project: Omit<Project, 'id'>) => {
+    if (!can(role, 'addProject') || !canEditProfile(role, currentWorkerId, workerId)) {
+      return;
+    }
     const id = `PRJ-${Date.now().toString().slice(-4)}`;
     setWorkers((prev) =>
       prev.map((w) =>
@@ -125,12 +136,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const addJob = (input: Omit<Job, 'id' | 'applicants' | 'createdAt' | 'status'>): Job => {
+  const addJob = (
+    input: Omit<
+      Job,
+      'id' | 'applicants' | 'acceptedWorkerIds' | 'isCustomerCreated' | 'createdAt' | 'status'
+    >
+  ): Job | null => {
+    if (!can(role, 'postJob')) return null;
     const id = `JOB-${200 + jobs.length + 1}`;
     const newJob: Job = {
       ...input,
       id,
       applicants: [],
+      acceptedWorkerIds: [],
+      isCustomerCreated: true,
       createdAt: new Date().toISOString().slice(0, 10),
       status: 'Open',
     };
@@ -139,6 +158,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const applyToJob = (jobId: string, workerId: string) => {
+    if (!can(role, 'applyToJob') || !currentWorkerId || workerId !== currentWorkerId) {
+      return;
+    }
     setJobs((prev) =>
       prev.map((job) =>
         job.id === jobId && !job.applicants.includes(workerId)
@@ -148,21 +170,58 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const addReview = (input: Omit<Review, 'id' | 'date'>) => {
+  const acceptApplicant = (jobId: string, workerId: string) => {
+    if (!can(role, 'postJob')) return;
+    setJobs((prev) =>
+      prev.map((job) => {
+        if (job.id !== jobId) return job;
+        const accepted = job.acceptedWorkerIds ?? [];
+        if (accepted.includes(workerId)) return job;
+        return {
+          ...job,
+          acceptedWorkerIds: [...accepted, workerId],
+          status: 'In Progress',
+        };
+      })
+    );
+  };
+
+  const toggleShortlist = (workerId: string) => {
+    if (!can(role, 'shortlistWorker')) return;
+    setShortlistedWorkerIds((prev) =>
+      prev.includes(workerId)
+        ? prev.filter((id) => id !== workerId)
+        : [...prev, workerId]
+    );
+  };
+
+  const hasHiredWorker = (workerId: string): boolean => {
+    return jobs.some(
+      (job) =>
+        job.isCustomerCreated === true &&
+        (job.acceptedWorkerIds ?? []).includes(workerId)
+    );
+  };
+
+  const addReview = (input: Omit<Review, 'id' | 'date'>): boolean => {
+    if (!can(role, 'leaveReview') || !hasHiredWorker(input.workerId)) {
+      return false;
+    }
     const newReview: Review = {
       ...input,
       id: `REV-${Date.now().toString().slice(-5)}`,
       date: new Date().toISOString().slice(0, 10),
     };
     setReviews((prev) => [newReview, ...prev]);
+    return true;
   };
 
   const resetDemoData = () => {
     setWorkers(initialWorkers as Worker[]);
     setJobs(initialJobs as Job[]);
     setReviews(initialReviews as Review[]);
-    setRoleState('customer');
-    setActiveWorkerIdState('KS-0001');
+    setShortlistedWorkerIds([]);
+    resetRoleState();
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -176,19 +235,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         workers,
         jobs,
         reviews,
-        role,
         language,
-        activeWorkerId,
         customerName: 'Meera Nair',
+        shortlistedWorkerIds,
         hydrated,
-        setRole,
         setLanguage,
-        setActiveWorkerId,
         addWorker,
         updateWorkerAvailability,
+        updateWorkerBio,
         addProjectToWorker,
         addJob,
         applyToJob,
+        acceptApplicant,
+        toggleShortlist,
+        hasHiredWorker,
         addReview,
         resetDemoData,
       }}

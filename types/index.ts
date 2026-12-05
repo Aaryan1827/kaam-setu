@@ -50,6 +50,8 @@ export interface Job {
   description: string;
   postedBy: string;
   applicants: string[]; // Worker IDs
+  acceptedWorkerIds?: string[]; // Hired Worker IDs
+  isCustomerCreated?: boolean;
   createdAt?: string;
   status?: 'Open' | 'In Progress' | 'Completed';
 }

@@ -11,8 +11,9 @@ import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { PillButton, PrimaryButton } from '@/components/ui/Button';
 import { TradeIcon } from '@/components/TradeIcon';
+import { RoleGate } from '@/components/RoleGate';
 
-export default function NewJobPage() {
+function NewJobContent() {
   const router = useRouter();
   const { addJob, customerName, language } = useStore();
 
@@ -234,5 +235,13 @@ export default function NewJobPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function NewJobPage() {
+  return (
+    <RoleGate allowedRole="customer" redirectTo="/dashboard">
+      <NewJobContent />
+    </RoleGate>
   );
 }

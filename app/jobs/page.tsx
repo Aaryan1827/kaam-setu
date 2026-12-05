@@ -6,11 +6,14 @@ import {
   Briefcase,
   CheckCircle2,
   Clock,
+  IdCard,
   IndianRupee,
   MapPin,
   Plus,
   Users,
 } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
+import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { CITIES, TRADES, getTradeLabel, getTradeMeta } from '@/data/trades';
@@ -23,13 +26,12 @@ import { TradeIcon } from '@/components/TradeIcon';
 import { WorkerIdBadge } from '@/components/ui/Badges';
 
 export default function JobsPage() {
+  const { role, currentWorkerId } = useRole();
   const {
     jobs,
-    role,
-    setRole,
-    activeWorkerId,
     workers,
     applyToJob,
+    acceptApplicant,
     language,
   } = useStore();
   const copy = tCopy(language);
@@ -37,8 +39,12 @@ export default function JobsPage() {
   const [selectedTrade, setSelectedTrade] = useState<Trade | 'All'>('All');
   const [selectedCity, setSelectedCity] = useState<string>('All');
 
-  const activeWorker =
-    workers.find((w) => w.id === activeWorkerId) ?? workers[0];
+  const activeWorker = currentWorkerId
+    ? workers.find((w) => w.id === currentWorkerId) ?? null
+    : null;
+
+  const canPost = can(role, 'postJob');
+  const canApply = can(role, 'applyToJob');
 
   const filteredJobs = useMemo(() => {
     return jobs.filter((job) => {
@@ -55,50 +61,60 @@ export default function JobsPage() {
         subtitle={copy.jobs.subtitle}
         backHref="/"
         rightAction={
-          <IconSquareButton href="/jobs/new" label={copy.jobs.postNew}>
-            <Plus className="h-5 w-5 text-blue-600" />
-          </IconSquareButton>
+          canPost ? (
+            <IconSquareButton href="/jobs/new" label={copy.jobs.postNew}>
+              <Plus className="h-5 w-5 text-blue-600" />
+            </IconSquareButton>
+          ) : undefined
         }
       />
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {/* Top bar: Role banner + Post Job button */}
+        {/* Top bar */}
         <div className="mb-6 flex flex-col justify-between gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:p-5">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-blue-600">
               <Briefcase className="h-5 w-5" />
             </span>
             <div>
-              {role === 'worker' && activeWorker ? (
-                <p className="text-sm font-semibold text-slate-900">
-                  Applying as{' '}
-                  <span className="text-blue-600">
+              {canApply ? (
+                activeWorker ? (
+                  <p className="text-sm font-semibold text-slate-900">
                     {activeWorker.name} ({activeWorker.id})
-                  </span>
-                </p>
+                  </p>
+                ) : (
+                  <p className="text-sm font-semibold text-slate-900">
+                    {copy.jobs.workerCreateProfileFirst}
+                  </p>
+                )
               ) : (
                 <p className="text-sm font-semibold text-slate-900">
-                  Viewing as Customer — Switch to Worker mode to apply to jobs
+                  {copy.jobs.customerApplyDisabled}
                 </p>
               )}
               <p className="text-xs text-slate-500">
-                {filteredJobs.length} open opportunities across Indian cities
+                {filteredJobs.length} {copy.stats.jobs.toLowerCase()}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            {role === 'customer' ? (
-              <PillButton onClick={() => setRole('worker')}>
-                Switch to Worker
-              </PillButton>
-            ) : null}
-            <Link href="/jobs/new">
-              <PillButton variant="primary">
-                <Plus className="h-4 w-4" />
-                {copy.jobs.postNew}
-              </PillButton>
-            </Link>
+            {canApply && !activeWorker && (
+              <Link href="/onboard">
+                <PillButton variant="primary">
+                  <IdCard className="h-4 w-4" />
+                  {copy.nav.onboard}
+                </PillButton>
+              </Link>
+            )}
+            {canPost && (
+              <Link href="/jobs/new">
+                <PillButton variant="primary">
+                  <Plus className="h-4 w-4" />
+                  {copy.jobs.postNew}
+                </PillButton>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -147,6 +163,9 @@ export default function JobsPage() {
             const tradeMeta = getTradeMeta(job.trade);
             const hasApplied =
               activeWorker && job.applicants.includes(activeWorker.id);
+            const isHired =
+              activeWorker &&
+              (job.acceptedWorkerIds ?? []).includes(activeWorker.id);
 
             return (
               <Card key={job.id} interactive className="flex flex-col justify-between p-6">
@@ -208,37 +227,67 @@ export default function JobsPage() {
                   </div>
 
                   {job.applicants.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {job.applicants.map((wid) => (
-                        <Link key={wid} href={`/worker/${wid}`}>
-                          <WorkerIdBadge id={wid} />
-                        </Link>
-                      ))}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {job.applicants.map((wid) => {
+                        const accepted = (job.acceptedWorkerIds ?? []).includes(wid);
+                        return (
+                          <div key={wid} className="inline-flex items-center gap-1">
+                            <Link href={`/worker/${wid}`}>
+                              <WorkerIdBadge id={wid} />
+                            </Link>
+                            {canPost && job.isCustomerCreated && (
+                              accepted ? (
+                                <span className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-semibold text-[#16A34A]">
+                                  {copy.jobs.hired}
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => acceptApplicant(job.id, wid)}
+                                  className="rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 hover:bg-sky-100 cursor-pointer"
+                                >
+                                  {copy.jobs.acceptHire}
+                                </button>
+                              )
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
 
-                  {role === 'worker' && activeWorker ? (
-                    hasApplied ? (
-                      <div className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-50 py-3 text-sm font-semibold text-[#16A34A]">
-                        <CheckCircle2 className="h-4 w-4" />
-                        {copy.jobs.applied} ({activeWorker.id})
-                      </div>
+                  {canApply ? (
+                    activeWorker ? (
+                      isHired ? (
+                        <div className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-100 py-3 text-sm font-semibold text-[#16A34A]">
+                          <CheckCircle2 className="h-4 w-4" />
+                          {copy.jobs.hired} ({activeWorker.id})
+                        </div>
+                      ) : hasApplied ? (
+                        <div className="flex w-full items-center justify-center gap-2 rounded-2xl bg-green-50 py-3 text-sm font-semibold text-[#16A34A]">
+                          <CheckCircle2 className="h-4 w-4" />
+                          {copy.jobs.applied} ({activeWorker.id})
+                        </div>
+                      ) : (
+                        <PrimaryButton
+                          type="button"
+                          onClick={() => applyToJob(job.id, activeWorker.id)}
+                        >
+                          {copy.jobs.applyNow} ({activeWorker.id})
+                        </PrimaryButton>
+                      )
                     ) : (
-                      <PrimaryButton
-                        type="button"
-                        onClick={() => applyToJob(job.id, activeWorker.id)}
-                      >
-                        {copy.jobs.applyNow} ({activeWorker.id})
-                      </PrimaryButton>
+                      <Link href="/onboard" className="block">
+                        <PillButton variant="secondary" className="w-full justify-center">
+                          <IdCard className="h-4 w-4 text-blue-600" />
+                          {copy.nav.onboard}
+                        </PillButton>
+                      </Link>
                     )
                   ) : (
-                    <PillButton
-                      type="button"
-                      onClick={() => setRole('worker')}
-                      className="w-full justify-center"
-                    >
-                      Switch to Worker Mode to Apply
-                    </PillButton>
+                    <p className="rounded-2xl bg-slate-50 px-3 py-2.5 text-center text-xs text-slate-500">
+                      {copy.jobs.customerApplyDisabled}
+                    </p>
                   )}
                 </div>
               </Card>

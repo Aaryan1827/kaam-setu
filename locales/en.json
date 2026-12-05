@@ -7,12 +7,21 @@
     "jobs": "Jobs",
     "dashboard": "Dashboard",
     "onboard": "Get Worker ID",
+    "myProfile": "My Profile",
     "postJob": "Post a Job"
   },
   "role": {
     "customer": "Customer",
     "worker": "Worker",
-    "switchHint": "Viewing as"
+    "switchHint": "Demo mode",
+    "modalTitle": "Welcome to KAAM-SETU",
+    "modalSubtitle": "Choose how you want to use Kaam-Setu today. You can switch anytime using the Demo mode toggle.",
+    "iAmWorker": "I'm a Worker",
+    "iAmWorkerDesc": "Create your digital Worker ID, showcase before/after work, and apply to local jobs.",
+    "iNeedWorker": "I need a Worker",
+    "iNeedWorkerDesc": "Discover verified tradespeople, post jobs, shortlist talent, and hire directly.",
+    "workerOnlyToast": "Only Workers can create a Worker ID profile. Switched or redirected to Dashboard.",
+    "customerOnlyToast": "Only Customers can post a new job. Redirected to Dashboard."
   },
   "hero": {
     "badge": "Digital Identity for India’s Skilled Hands",
@@ -57,7 +66,9 @@
     "soon": "Available Soon",
     "yearsExp": "yrs exp",
     "projects": "projects",
-    "viewProfile": "View Profile"
+    "viewProfile": "View Profile",
+    "shortlist": "Shortlist",
+    "shortlisted": "Shortlisted"
   },
   "filters": {
     "searchPlaceholder": "Search by name, skill, area, or KS-ID...",
@@ -78,6 +89,10 @@
     "skills": "Verified Skills",
     "reviews": "Customer Reviews",
     "addReview": "Leave a Review",
+    "reviewCustomerOnly": "Only Customers can leave reviews. Switch to Customer mode to review workers you have hired.",
+    "reviewHireRequired": "You can leave a review after hiring this worker on one of your posted jobs.",
+    "ownProfileBadge": "Your Worker Profile",
+    "manageOwnProfile": "Manage in Dashboard",
     "noProjects": "No portfolio projects added yet."
   },
   "jobs": {
@@ -86,8 +101,36 @@
     "postNew": "Post a New Job",
     "applyNow": "Apply with Worker ID",
     "applied": "Applied",
+    "hired": "Hired",
+    "acceptHire": "Accept & Hire",
     "applicants": "applicants",
     "budget": "Budget",
-    "duration": "Duration"
+    "duration": "Duration",
+    "customerApplyDisabled": "Switch to Worker mode in the header to apply to jobs.",
+    "workerCreateProfileFirst": "Create your Worker ID profile first before applying to jobs."
+  },
+  "onboard": {
+    "alreadyOwnedTitle": "You Already Own a Worker Profile",
+    "alreadyOwnedDesc": "Each worker account can own one digital Kaam-Setu ID. Manage your existing profile or add projects from your dashboard.",
+    "goToMyProfile": "View My Profile",
+    "goToDashboard": "Open Worker Dashboard"
+  },
+  "dashboard": {
+    "workerTitle": "Worker Dashboard",
+    "customerTitle": "Customer Dashboard",
+    "subtitle": "Role-based workspace backed by local browser storage",
+    "completeness": "Profile Completeness",
+    "myApplications": "My Job Applications",
+    "noApplications": "You haven't applied to any jobs yet. Browse the job board to apply.",
+    "addProject": "Add Proof-of-Work Project",
+    "noWorkerYetTitle": "Create Your Digital Worker ID",
+    "noWorkerYetDesc": "You haven't created your Worker profile yet. Build one in under a minute to get your KS-ID, QR card, and apply to jobs.",
+    "loadDemoWorker": "Load Sample Worker (KS-0001)",
+    "myJobs": "My Posted Jobs",
+    "noJobsPosted": "You haven't posted any jobs yet. Post a job to receive applications from verified workers.",
+    "shortlistTitle": "Shortlisted Workers",
+    "noShortlist": "No workers shortlisted yet. Browse workers and tap Shortlist to save top matches.",
+    "applicantsLabel": "Applicants",
+    "acceptedLabel": "Accepted"
   }
 }

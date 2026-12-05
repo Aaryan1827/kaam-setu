@@ -3,6 +3,7 @@
 import React, { Suspense, use, useState } from 'react';
 import Link from 'next/link';
 import {
+  Bookmark,
   Calendar,
   MapPin,
   MessageSquarePlus,
@@ -10,12 +11,14 @@ import {
   ShieldCheck,
   Star,
 } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
+import { can, canEditProfile } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
-import { IconSquareButton, PrimaryButton } from '@/components/ui/Button';
+import { IconSquareButton, PillButton, PrimaryButton } from '@/components/ui/Button';
 import { WorkerIdCard } from '@/components/WorkerIdCard';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
 import { TradeIcon } from '@/components/TradeIcon';
@@ -26,7 +29,16 @@ function WorkerProfileInner({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const { workers, reviews, addReview, language } = useStore();
+  const { role, currentWorkerId } = useRole();
+  const {
+    workers,
+    reviews,
+    addReview,
+    hasHiredWorker,
+    shortlistedWorkerIds,
+    toggleShortlist,
+    language,
+  } = useStore();
   const copy = tCopy(language);
 
   const worker = workers.find(
@@ -71,15 +83,23 @@ function WorkerProfileInner({
         ).toFixed(1)
       : '5.0';
 
+  const isOwner = canEditProfile(role, currentWorkerId, worker.id);
+  const canShortlist = can(role, 'shortlistWorker');
+  const isShortlisted = shortlistedWorkerIds.includes(worker.id);
+  const canPost = can(role, 'postJob');
+  const isCustomer = can(role, 'leaveReview');
+  const hiredByCustomer = hasHiredWorker(worker.id);
+
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!comment.trim()) return;
-    addReview({
+    if (!comment.trim() || !isCustomer || !hiredByCustomer) return;
+    const ok = addReview({
       workerId: worker.id,
       rating,
       author: author.trim() || 'Verified Customer',
       comment: comment.trim(),
     });
+    if (!ok) return;
     setAuthor('');
     setComment('');
     setRating(5);
@@ -94,9 +114,11 @@ function WorkerProfileInner({
         subtitle={`${tradeLabel} · ${worker.area}, ${worker.city}`}
         backHref="/workers"
         rightAction={
-          <IconSquareButton href="/jobs/new" label={copy.nav.postJob}>
-            <MessageSquarePlus className="h-5 w-5 text-blue-600" />
-          </IconSquareButton>
+          canPost ? (
+            <IconSquareButton href="/jobs/new" label={copy.nav.postJob}>
+              <MessageSquarePlus className="h-5 w-5 text-blue-600" />
+            </IconSquareButton>
+          ) : undefined
         }
       />
 
@@ -107,12 +129,36 @@ function WorkerProfileInner({
             <WorkerIdCard worker={worker} />
 
             <Card className="space-y-3 p-5">
+              {isOwner && (
+                <div className="flex items-center justify-between rounded-2xl border border-green-200 bg-green-50 px-4 py-2.5 text-xs font-semibold text-[#16A34A]">
+                  <span>{copy.profile.ownProfileBadge}</span>
+                  <Link href="/dashboard" className="underline">
+                    {copy.profile.manageOwnProfile}
+                  </Link>
+                </div>
+              )}
               <a href={`tel:${worker.phone.replace(/\s+/g, '')}`}>
                 <PrimaryButton type="button">
                   <Phone className="h-5 w-5" />
                   {copy.profile.callWorker} · {worker.phone}
                 </PrimaryButton>
               </a>
+              {canShortlist && (
+                <PillButton
+                  type="button"
+                  onClick={() => toggleShortlist(worker.id)}
+                  className="w-full justify-center"
+                >
+                  <Bookmark
+                    className={`h-4 w-4 ${
+                      isShortlisted ? 'fill-blue-600 text-blue-600' : 'text-blue-600'
+                    }`}
+                  />
+                  {isShortlisted
+                    ? copy.workerCard.shortlisted
+                    : copy.workerCard.shortlist}
+                </PillButton>
+              )}
               <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm">
                 <span className="flex items-center gap-2 font-medium text-slate-700">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
@@ -244,44 +290,54 @@ function WorkerProfileInner({
                 ))}
               </div>
 
-              {/* Leave a Review Form */}
-              <form
-                onSubmit={handleReviewSubmit}
-                className="mt-6 space-y-3 border-t border-slate-100 pt-5"
-              >
+              {/* Leave a Review Section (Customer + Hired only) */}
+              <div className="mt-6 border-t border-slate-100 pt-5">
                 <p className="text-sm font-bold text-slate-900">
                   {copy.profile.addReview}
                 </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <input
-                    type="text"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    placeholder="Your name (e.g. Priya Sharma)"
-                    className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                  />
-                  <select
-                    value={rating}
-                    onChange={(e) => setRating(Number(e.target.value))}
-                    aria-label="Rating"
-                    className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                  >
-                    <option value={5}>5 Stars — Excellent</option>
-                    <option value={4}>4 Stars — Good</option>
-                    <option value={3}>3 Stars — Average</option>
-                  </select>
-                </div>
-                <textarea
-                  rows={2}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="Share how the work quality and punctuality were..."
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                />
-                <PrimaryButton type="submit">
-                  {submitted ? 'Review Added!' : copy.profile.addReview}
-                </PrimaryButton>
-              </form>
+
+                {!isCustomer ? (
+                  <p className="mt-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                    {copy.profile.reviewCustomerOnly}
+                  </p>
+                ) : !hiredByCustomer ? (
+                  <p className="mt-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-800">
+                    {copy.profile.reviewHireRequired}
+                  </p>
+                ) : (
+                  <form onSubmit={handleReviewSubmit} className="mt-3 space-y-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        value={author}
+                        onChange={(e) => setAuthor(e.target.value)}
+                        placeholder="Your name (e.g. Priya Sharma)"
+                        className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                      />
+                      <select
+                        value={rating}
+                        onChange={(e) => setRating(Number(e.target.value))}
+                        aria-label="Rating"
+                        className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                      >
+                        <option value={5}>5 Stars — Excellent</option>
+                        <option value={4}>4 Stars — Good</option>
+                        <option value={3}>3 Stars — Average</option>
+                      </select>
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={comment}
+                      onChange={(e) => setComment(e.target.value)}
+                      placeholder="Share how the work quality and punctuality were..."
+                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                    />
+                    <PrimaryButton type="submit">
+                      {submitted ? 'Review Added!' : copy.profile.addReview}
+                    </PrimaryButton>
+                  </form>
+                )}
+              </div>
             </Card>
           </div>
         </div>

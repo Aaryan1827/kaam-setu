@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
+import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
@@ -27,6 +29,7 @@ import { WorkerCard } from '@/components/WorkerCard';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
 
 export default function HomePage() {
+  const { role, currentWorkerId } = useRole();
   const { workers, jobs, language } = useStore();
   const copy = tCopy(language);
   const featuredWorkers = workers.slice(0, 6);
@@ -65,18 +68,29 @@ export default function HomePage() {
                   </PrimaryButton>
                 </Link>
                 <div className="flex gap-2.5">
-                  <Link href="/onboard" className="flex-1 sm:flex-initial">
-                    <PillButton variant="secondary" className="w-full py-3.5 px-5">
-                      <IdCard className="h-4 w-4 text-blue-600" />
-                      {copy.hero.ctaCreateId}
-                    </PillButton>
-                  </Link>
-                  <Link href="/jobs/new" className="flex-1 sm:flex-initial">
-                    <PillButton variant="secondary" className="w-full py-3.5 px-5">
-                      <Briefcase className="h-4 w-4 text-blue-600" />
-                      {copy.hero.ctaPostJob}
-                    </PillButton>
-                  </Link>
+                  {can(role, 'createWorkerProfile') && (
+                    <Link
+                      href={
+                        currentWorkerId ? `/worker/${currentWorkerId}` : '/onboard'
+                      }
+                      className="flex-1 sm:flex-initial"
+                    >
+                      <PillButton variant="secondary" className="w-full py-3.5 px-5">
+                        <IdCard className="h-4 w-4 text-blue-600" />
+                        {currentWorkerId
+                          ? copy.nav.myProfile
+                          : copy.hero.ctaCreateId}
+                      </PillButton>
+                    </Link>
+                  )}
+                  {can(role, 'postJob') && (
+                    <Link href="/jobs/new" className="flex-1 sm:flex-initial">
+                      <PillButton variant="secondary" className="w-full py-3.5 px-5">
+                        <Briefcase className="h-4 w-4 text-blue-600" />
+                        {copy.hero.ctaPostJob}
+                      </PillButton>
+                    </Link>
+                  )}
                 </div>
               </div>
 

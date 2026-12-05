@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
 import './globals.css';
+import { RoleProvider } from '@/lib/role-context';
 import { StoreProvider } from '@/lib/store';
 import { AppShell } from '@/components/AppShell';
 
@@ -28,9 +29,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${inter.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-slate-50 font-sans text-slate-900">
-        <StoreProvider>
-          <AppShell>{children}</AppShell>
-        </StoreProvider>
+        <RoleProvider>
+          <StoreProvider>
+            <AppShell>{children}</AppShell>
+          </StoreProvider>
+        </RoleProvider>
       </body>
     </html>
   );

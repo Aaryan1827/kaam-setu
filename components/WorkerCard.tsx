@@ -2,8 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, MapPin, Star } from 'lucide-react';
+import { ArrowRight, Bookmark, MapPin, Star } from 'lucide-react';
 import type { Worker } from '@/types';
+import { useRole } from '@/lib/role-context';
+import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
@@ -16,9 +18,12 @@ import {
 import { TradeIcon } from '@/components/TradeIcon';
 
 export function WorkerCard({ worker }: { worker: Worker }) {
-  const { language, reviews } = useStore();
+  const { role } = useRole();
+  const { language, reviews, shortlistedWorkerIds, toggleShortlist } = useStore();
   const copy = tCopy(language);
   const tradeLabel = getTradeLabel(worker.trade, language);
+  const isShortlisted = shortlistedWorkerIds.includes(worker.id);
+  const canShortlist = can(role, 'shortlistWorker');
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
     workerReviews.length > 0
@@ -44,13 +49,44 @@ export function WorkerCard({ worker }: { worker: Worker }) {
                   <WorkerIdBadge id={worker.id} />
                   {worker.verified && <VerifiedTickOnly />}
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {avgRating}
-                  <span className="font-normal text-slate-400">
-                    ({workerReviews.length})
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
+                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                    {avgRating}
+                    <span className="font-normal text-slate-400">
+                      ({workerReviews.length})
+                    </span>
                   </span>
-                </span>
+                  {canShortlist && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleShortlist(worker.id);
+                      }}
+                      aria-label={
+                        isShortlisted
+                          ? copy.workerCard.shortlisted
+                          : copy.workerCard.shortlist
+                      }
+                      title={
+                        isShortlisted
+                          ? copy.workerCard.shortlisted
+                          : copy.workerCard.shortlist
+                      }
+                      className={`rounded-full p-1.5 transition-colors cursor-pointer ${
+                        isShortlisted
+                          ? 'bg-sky-100 text-blue-600'
+                          : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+                      }`}
+                    >
+                      <Bookmark
+                        className={`h-3.5 w-3.5 ${isShortlisted ? 'fill-blue-600' : ''}`}
+                      />
+                    </button>
+                  )}
+                </div>
               </div>
 
               <h3 className="mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-slate-900">

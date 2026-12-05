@@ -4,40 +4,91 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  AlertCircle,
   Briefcase,
   Home,
   IdCard,
   LayoutDashboard,
+  PlusCircle,
   Search,
   UserCheck,
   Wrench,
+  X,
 } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
+import { RoleChooserModal } from '@/components/RoleChooserModal';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { role, setRole, language, setLanguage } = useStore();
+  const { role, setRole, currentWorkerId, toast, clearToast } = useRole();
+  const { language, setLanguage } = useStore();
   const copy = tCopy(language);
 
-  const navItems = [
-    { href: '/', label: copy.nav.home, icon: Home },
-    { href: '/workers', label: copy.nav.workers, icon: Search },
-    { href: '/jobs', label: copy.nav.jobs, icon: Briefcase },
-    { href: '/dashboard', label: copy.nav.dashboard, icon: LayoutDashboard },
-    { href: '/onboard', label: copy.nav.onboard, icon: IdCard },
-  ];
+  const navItems =
+    role === 'worker'
+      ? [
+          { href: '/', label: copy.nav.home, icon: Home },
+          { href: '/workers', label: copy.nav.workers, icon: Search },
+          { href: '/jobs', label: copy.nav.jobs, icon: Briefcase },
+          { href: '/dashboard', label: copy.nav.dashboard, icon: LayoutDashboard },
+          currentWorkerId
+            ? {
+                href: `/worker/${currentWorkerId}`,
+                label: copy.nav.myProfile,
+                icon: IdCard,
+              }
+            : { href: '/onboard', label: copy.nav.onboard, icon: IdCard },
+        ]
+      : [
+          { href: '/', label: copy.nav.home, icon: Home },
+          { href: '/workers', label: copy.nav.workers, icon: Search },
+          { href: '/jobs', label: copy.nav.jobs, icon: Briefcase },
+          { href: '/jobs/new', label: copy.nav.postJob, icon: PlusCircle },
+          { href: '/dashboard', label: copy.nav.dashboard, icon: LayoutDashboard },
+        ];
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
     if (href === '/workers') {
-      return pathname.startsWith('/workers') || pathname.startsWith('/worker/');
+      return (
+        pathname.startsWith('/workers') ||
+        (pathname.startsWith('/worker/') &&
+          (!currentWorkerId || pathname !== `/worker/${currentWorkerId}`))
+      );
+    }
+    if (href === '/jobs') {
+      return pathname === '/jobs';
     }
     return pathname.startsWith(href);
   };
 
   return (
     <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+      <RoleChooserModal />
+
+      {/* Toast Notification */}
+      {toast && (
+        <div
+          role="status"
+          className="fixed top-20 right-4 left-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg sm:left-auto"
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 shrink-0 text-sky-400" />
+            <span>{toast.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={clearToast}
+            aria-label="Close notification"
+            className="rounded-full p-1 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
       {/* Desktop & Mobile Top Navbar */}
       <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -75,7 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </div>
 
-          {/* Language Switcher & Role Switcher */}
+          {/* Language Switcher & Demo Mode Role Switcher */}
           <div className="flex items-center gap-2">
             <div
               className="flex items-center rounded-full border border-slate-200 bg-slate-50 p-0.5"
@@ -115,8 +166,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   role === 'worker' ? 'text-[#16A34A]' : 'text-blue-600'
                 }`}
               />
-              <span className="hidden sm:inline text-slate-400">
-                {copy.role.switchHint}:
+              <span className="rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
+                {copy.role.switchHint}
               </span>
               <span>
                 {role === 'worker' ? copy.role.worker : copy.role.customer}
@@ -142,8 +193,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link href="/jobs" className="hover:text-blue-600">
               {copy.nav.jobs}
             </Link>
-            <Link href="/onboard" className="hover:text-blue-600">
-              {copy.nav.onboard}
+            <Link href="/dashboard" className="hover:text-blue-600">
+              {copy.nav.dashboard}
             </Link>
           </div>
         </div>

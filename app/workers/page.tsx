@@ -4,6 +4,8 @@ import React, { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { IdCard, Search, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
+import { useRole } from '@/lib/role-context';
+import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
@@ -18,6 +20,7 @@ function WorkersDirectoryInner() {
   const searchParams = useSearchParams();
   const initialTrade = searchParams.get('trade') as Trade | null;
 
+  const { role, currentWorkerId } = useRole();
   const { workers, language } = useStore();
   const copy = tCopy(language);
 
@@ -65,9 +68,14 @@ function WorkersDirectoryInner() {
         subtitle={`${filteredWorkers.length} ${copy.nav.workers.toLowerCase()}`}
         backHref="/"
         rightAction={
-          <IconSquareButton href="/onboard" label={copy.nav.onboard}>
-            <IdCard className="h-5 w-5 text-blue-600" />
-          </IconSquareButton>
+          can(role, 'createWorkerProfile') ? (
+            <IconSquareButton
+              href={currentWorkerId ? `/worker/${currentWorkerId}` : '/onboard'}
+              label={currentWorkerId ? copy.nav.myProfile : copy.nav.onboard}
+            >
+              <IdCard className="h-5 w-5 text-blue-600" />
+            </IconSquareButton>
+          ) : undefined
         }
       />
 
