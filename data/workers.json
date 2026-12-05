@@ -3,7 +3,12 @@
     "id": "KS-0001",
     "name": "Rameshwar Kumawat",
     "trade": "Mason",
-    "skills": ["Marble & Vitrified Tiling", "Waterproof Plastering", "Brick Masonry", "Bathroom Remodeling"],
+    "skills": [
+      "Marble & Vitrified Tiling",
+      "Waterproof Plastering",
+      "Brick Masonry",
+      "Bathroom Remodeling"
+    ],
     "experienceYears": 14,
     "city": "Jaipur",
     "area": "Vaishali Nagar",
@@ -32,13 +37,19 @@
         "afterImg": "/portfolio/mason-wall-after.svg",
         "date": "2026-07-04"
       }
-    ]
+    ],
+    "verifiedJobsCount": 14
   },
   {
     "id": "KS-0002",
     "name": "Arvind Sharma",
     "trade": "Electrician",
-    "skills": ["MCB Distribution Panels", "Inverter & UPS Wiring", "Concealed Conduit", "Smart Switchboards"],
+    "skills": [
+      "MCB Distribution Panels",
+      "Inverter & UPS Wiring",
+      "Concealed Conduit",
+      "Smart Switchboards"
+    ],
     "experienceYears": 9,
     "city": "Delhi NCR",
     "area": "Indirapuram",
@@ -58,13 +69,19 @@
         "afterImg": "/portfolio/electrician-panel-after.svg",
         "date": "2026-10-12"
       }
-    ]
+    ],
+    "verifiedJobsCount": 9
   },
   {
     "id": "KS-0003",
     "name": "Mahesh Verma",
     "trade": "Plumber",
-    "skills": ["CPVC & UPVC Piping", "Concealed Cisterns", "Solar Heater Line", "Leak Detection"],
+    "skills": [
+      "CPVC & UPVC Piping",
+      "Concealed Cisterns",
+      "Solar Heater Line",
+      "Leak Detection"
+    ],
     "experienceYears": 11,
     "city": "Pune",
     "area": "Kothrud",
@@ -84,13 +101,19 @@
         "afterImg": "/portfolio/plumber-bath-after.svg",
         "date": "2026-08-29"
       }
-    ]
+    ],
+    "verifiedJobsCount": 11
   },
   {
     "id": "KS-0004",
     "name": "Suresh Prajapati",
     "trade": "Carpenter",
-    "skills": ["Modular Kitchens", "Sliding Wardrobes", "Teak Door Frames", "Hinge & Channel Repair"],
+    "skills": [
+      "Modular Kitchens",
+      "Sliding Wardrobes",
+      "Teak Door Frames",
+      "Hinge & Channel Repair"
+    ],
     "experienceYears": 16,
     "city": "Ahmedabad",
     "area": "Satellite",
@@ -110,13 +133,19 @@
         "afterImg": "/portfolio/carpenter-kitchen-after.svg",
         "date": "2026-10-03"
       }
-    ]
+    ],
+    "verifiedJobsCount": 16
   },
   {
     "id": "KS-0005",
     "name": "Imran Khan",
     "trade": "Painter",
-    "skills": ["Putty & Primer", "Texture Accent Walls", "Waterproof Exterior Coat", "Wood Polish"],
+    "skills": [
+      "Putty & Primer",
+      "Texture Accent Walls",
+      "Waterproof Exterior Coat",
+      "Wood Polish"
+    ],
     "experienceYears": 8,
     "city": "Lucknow",
     "area": "Gomti Nagar",
@@ -136,13 +165,19 @@
         "afterImg": "/portfolio/painter-room-after.svg",
         "date": "2026-09-25"
       }
-    ]
+    ],
+    "verifiedJobsCount": 6
   },
   {
     "id": "KS-0006",
     "name": "Rajeshwar Gowda",
     "trade": "Welder",
-    "skills": ["MS Safety Grills", "Sliding Main Gates", "SS Staircase Railings", "Shed Fabrication"],
+    "skills": [
+      "MS Safety Grills",
+      "Sliding Main Gates",
+      "SS Staircase Railings",
+      "Shed Fabrication"
+    ],
     "experienceYears": 12,
     "city": "Bengaluru",
     "area": "Jayanagar",
@@ -162,13 +197,19 @@
         "afterImg": "/portfolio/welder-gate-after.svg",
         "date": "2026-10-21"
       }
-    ]
+    ],
+    "verifiedJobsCount": 12
   },
   {
     "id": "KS-0007",
     "name": "Dinesh Kumar",
     "trade": "Electrician",
-    "skills": ["False Ceiling Lighting", "AC Power Lines", "Earthing Pit", "CCTV Cabling"],
+    "skills": [
+      "False Ceiling Lighting",
+      "AC Power Lines",
+      "Earthing Pit",
+      "CCTV Cabling"
+    ],
     "experienceYears": 7,
     "city": "Jaipur",
     "area": "Malviya Nagar",
@@ -188,13 +229,19 @@
         "afterImg": "/portfolio/electrician-panel-after.svg",
         "date": "2026-08-11"
       }
-    ]
+    ],
+    "verifiedJobsCount": 5
   },
   {
     "id": "KS-0008",
     "name": "Nitin Patil",
     "trade": "Mason",
-    "skills": ["Granite Kitchen Platform", "Interlocking Pavers", "Boundary Wall", "Plaster Repair"],
+    "skills": [
+      "Granite Kitchen Platform",
+      "Interlocking Pavers",
+      "Boundary Wall",
+      "Plaster Repair"
+    ],
     "experienceYears": 10,
     "city": "Pune",
     "area": "Wakad",
@@ -214,13 +261,19 @@
         "afterImg": "/portfolio/mason-wall-after.svg",
         "date": "2026-09-02"
       }
-    ]
+    ],
+    "verifiedJobsCount": 8
   },
   {
     "id": "KS-0009",
     "name": "Harpreet Singh",
     "trade": "Carpenter",
-    "skills": ["Office Workstations", "TV Unit Panels", "Wooden Flooring", "Door Lock Fitting"],
+    "skills": [
+      "Office Workstations",
+      "TV Unit Panels",
+      "Wooden Flooring",
+      "Door Lock Fitting"
+    ],
     "experienceYears": 13,
     "city": "Delhi NCR",
     "area": "Dwarka",
@@ -240,13 +293,19 @@
         "afterImg": "/portfolio/carpenter-kitchen-after.svg",
         "date": "2026-10-14"
       }
-    ]
+    ],
+    "verifiedJobsCount": 10
   },
   {
     "id": "KS-0010",
     "name": "Vinod Tiwari",
     "trade": "Plumber",
-    "skills": ["Overhead Tank Cleaning & Piping", "Motor Pump Installation", "RO & Geyser Fitting", "Drain Unblocking"],
+    "skills": [
+      "Overhead Tank Cleaning & Piping",
+      "Motor Pump Installation",
+      "RO & Geyser Fitting",
+      "Drain Unblocking"
+    ],
     "experienceYears": 6,
     "city": "Lucknow",
     "area": "Aliganj",
@@ -266,13 +325,19 @@
         "afterImg": "/portfolio/plumber-bath-after.svg",
         "date": "2026-09-10"
       }
-    ]
+    ],
+    "verifiedJobsCount": 2
   },
   {
     "id": "KS-0011",
     "name": "Anil Yadav",
     "trade": "Painter",
-    "skills": ["Exterior Apex Coating", "Stencil Wall Art", "PU Wood Polish", "Crack Filling"],
+    "skills": [
+      "Exterior Apex Coating",
+      "Stencil Wall Art",
+      "PU Wood Polish",
+      "Crack Filling"
+    ],
     "experienceYears": 11,
     "city": "Bengaluru",
     "area": "Indiranagar",
@@ -292,13 +357,19 @@
         "afterImg": "/portfolio/painter-room-after.svg",
         "date": "2026-10-08"
       }
-    ]
+    ],
+    "verifiedJobsCount": 7
   },
   {
     "id": "KS-0012",
     "name": "Prakash Makwana",
     "trade": "Welder",
-    "skills": ["Window Grills", "Rolling Shutter Repair", "Roof Truss Welding", "Balcony Railing"],
+    "skills": [
+      "Window Grills",
+      "Rolling Shutter Repair",
+      "Roof Truss Welding",
+      "Balcony Railing"
+    ],
     "experienceYears": 15,
     "city": "Ahmedabad",
     "area": "Navrangpura",
@@ -318,13 +389,19 @@
         "afterImg": "/portfolio/welder-gate-after.svg",
         "date": "2026-08-22"
       }
-    ]
+    ],
+    "verifiedJobsCount": 13
   },
   {
     "id": "KS-0013",
     "name": "Babu Khan",
     "trade": "Mason",
-    "skills": ["Kota Stone Flooring", "Brick Partition", "Compound Wall", "Tile Grouting"],
+    "skills": [
+      "Kota Stone Flooring",
+      "Brick Partition",
+      "Compound Wall",
+      "Tile Grouting"
+    ],
     "experienceYears": 18,
     "city": "Lucknow",
     "area": "Hazratganj",
@@ -344,13 +421,19 @@
         "afterImg": "/portfolio/mason-wall-after.svg",
         "date": "2026-07-19"
       }
-    ]
+    ],
+    "verifiedJobsCount": 18
   },
   {
     "id": "KS-0014",
     "name": "Sandeep Joshi",
     "trade": "Electrician",
-    "skills": ["Home Automation Switches", "Three-Phase Balancing", "Fan & Chandelier Mount", "Fault Tracing"],
+    "skills": [
+      "Home Automation Switches",
+      "Three-Phase Balancing",
+      "Fan & Chandelier Mount",
+      "Fault Tracing"
+    ],
     "experienceYears": 5,
     "city": "Pune",
     "area": "Baner",
@@ -370,13 +453,19 @@
         "afterImg": "/portfolio/electrician-panel-after.svg",
         "date": "2026-10-18"
       }
-    ]
+    ],
+    "verifiedJobsCount": 1
   },
   {
     "id": "KS-0015",
     "name": "Gurdeep Rathore",
     "trade": "Plumber",
-    "skills": ["Hydro-Pneumatic Pumps", "Kitchen Sink & Trap", "Bathroom Waterproofing Prep", "PPR Piping"],
+    "skills": [
+      "Hydro-Pneumatic Pumps",
+      "Kitchen Sink & Trap",
+      "Bathroom Waterproofing Prep",
+      "PPR Piping"
+    ],
     "experienceYears": 9,
     "city": "Bengaluru",
     "area": "Whitefield",
@@ -396,6 +485,7 @@
         "afterImg": "/portfolio/plumber-bath-after.svg",
         "date": "2026-10-27"
       }
-    ]
+    ],
+    "verifiedJobsCount": 9
   }
 ]

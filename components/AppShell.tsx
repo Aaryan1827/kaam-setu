@@ -12,7 +12,6 @@ import {
   PlusCircle,
   Search,
   UserCheck,
-  Wrench,
   X,
 } from 'lucide-react';
 import { useRole } from '@/lib/role-context';
@@ -93,9 +92,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-sm">
-              <Wrench className="h-5 w-5" />
-            </span>
+            <img
+              src="/logo.jpg"
+              alt="KAAM-SETU"
+              className="h-10 w-auto rounded-xl object-contain"
+            />
             <div className="leading-tight">
               <span className="block text-base font-extrabold tracking-tight text-slate-900">
                 KAAM-SETU

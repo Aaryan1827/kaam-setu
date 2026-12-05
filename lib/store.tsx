@@ -211,6 +211,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       ...input,
       id: `REV-${Date.now().toString().slice(-5)}`,
       date: new Date().toISOString().slice(0, 10),
+      confirmed: true,
     };
     setReviews((prev) => [newReview, ...prev]);
     return true;

@@ -9,12 +9,14 @@ import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
+import { computeKaamScore } from '@/lib/kaamScore';
 import { Card } from '@/components/ui/Card';
 import {
   AvailabilityBadge,
   VerifiedTickOnly,
   WorkerIdBadge,
 } from '@/components/ui/Badges';
+import { KaamScoreBadge } from '@/components/KaamScoreBadge';
 import { TradeIcon } from '@/components/TradeIcon';
 
 export function WorkerCard({ worker }: { worker: Worker }) {
@@ -24,6 +26,7 @@ export function WorkerCard({ worker }: { worker: Worker }) {
   const tradeLabel = getTradeLabel(worker.trade, language);
   const isShortlisted = shortlistedWorkerIds.includes(worker.id);
   const canShortlist = can(role, 'shortlistWorker');
+  const kaamScore = computeKaamScore(worker, reviews);
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
     workerReviews.length > 0
@@ -48,6 +51,7 @@ export function WorkerCard({ worker }: { worker: Worker }) {
                 <div className="flex items-center gap-1.5">
                   <WorkerIdBadge id={worker.id} />
                   {worker.verified && <VerifiedTickOnly />}
+                  <KaamScoreBadge score={kaamScore} compact />
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">

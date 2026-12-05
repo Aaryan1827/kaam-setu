@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Briefcase, HardHat, Wrench } from 'lucide-react';
+import { Briefcase, HardHat } from 'lucide-react';
 import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
@@ -27,9 +27,11 @@ export function RoleChooserModal() {
         <div className="bg-gradient-to-b from-sky-100 via-white to-white px-6 pt-6 pb-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-sm">
-                <Wrench className="h-5 w-5" />
-              </span>
+              <img
+                src="/logo.jpg"
+                alt="KAAM-SETU"
+                className="h-10 w-auto rounded-xl object-contain"
+              />
               <span className="text-base font-extrabold tracking-tight text-slate-900">
                 {copy.brand}
               </span>

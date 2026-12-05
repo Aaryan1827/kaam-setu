@@ -16,12 +16,14 @@ import { can, canEditProfile } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
+import { computeKaamScore } from '@/lib/kaamScore';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { IconSquareButton, PillButton, PrimaryButton } from '@/components/ui/Button';
 import { WorkerIdCard } from '@/components/WorkerIdCard';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
 import { TradeIcon } from '@/components/TradeIcon';
+import { KaamScoreBreakdown } from '@/components/KaamScoreBadge';
 
 function WorkerProfileInner({
   params,
@@ -89,6 +91,7 @@ function WorkerProfileInner({
   const canPost = can(role, 'postJob');
   const isCustomer = can(role, 'leaveReview');
   const hiredByCustomer = hasHiredWorker(worker.id);
+  const kaamScore = computeKaamScore(worker, reviews);
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -169,6 +172,7 @@ function WorkerProfileInner({
                   {worker.verified ? 'ID Checked' : 'Pending Check'}
                 </span>
               </div>
+              <KaamScoreBreakdown score={kaamScore} />
             </Card>
           </div>
 

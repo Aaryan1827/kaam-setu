@@ -37,6 +37,7 @@ export interface Worker {
   photo: string;
   projects: Project[];
   dailyRate?: string;
+  verifiedJobsCount?: number;
 }
 
 export interface Job {
@@ -63,4 +64,5 @@ export interface Review {
   comment: string;
   author: string;
   date?: string;
+  confirmed?: boolean;
 }

@@ -113,7 +113,28 @@
     "alreadyOwnedTitle": "You Already Own a Worker Profile",
     "alreadyOwnedDesc": "Each worker account can own one digital Kaam-Setu ID. Manage your existing profile or add projects from your dashboard.",
     "goToMyProfile": "View My Profile",
-    "goToDashboard": "Open Worker Dashboard"
+    "goToDashboard": "Open Worker Dashboard",
+    "voiceTitle": "Speak to Create Your Worker ID",
+    "voicePrompt": "Say your name, trade, city, years of experience and skills",
+    "examplesLabel": "Try saying:",
+    "example1": "\"My name is Rameshwar, I am a mason in Jaipur with 10 years experience in tiling and plastering.\"",
+    "example2": "\"I am Arvind Sharma, electrician in Delhi NCR, 8 years experience in MCB panels and inverter wiring.\"",
+    "micIdle": "Tap mic and speak",
+    "micListening": "Listening... tap to stop",
+    "micProcessing": "Understanding your details...",
+    "micDone": "Profile details extracted",
+    "micUnsupported": "Voice input is not supported in this browser. Please type your introduction below.",
+    "micDenied": "Microphone access was denied. Please type your introduction below.",
+    "micError": "Could not capture voice clearly. You can try again or type below.",
+    "typeFallbackLabel": "Or type your introduction",
+    "typeFallbackPlaceholder": "Type your name, trade, city, years of experience, and skills...",
+    "extractBtn": "Extract Profile Details",
+    "manualLink": "Fill form manually instead",
+    "checkDetails": "Check your details — edit any field below before creating your Worker ID.",
+    "nameLocalLabel": "Name in Local Script (Optional)",
+    "createdTitle": "Your Kaam-Setu Worker ID is Ready!",
+    "createdSubtitle": "New workers start in the Rising tier. Add completed projects to grow your KaamScore.",
+    "viewFullProfile": "Go to Public Profile"
   },
   "dashboard": {
     "workerTitle": "Worker Dashboard",
@@ -132,5 +153,21 @@
     "noShortlist": "No workers shortlisted yet. Browse workers and tap Shortlist to save top matches.",
     "applicantsLabel": "Applicants",
     "acceptedLabel": "Accepted"
+  },
+  "kaamScore": {
+    "label": "KaamScore",
+    "tiers": {
+      "Rising": "Rising",
+      "Trusted": "Trusted",
+      "Expert": "Expert"
+    },
+    "howCalculated": "How this score is calculated",
+    "factors": {
+      "verifiedJobs": "Verified Jobs",
+      "rating": "Confirmed Reviews",
+      "experience": "Experience",
+      "completeness": "Profile Completeness",
+      "idVerified": "ID Verification"
+    }
   }
 }
