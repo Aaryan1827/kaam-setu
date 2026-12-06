@@ -1,11 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Star } from 'lucide-react';
+import { MessageSquareQuote, Star } from 'lucide-react';
 import type { Language, Review } from '@/types';
 import { tCopy } from '@/data/i18n';
 import { Card } from '@/components/ui/Card';
 import { PrimaryButton } from '@/components/ui/Button';
+
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
 
 export function WorkerReviewsSection({
   workerId,
@@ -49,34 +58,58 @@ export function WorkerReviewsSection({
 
   return (
     <Card className="p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-slate-900">
-          {copy.profile.reviews} ({workerReviews.length})
-        </h2>
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-700">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-blue-700">
+            <MessageSquareQuote className="h-4 w-4" />
+          </span>
+          <h2 className="text-xl font-bold text-slate-900">
+            {copy.profile.reviews} ({workerReviews.length})
+          </h2>
+        </div>
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800 ring-1 ring-amber-200/80">
           <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
           {avgRating}
         </span>
       </div>
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-5 space-y-3">
         {workerReviews.map((review) => (
           <div
             key={review.id}
-            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
+            className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
           >
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-bold text-slate-900">{review.author}</p>
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: review.rating }).map((_, idx) => (
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-blue-700">
+                  {getInitials(review.author) || 'VC'}
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-slate-900">{review.author}</p>
+                  {review.date && (
+                    <p className="text-[11px] text-slate-500">{review.date}</p>
+                  )}
+                </div>
+              </div>
+              <div
+                className="flex items-center gap-0.5"
+                aria-label={`${review.rating} out of 5 stars`}
+              >
+                {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
                     key={idx}
-                    className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                    className={`h-3.5 w-3.5 ${
+                      idx < review.rating
+                        ? 'fill-amber-400 text-amber-400'
+                        : 'text-slate-300'
+                    }`}
                   />
                 ))}
               </div>
             </div>
-            <p className="mt-1.5 text-sm text-slate-600">{review.comment}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+              {review.comment}
+            </p>
           </div>
         ))}
       </div>
@@ -85,11 +118,11 @@ export function WorkerReviewsSection({
         <p className="text-sm font-bold text-slate-900">{copy.profile.addReview}</p>
 
         {!isCustomer ? (
-          <p className="mt-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          <p className="mt-2 rounded-2xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-sm text-slate-600">
             {copy.profile.reviewCustomerOnly}
           </p>
         ) : !hiredByCustomer ? (
-          <p className="mt-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-800">
+          <p className="mt-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-900">
             {copy.profile.reviewHireRequired}
           </p>
         ) : (

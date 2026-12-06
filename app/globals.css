@@ -100,6 +100,69 @@ html:lang(mr) h3 {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
 }
 
+.ks-dot-grid {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8) 25%,
+    transparent 100%
+  );
+}
+
+.ks-id-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+@keyframes ks-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.ks-float {
+  animation: ks-float 4s ease-in-out infinite;
+}
+
+@keyframes ks-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ks-fade-up {
+  animation: ks-fade-up 420ms ease-out both;
+}
+
+.ks-stagger-1 {
+  animation-delay: 0ms;
+}
+.ks-stagger-2 {
+  animation-delay: 60ms;
+}
+.ks-stagger-3 {
+  animation-delay: 120ms;
+}
+.ks-stagger-4 {
+  animation-delay: 180ms;
+}
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -118,7 +181,9 @@ html:lang(mr) h3 {
 @media (prefers-reduced-motion: reduce) {
   .skeleton-shimmer,
   .animate-ping,
-  .animate-spin {
+  .animate-spin,
+  .ks-float,
+  .ks-fade-up {
     animation: none !important;
   }
   .ks-card-interactive:hover {
