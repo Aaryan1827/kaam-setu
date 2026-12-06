@@ -19,24 +19,43 @@ const RequestSchema = z.object({
   language: z.enum(['en', 'hi', 'mr']).optional(),
 });
 
+function nullToEmptyString(val: unknown): string {
+  if (val === null || val === undefined) return '';
+  return String(val).trim();
+}
+
+function normalizeTrade(val: unknown): string {
+  const s = nullToEmptyString(val).toLowerCase();
+  const match = ALLOWED_TRADES.find((t) => t.toLowerCase() === s);
+  return match ?? '';
+}
+
 const ParsedProfileSchema = z.object({
-  name: z.string().trim().max(100),
-  nameLocal: z.string().trim().max(100).optional().default(''),
-  trade: z.enum(ALLOWED_TRADES),
-  skills: z
-    .array(z.string())
-    .transform((arr) =>
-      arr
-        .map((s) => s.trim().slice(0, 40))
-        .filter((s) => s.length > 0)
-        .slice(0, 6)
-    ),
-  experienceYears: z.coerce.number().min(0).max(60),
-  city: z.string().trim().max(80),
-  language: z.string().trim().max(20),
+  name: z.preprocess(nullToEmptyString, z.string().max(100)),
+  nameLocal: z.preprocess(nullToEmptyString, z.string().max(100)),
+  trade: z.preprocess(normalizeTrade, z.enum(ALLOWED_TRADES)),
+  skills: z.preprocess(
+    (val) => (Array.isArray(val) ? val : []),
+    z
+      .array(z.preprocess(nullToEmptyString, z.string()))
+      .transform((arr) =>
+        arr
+          .map((s) => s.slice(0, 40))
+          .filter((s) => s.length > 0)
+          .slice(0, 6)
+      )
+  ),
+  experienceYears: z.preprocess(
+    (val) => (val === null || val === undefined || val === '' ? 0 : val),
+    z.coerce
+      .number()
+      .catch(0)
+      .transform((n) => (Number.isFinite(n) ? Math.max(0, Math.min(60, Math.round(n))) : 0))
+  ),
+  city: z.preprocess(nullToEmptyString, z.string().max(80)),
+  language: z.preprocess(nullToEmptyString, z.string().max(20)),
 });
 
-// Simple in-memory rate limit: 10 requests per minute per IP
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -64,49 +83,72 @@ function getClientIp(request: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  // Stage 0: Rate limit
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
+    console.error('[parse-profile] rate_limit: exceeded 10 req/min');
     return NextResponse.json(
-      { error: 'Too many requests. Please wait a minute and try again.' },
+      {
+        code: 'rate_limited',
+        error: 'Too many requests. Please wait a minute and try again.',
+      },
       { status: 429 }
     );
   }
 
-  let body: unknown;
+  // Stage 1: Config check
+  let apiKey = '';
+  let modelName = 'gemini-4-hydrogen';
   try {
-    body = await request.json();
-  } catch {
+    apiKey = process.env.GEMINI_API_KEY?.trim() || '';
+    modelName = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
+    if (!apiKey) {
+      throw new Error('GEMINI_API_KEY is empty or undefined');
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unknown config error';
+    console.error(`[parse-profile] config_check: ${msg}`);
     return NextResponse.json(
-      { error: 'Invalid request payload.' },
+      {
+        code: 'config_missing',
+        error: "Voice service isn't configured. Please type your details below.",
+      },
+      { status: 500 }
+    );
+  }
+
+  // Stage 2: Request validation
+  let transcript = '';
+  try {
+    const body: unknown = await request.json();
+    const parsed = RequestSchema.safeParse(body);
+    if (!parsed.success) {
+      throw new Error(parsed.error.issues[0]?.message || 'Invalid request body');
+    }
+    transcript = parsed.data.transcript;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Malformed JSON body';
+    console.error(`[parse-profile] request_validation: ${msg}`);
+    return NextResponse.json(
+      {
+        code: 'invalid_input',
+        error: 'Please say or type 1 to 1000 characters about your work.',
+      },
       { status: 400 }
     );
   }
 
-  const reqParsed = RequestSchema.safeParse(body);
-  if (!reqParsed.success) {
-    return NextResponse.json(
-      { error: 'Please provide a transcript between 1 and 1000 characters.' },
-      { status: 400 }
-    );
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: 'Voice profile parsing service is not configured.' },
-      { status: 503 }
-    );
-  }
-
+  // Stage 3: Gemini call
+  let rawText = '';
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: reqParsed.data.transcript,
+      model: modelName,
+      contents: transcript,
       config: {
         systemInstruction: SYSTEM_PROMPT,
         thinkingConfig: {
-          thinkingLevel: ThinkingLevel.MINIMAL,
+          thinkingLevel: ThinkingLevel.LOW,
         },
         responseMimeType: 'application/json',
         responseSchema: {
@@ -139,29 +181,54 @@ export async function POST(request: NextRequest) {
         },
       },
     });
-
-    const rawText = response.text;
+    rawText = response.text || '';
     if (!rawText) {
-      return NextResponse.json(
-        { error: 'Could not extract profile details from the transcript.' },
-        { status: 422 }
-      );
+      throw new Error('Model returned empty text');
     }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Upstream SDK call failed';
+    console.error(`[parse-profile] gemini_call: ${msg}`);
+    return NextResponse.json(
+      {
+        code: 'upstream_error',
+        error: "Couldn't reach the voice service. Please try again or type your details.",
+      },
+      { status: 502 }
+    );
+  }
 
-    const jsonOutput = JSON.parse(rawText);
+  // Stage 4: JSON parse
+  let jsonOutput: unknown;
+  try {
+    jsonOutput = JSON.parse(rawText);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Invalid JSON from model';
+    console.error(`[parse-profile] json_parse: ${msg}`);
+    return NextResponse.json(
+      {
+        code: 'invalid_model_output',
+        error: "Couldn't understand, please try again or type your details.",
+      },
+      { status: 502 }
+    );
+  }
+
+  // Stage 5: Zod validation of output
+  try {
     const validated = ParsedProfileSchema.safeParse(jsonOutput);
     if (!validated.success) {
-      return NextResponse.json(
-        { error: 'Extracted profile data was incomplete. Please try again.' },
-        { status: 422 }
-      );
+      throw new Error(validated.error.issues[0]?.message || 'Schema mismatch');
     }
-
     return NextResponse.json(validated.data, { status: 200 });
-  } catch {
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Output validation failed';
+    console.error(`[parse-profile] output_validation: ${msg}`);
     return NextResponse.json(
-      { error: 'Unable to process voice transcript right now. Please try again.' },
-      { status: 500 }
+      {
+        code: 'invalid_model_output',
+        error: "Couldn't understand, please try again or type your details.",
+      },
+      { status: 502 }
     );
   }
 }
