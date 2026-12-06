@@ -45,35 +45,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.workers) && parsed.workers.length > 0) {
-          setWorkers(parsed.workers);
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.workers) && parsed.workers.length > 0) {
+            setWorkers(parsed.workers);
+          }
+          if (Array.isArray(parsed.jobs)) {
+            setJobs(parsed.jobs);
+          }
+          if (Array.isArray(parsed.reviews)) {
+            setReviews(parsed.reviews);
+          }
+          if (
+            parsed.language === 'en' ||
+            parsed.language === 'hi' ||
+            parsed.language === 'mr'
+          ) {
+            setLanguageState(parsed.language);
+          }
+          if (Array.isArray(parsed.shortlistedWorkerIds)) {
+            setShortlistedWorkerIds(parsed.shortlistedWorkerIds);
+          }
         }
-        if (Array.isArray(parsed.jobs)) {
-          setJobs(parsed.jobs);
-        }
-        if (Array.isArray(parsed.reviews)) {
-          setReviews(parsed.reviews);
-        }
-        if (
-          parsed.language === 'en' ||
-          parsed.language === 'hi' ||
-          parsed.language === 'mr'
-        ) {
-          setLanguageState(parsed.language);
-        }
-        if (Array.isArray(parsed.shortlistedWorkerIds)) {
-          setShortlistedWorkerIds(parsed.shortlistedWorkerIds);
-        }
+      } catch {
+        // Ignore malformed localStorage
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore malformed localStorage
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, []);
 
   useEffect(() => {

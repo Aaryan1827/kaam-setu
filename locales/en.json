@@ -84,6 +84,8 @@
     "shareProfile": "Copy Profile Link",
     "copied": "Link copied!",
     "callWorker": "Call Worker",
+    "showContact": "Show contact",
+    "contactCustomerOnly": "Switch to Customer mode to reveal contact details.",
     "beforeAfter": "Before & After Proof of Work",
     "dragSlider": "Drag slider to compare before and after",
     "skills": "Verified Skills",

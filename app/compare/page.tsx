@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Briefcase,
+  Eye,
   MapPin,
   Phone,
   Scale,
@@ -39,6 +40,7 @@ export default function ComparePage() {
   const { compareIds, removeCompare, clearCompare } = useCompare();
   const { workers, reviews, language } = useStore();
   const copy = tCopy(language);
+  const [revealedIds, setRevealedIds] = useState<string[]>([]);
 
   if (role !== 'customer') {
     return (
@@ -356,30 +358,46 @@ export default function ComparePage() {
                 {/* Actions */}
                 <tr className="bg-slate-50/50">
                   <td className="p-4 font-semibold text-slate-600" />
-                  {enriched.map(({ worker }) => (
-                    <td key={worker.id} className="p-4">
-                      <div className="flex gap-2">
-                        <a
-                          href={`tel:${worker.phone.replace(/\s+/g, '')}`}
-                          className="flex-1"
-                        >
-                          <PillButton className="w-full justify-center px-3 py-2 text-xs">
-                            <Phone className="h-3.5 w-3.5 text-[#16A34A]" />
-                            {copy.compare.contact}
-                          </PillButton>
-                        </a>
-                        <Link href="/jobs/new" className="flex-1">
-                          <PillButton
-                            variant="primary"
-                            className="w-full justify-center px-3 py-2 text-xs"
-                          >
-                            <Briefcase className="h-3.5 w-3.5" />
-                            {copy.compare.hire}
-                          </PillButton>
-                        </Link>
-                      </div>
-                    </td>
-                  ))}
+                  {enriched.map(({ worker }) => {
+                    const isRevealed = revealedIds.includes(worker.id);
+                    return (
+                      <td key={worker.id} className="p-4">
+                        <div className="flex gap-2">
+                          {isRevealed ? (
+                            <a
+                              href={`tel:${worker.phone.replace(/\s+/g, '')}`}
+                              className="flex-1"
+                            >
+                              <PillButton className="w-full justify-center px-3 py-2 text-xs">
+                                <Phone className="h-3.5 w-3.5 text-[#16A34A]" />
+                                {worker.phone}
+                              </PillButton>
+                            </a>
+                          ) : (
+                            <PillButton
+                              type="button"
+                              onClick={() =>
+                                setRevealedIds((prev) => [...prev, worker.id])
+                              }
+                              className="flex-1 justify-center px-3 py-2 text-xs"
+                            >
+                              <Eye className="h-3.5 w-3.5 text-blue-600" />
+                              {copy.profile.showContact}
+                            </PillButton>
+                          )}
+                          <Link href="/jobs/new" className="flex-1">
+                            <PillButton
+                              variant="primary"
+                              className="w-full justify-center px-3 py-2 text-xs"
+                            >
+                              <Briefcase className="h-3.5 w-3.5" />
+                              {copy.compare.hire}
+                            </PillButton>
+                          </Link>
+                        </div>
+                      </td>
+                    );
+                  })}
                 </tr>
               </tbody>
             </table>

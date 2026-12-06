@@ -21,21 +21,23 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCompareIds(
-            parsed.filter((x): x is string => typeof x === 'string').slice(0, MAX_COMPARE)
-          );
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(COMPARE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            setCompareIds(
+              parsed.filter((x): x is string => typeof x === 'string').slice(0, MAX_COMPARE)
+            );
+          }
         }
+      } catch {
+        // Ignore malformed localStorage
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore malformed localStorage
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, []);
 
   useEffect(() => {

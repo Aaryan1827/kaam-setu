@@ -34,25 +34,27 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(ROLE_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.role === 'customer' || parsed.role === 'worker') {
-          setRoleState(parsed.role);
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(ROLE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.role === 'customer' || parsed.role === 'worker') {
+            setRoleState(parsed.role);
+          }
+          if (typeof parsed.roleChosen === 'boolean') {
+            setRoleChosen(parsed.roleChosen);
+          }
+          if (typeof parsed.currentWorkerId === 'string' && parsed.currentWorkerId) {
+            setCurrentWorkerIdState(parsed.currentWorkerId);
+          }
         }
-        if (typeof parsed.roleChosen === 'boolean') {
-          setRoleChosen(parsed.roleChosen);
-        }
-        if (typeof parsed.currentWorkerId === 'string' && parsed.currentWorkerId) {
-          setCurrentWorkerIdState(parsed.currentWorkerId);
-        }
+      } catch {
+        // Ignore malformed localStorage
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore malformed localStorage
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, []);
 
   useEffect(() => {

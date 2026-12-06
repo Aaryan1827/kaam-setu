@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { MapPin, Phone, Printer, Share2, Check } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
+import { maskPhone } from '@/lib/format';
 import { Card } from '@/components/ui/Card';
 import { PillButton } from '@/components/ui/Button';
 import {
@@ -15,18 +16,22 @@ import {
   WorkerIdBadge,
 } from '@/components/ui/Badges';
 
-export function WorkerIdCard({ worker }: { worker: Worker }) {
+export function WorkerIdCard({
+  worker,
+  showPhone = false,
+}: {
+  worker: Worker;
+  showPhone?: boolean;
+}) {
   const { language } = useStore();
   const copy = tCopy(language);
   const tradeLabel = getTradeLabel(worker.trade, language);
-  const [origin, setOrigin] = useState('https://kaam-setu.in');
+  const origin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => 'https://kaam-setu.in'
+  );
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setOrigin(window.location.origin);
-    }
-  }, []);
 
   const profileUrl = `${origin}/worker/${worker.id}`;
 
@@ -107,7 +112,7 @@ export function WorkerIdCard({ worker }: { worker: Worker }) {
               </p>
               <p className="flex items-center gap-1.5 font-medium text-slate-800">
                 <Phone className="h-4 w-4 text-[#16A34A]" />
-                <span>{worker.phone}</span>
+                <span>{showPhone ? worker.phone : maskPhone(worker.phone)}</span>
               </p>
               {worker.dailyRate && (
                 <p className="text-xs font-semibold text-slate-500">

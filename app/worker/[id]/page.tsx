@@ -6,6 +6,7 @@ import {
   Bookmark,
   Calendar,
   CheckSquare,
+  Eye,
   MapPin,
   MessageSquarePlus,
   Phone,
@@ -20,6 +21,7 @@ import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { getTradeLabel } from '@/data/trades';
 import { computeKaamScore } from '@/lib/kaamScore';
+import { maskPhone } from '@/lib/format';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
 import { IconSquareButton, PillButton, PrimaryButton } from '@/components/ui/Button';
@@ -55,6 +57,7 @@ function WorkerProfileInner({
   const [author, setAuthor] = useState('');
   const [comment, setComment] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [showContact, setShowContact] = useState(false);
 
   if (!worker) {
     return (
@@ -134,7 +137,10 @@ function WorkerProfileInner({
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left column: Printable QR ID Card & Direct Contact */}
           <div className="space-y-4 lg:col-span-5">
-            <WorkerIdCard worker={worker} />
+            <WorkerIdCard
+              worker={worker}
+              showPhone={isOwner || (isCustomer && showContact)}
+            />
 
             <Card className="space-y-3 p-5">
               {isOwner && (
@@ -145,12 +151,29 @@ function WorkerProfileInner({
                   </Link>
                 </div>
               )}
-              <a href={`tel:${worker.phone.replace(/\s+/g, '')}`}>
-                <PrimaryButton type="button">
-                  <Phone className="h-5 w-5" />
-                  {copy.profile.callWorker} · {worker.phone}
+              {isOwner || (isCustomer && showContact) ? (
+                <a href={`tel:${worker.phone.replace(/\s+/g, '')}`}>
+                  <PrimaryButton type="button">
+                    <Phone className="h-5 w-5" />
+                    {copy.profile.callWorker} · {worker.phone}
+                  </PrimaryButton>
+                </a>
+              ) : isCustomer ? (
+                <PrimaryButton
+                  type="button"
+                  onClick={() => setShowContact(true)}
+                >
+                  <Eye className="h-5 w-5" />
+                  {copy.profile.showContact} · {maskPhone(worker.phone)}
                 </PrimaryButton>
-              </a>
+              ) : (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs text-slate-600">
+                  <p className="font-mono font-semibold text-slate-800">
+                    {maskPhone(worker.phone)}
+                  </p>
+                  <p className="mt-1">{copy.profile.contactCustomerOnly}</p>
+                </div>
+              )}
               {canShortlist && (
                 <div className="grid grid-cols-2 gap-2.5">
                   <PillButton

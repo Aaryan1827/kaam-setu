@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -74,7 +74,17 @@ function OnboardContent() {
   // Voice capture state
   const [voiceState, setVoiceState] = useState<VoiceState>('idle');
   const [transcript, setTranscript] = useState('');
-  const [speechSupported, setSpeechSupported] = useState(true);
+  const speechSupported = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const win = window as unknown as {
+        SpeechRecognition?: unknown;
+        webkitSpeechRecognition?: unknown;
+      };
+      return Boolean(win.SpeechRecognition || win.webkitSpeechRecognition);
+    },
+    () => true
+  );
   const [micDenied, setMicDenied] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const [showTextFallback, setShowTextFallback] = useState(false);
@@ -102,15 +112,6 @@ function OnboardContent() {
   const [aiLoading, setAiLoading] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const win = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecognitionLike;
-      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-    };
-    if (!win.SpeechRecognition && !win.webkitSpeechRecognition) {
-      setSpeechSupported(false);
-      setShowTextFallback(true);
-    }
     return () => {
       recognitionRef.current?.stop();
     };
@@ -186,7 +187,6 @@ function OnboardContent() {
     };
     const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
     if (!SpeechRec) {
-      setSpeechSupported(false);
       setShowTextFallback(true);
       return;
     }
