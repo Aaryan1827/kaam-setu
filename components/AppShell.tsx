@@ -185,9 +185,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
                 {copy.role.switchHint}
               </span>
-              <span>
-                {role === 'worker' ? copy.role.worker : copy.role.customer}
-              </span>
+              <span>{role === 'worker' ? copy.role.worker : copy.role.customer}</span>
             </button>
           </div>
         </div>
@@ -201,9 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop Footer */}
       <footer className="hidden border-t border-slate-200 bg-white py-6 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-sm text-slate-500 lg:px-8">
-          <p className="font-medium text-slate-700">
-            KAAM-SETU — {copy.tagline}
-          </p>
+          <p className="font-medium text-slate-700">KAAM-SETU — {copy.tagline}</p>
           <div className="flex items-center gap-5">
             <Link href="/workers" className="hover:text-blue-600">
               {copy.nav.workers}

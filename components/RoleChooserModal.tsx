@@ -71,9 +71,7 @@ export function RoleChooserModal() {
           >
             {copy.role.modalTitle}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            {copy.role.modalSubtitle}
-          </p>
+          <p className="mt-1 text-sm text-slate-600">{copy.role.modalSubtitle}</p>
         </div>
 
         <div className="grid gap-3 p-6 pt-2 sm:grid-cols-2">

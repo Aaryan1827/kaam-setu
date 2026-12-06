@@ -1,10 +1,5 @@
 export type Trade =
-  | 'Mason'
-  | 'Electrician'
-  | 'Plumber'
-  | 'Carpenter'
-  | 'Painter'
-  | 'Welder';
+  'Mason' | 'Electrician' | 'Plumber' | 'Carpenter' | 'Painter' | 'Welder';
 
 export type Availability = 'Available' | 'Busy' | 'Available Soon';
 

@@ -29,12 +29,15 @@ vi.mock('@google/genai', () => ({
 describe('parseProfile schemas and normalization', () => {
   it('accepts valid request and rejects oversized transcript', () => {
     expect(
-      RequestSchema.safeParse({ transcript: 'Ramesh mason Pune 10 years', language: 'en' }).success
+      RequestSchema.safeParse({
+        transcript: 'Ramesh mason Pune 10 years',
+        language: 'en',
+      }).success
     ).toBe(true);
 
-    expect(
-      RequestSchema.safeParse({ transcript: 'a'.repeat(1001) }).success
-    ).toBe(false);
+    expect(RequestSchema.safeParse({ transcript: 'a'.repeat(1001) }).success).toBe(
+      false
+    );
 
     expect(RequestSchema.safeParse({ transcript: '   ' }).success).toBe(false);
   });
@@ -44,7 +47,16 @@ describe('parseProfile schemas and normalization', () => {
       name: null,
       nameLocal: undefined,
       trade: '  eLeCtRiCiAn  ',
-      skills: ['  MCB Panel Wiring  ', 'a'.repeat(50), '', null, 'S1', 'S2', 'S3', 'S4'],
+      skills: [
+        '  MCB Panel Wiring  ',
+        'a'.repeat(50),
+        '',
+        null,
+        'S1',
+        'S2',
+        'S3',
+        'S4',
+      ],
       experienceYears: '99',
       city: null,
       language: 'en',

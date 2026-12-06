@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { MoveHorizontal } from 'lucide-react';
 
 interface BeforeAfterSliderProps {
@@ -21,9 +22,12 @@ export function BeforeAfterSlider({
   return (
     <div className="space-y-2">
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 select-none">
-        <img
+        <Image
           src={afterImg}
           alt={`${title} after work`}
+          width={800}
+          height={500}
+          unoptimized
           className="h-full w-full object-cover"
           draggable={false}
         />
@@ -32,9 +36,12 @@ export function BeforeAfterSlider({
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <img
+          <Image
             src={beforeImg}
             alt={`${title} before work`}
+            width={800}
+            height={500}
+            unoptimized
             className="h-full w-full object-cover"
             draggable={false}
           />

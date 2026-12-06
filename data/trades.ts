@@ -1,5 +1,14 @@
 import type { Language, Trade } from '@/types';
 
+export const TRADE_IDS = [
+  'Mason',
+  'Electrician',
+  'Plumber',
+  'Carpenter',
+  'Painter',
+  'Welder',
+] as const satisfies readonly Trade[];
+
 export interface TradeMeta {
   id: Trade;
   labelEn: string;
@@ -38,7 +47,12 @@ export const TRADES: TradeMeta[] = [
       beforeImg: '/portfolio/mason-wall-before.svg',
       afterImg: '/portfolio/mason-wall-after.svg',
     },
-    suggestedSkills: ['Vitrified Tiling', 'Waterproofing', 'Brick Masonry', 'Granite Fitting'],
+    suggestedSkills: [
+      'Vitrified Tiling',
+      'Waterproofing',
+      'Brick Masonry',
+      'Granite Fitting',
+    ],
   },
   {
     id: 'Electrician',
@@ -54,7 +68,12 @@ export const TRADES: TradeMeta[] = [
       beforeImg: '/portfolio/electrician-panel-before.svg',
       afterImg: '/portfolio/electrician-panel-after.svg',
     },
-    suggestedSkills: ['MCB Panels', 'Inverter Setup', 'Concealed Wiring', 'LED Lighting'],
+    suggestedSkills: [
+      'MCB Panels',
+      'Inverter Setup',
+      'Concealed Wiring',
+      'LED Lighting',
+    ],
   },
   {
     id: 'Plumber',
@@ -70,7 +89,12 @@ export const TRADES: TradeMeta[] = [
       beforeImg: '/portfolio/plumber-bath-before.svg',
       afterImg: '/portfolio/plumber-bath-after.svg',
     },
-    suggestedSkills: ['CPVC Piping', 'Leak Detection', 'Sanitary Fittings', 'Pump Setup'],
+    suggestedSkills: [
+      'CPVC Piping',
+      'Leak Detection',
+      'Sanitary Fittings',
+      'Pump Setup',
+    ],
   },
   {
     id: 'Carpenter',
@@ -102,7 +126,12 @@ export const TRADES: TradeMeta[] = [
       beforeImg: '/portfolio/painter-room-before.svg',
       afterImg: '/portfolio/painter-room-after.svg',
     },
-    suggestedSkills: ['Putty & Primer', 'Texture Walls', 'Exterior Coat', 'Wood Polish'],
+    suggestedSkills: [
+      'Putty & Primer',
+      'Texture Walls',
+      'Exterior Coat',
+      'Wood Polish',
+    ],
   },
   {
     id: 'Welder',
@@ -118,7 +147,12 @@ export const TRADES: TradeMeta[] = [
       beforeImg: '/portfolio/welder-gate-before.svg',
       afterImg: '/portfolio/welder-gate-after.svg',
     },
-    suggestedSkills: ['MS Safety Grills', 'Sliding Gates', 'SS Railings', 'Shed Fabrication'],
+    suggestedSkills: [
+      'MS Safety Grills',
+      'Sliding Gates',
+      'SS Railings',
+      'Shed Fabrication',
+    ],
   },
 ];
 

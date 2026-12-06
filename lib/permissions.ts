@@ -16,17 +16,28 @@ const ROLE_PERMISSIONS: Record<UserRole, ReadonlySet<Action>> = {
     'addProject',
     'applyToJob',
   ]),
-  customer: new Set<Action>([
-    'postJob',
-    'shortlistWorker',
-    'leaveReview',
-  ]),
+  customer: new Set<Action>(['postJob', 'shortlistWorker', 'leaveReview']),
 };
 
+/**
+ * Checks whether a given role is permitted to perform an application action.
+ *
+ * @param role Active user role (`worker` or `customer`).
+ * @param action Target action identifier.
+ * @returns `true` if allowed for `role`.
+ */
 export function can(role: UserRole, action: Action): boolean {
   return ROLE_PERMISSIONS[role]?.has(action) ?? false;
 }
 
+/**
+ * Verifies single-profile ownership before allowing profile edits.
+ *
+ * @param role Active user role.
+ * @param currentWorkerId Currently owned worker ID (or `null` if none).
+ * @param targetWorkerId Profile ID being edited.
+ * @returns `true` only for workers editing their own `currentWorkerId`.
+ */
 export function canEditProfile(
   role: UserRole,
   currentWorkerId: string | null,

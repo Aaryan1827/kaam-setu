@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Briefcase, Eye, MapPin, Phone, Star, X } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useStore } from '@/lib/store';
@@ -39,13 +40,11 @@ export function CompareTable({
   const enriched = useMemo(
     () =>
       selected.map((worker) => {
-        const kaamScore =
-          kaamScores[worker.id] ?? computeKaamScore(worker, reviews);
+        const kaamScore = kaamScores[worker.id] ?? computeKaamScore(worker, reviews);
         const workerReviews = reviews.filter((r) => r.workerId === worker.id);
         const avgRating =
           workerReviews.length > 0
-            ? workerReviews.reduce((sum, r) => sum + r.rating, 0) /
-              workerReviews.length
+            ? workerReviews.reduce((sum, r) => sum + r.rating, 0) / workerReviews.length
             : 0;
         return {
           worker,
@@ -82,11 +81,12 @@ export function CompareTable({
                       href={`/worker/${worker.id}`}
                       className="flex items-center gap-3 hover:opacity-90"
                     >
-                      <img
+                      <Image
                         src={worker.photo}
                         alt={worker.name}
                         width={56}
                         height={56}
+                        unoptimized
                         className="h-14 w-14 shrink-0 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
                       />
                       <div>
@@ -267,8 +267,7 @@ export function CompareTable({
                 {copy.compare.rows.projects}
               </td>
               {enriched.map(({ worker, projectsCount }) => {
-                const isBest =
-                  projectsCount === maxProjects && maxProjects > 0;
+                const isBest = projectsCount === maxProjects && maxProjects > 0;
                 return (
                   <td
                     key={worker.id}
@@ -303,9 +302,7 @@ export function CompareTable({
                       ) : (
                         <PillButton
                           type="button"
-                          onClick={() =>
-                            setRevealedIds((prev) => [...prev, worker.id])
-                          }
+                          onClick={() => setRevealedIds((prev) => [...prev, worker.id])}
                           className="flex-1 justify-center px-3 py-2 text-xs"
                         >
                           <Eye className="h-3.5 w-3.5 text-blue-600" />

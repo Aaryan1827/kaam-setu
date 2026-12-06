@@ -51,7 +51,14 @@ describe('computeKaamScore', () => {
       verified: true,
     };
     const reviews: Review[] = [
-      { id: 'R1', workerId: 'KS-9999', rating: 5, comment: 'Great', author: 'A', confirmed: true },
+      {
+        id: 'R1',
+        workerId: 'KS-9999',
+        rating: 5,
+        comment: 'Great',
+        author: 'A',
+        confirmed: true,
+      },
     ];
     const res = computeKaamScore(maxedWorker, reviews);
     expect(res.breakdown).toEqual({
@@ -74,7 +81,14 @@ describe('computeKaamScore', () => {
       skills: ['Tiling'], // -2 completeness => 8
     };
     const reviews: Review[] = [
-      { id: 'R1', workerId: 'KS-9999', rating: 5, comment: 'Unconfirmed', author: 'A', confirmed: false },
+      {
+        id: 'R1',
+        workerId: 'KS-9999',
+        rating: 5,
+        comment: 'Unconfirmed',
+        author: 'A',
+        confirmed: false,
+      },
     ];
     const res = computeKaamScore(midWorker, reviews);
     expect(res.breakdown.rating).toBe(0);

@@ -1,6 +1,12 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { useRole } from '@/lib/role-context';
 
 const COMPARE_STORAGE_KEY = 'kaam-setu-compare-v1';
@@ -15,6 +21,9 @@ interface CompareContextValue {
 
 const CompareContext = createContext<CompareContextValue | null>(null);
 
+/**
+ * Provides Customer-only worker comparison state (up to 3 worker IDs) persisted in `localStorage`.
+ */
 export function CompareProvider({ children }: { children: React.ReactNode }) {
   const { showToast } = useRole();
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -28,7 +37,9 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
             setCompareIds(
-              parsed.filter((x): x is string => typeof x === 'string').slice(0, MAX_COMPARE)
+              parsed
+                .filter((x): x is string => typeof x === 'string')
+                .slice(0, MAX_COMPARE)
             );
           }
         }
@@ -56,7 +67,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
           return prev.filter((id) => id !== workerId);
         }
         if (prev.length >= MAX_COMPARE) {
-          showToast(maxMessage);
+          queueMicrotask(() => showToast(maxMessage));
           return prev;
         }
         return [...prev, workerId];
@@ -82,6 +93,9 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Returns worker comparison state and actions; must be called inside `CompareProvider`.
+ */
 export function useCompare() {
   const ctx = useContext(CompareContext);
   if (!ctx) {

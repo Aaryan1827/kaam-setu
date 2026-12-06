@@ -9,6 +9,7 @@ import { can } from '@/lib/permissions';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
 import { CITIES, TRADES, getTradeLabel } from '@/data/trades';
+import { filterWorkers } from '@/lib/workersFilter';
 import type { Trade } from '@/types';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Card } from '@/components/ui/Card';
@@ -27,9 +28,7 @@ export function WorkersClient() {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedTrade, setSelectedTrade] = useState<Trade | 'All'>(
-    initialTrade && TRADES.some((t) => t.id === initialTrade)
-      ? initialTrade
-      : 'All'
+    initialTrade && TRADES.some((t) => t.id === initialTrade) ? initialTrade : 'All'
   );
   const [selectedCity, setSelectedCity] = useState<string>('All');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
@@ -42,31 +41,17 @@ export function WorkersClient() {
     return () => window.clearTimeout(timer);
   }, [query]);
 
-  const filteredWorkers = useMemo(() => {
-    const q = debouncedQuery.trim().toLowerCase();
-    return workers.filter((w) => {
-      if (selectedTrade !== 'All' && w.trade !== selectedTrade) return false;
-      if (selectedCity !== 'All' && w.city !== selectedCity) return false;
-      if (verifiedOnly && !w.verified) return false;
-      if (availableOnly && w.availability !== 'Available') return false;
-      if (!q) return true;
-      return (
-        w.name.toLowerCase().includes(q) ||
-        w.id.toLowerCase().includes(q) ||
-        w.trade.toLowerCase().includes(q) ||
-        w.city.toLowerCase().includes(q) ||
-        w.area.toLowerCase().includes(q) ||
-        w.skills.some((s) => s.toLowerCase().includes(q))
-      );
-    });
-  }, [
-    workers,
-    debouncedQuery,
-    selectedTrade,
-    selectedCity,
-    verifiedOnly,
-    availableOnly,
-  ]);
+  const filteredWorkers = useMemo(
+    () =>
+      filterWorkers(workers, {
+        query: debouncedQuery,
+        trade: selectedTrade,
+        city: selectedCity,
+        verifiedOnly,
+        availableOnly,
+      }),
+    [workers, debouncedQuery, selectedTrade, selectedCity, verifiedOnly, availableOnly]
+  );
 
   const resetFilters = () => {
     setQuery('');
@@ -252,10 +237,7 @@ export function WorkersClient() {
                 ))}
               </select>
 
-              <Chip
-                selected={verifiedOnly}
-                onClick={() => setVerifiedOnly((v) => !v)}
-              >
+              <Chip selected={verifiedOnly} onClick={() => setVerifiedOnly((v) => !v)}>
                 {copy.filters.verifiedOnly}
               </Chip>
               <Chip
@@ -275,13 +257,9 @@ export function WorkersClient() {
                   Try clearing one of the filters or search by another city.
                 </p>
                 <div className="mt-5 flex justify-center gap-3">
-                  <PillButton onClick={resetFilters}>
-                    {copy.filters.reset}
-                  </PillButton>
+                  <PillButton onClick={resetFilters}>{copy.filters.reset}</PillButton>
                   <Link href="/onboard">
-                    <PillButton variant="primary">
-                      {copy.nav.onboard}
-                    </PillButton>
+                    <PillButton variant="primary">{copy.nav.onboard}</PillButton>
                   </Link>
                 </div>
               </Card>

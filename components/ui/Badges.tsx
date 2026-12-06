@@ -21,7 +21,10 @@ export function VerifiedBadge({ label = 'Verified' }: { label?: string }) {
 
 export function VerifiedTickOnly() {
   return (
-    <span title="Kaam-Setu Verified" className="inline-flex items-center text-[#16A34A]">
+    <span
+      title="Kaam-Setu Verified"
+      className="inline-flex items-center text-[#16A34A]"
+    >
       <ShieldCheck className="h-4 w-4 fill-[#16A34A] text-white" />
     </span>
   );
@@ -37,10 +40,10 @@ export function AvailabilityBadge({
   const isAvailable = availability === 'Available';
   const isSoon = availability === 'Available Soon';
   const text = isAvailable
-    ? labels?.available ?? 'Available'
+    ? (labels?.available ?? 'Available')
     : isSoon
-      ? labels?.soon ?? 'Available Soon'
-      : labels?.busy ?? 'Busy';
+      ? (labels?.soon ?? 'Available Soon')
+      : (labels?.busy ?? 'Busy');
 
   return (
     <span

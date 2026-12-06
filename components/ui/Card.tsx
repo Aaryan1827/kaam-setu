@@ -13,7 +13,9 @@ export function Card({
   return (
     <div
       className={`rounded-3xl border border-slate-200 bg-white shadow-sm ${
-        interactive ? 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md' : ''
+        interactive
+          ? 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md'
+          : ''
       } ${className}`}
       {...props}
     >

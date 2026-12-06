@@ -29,6 +29,7 @@ import { IconSquareButton, PillButton, PrimaryButton } from '@/components/ui/But
 import { WorkerIdCard } from '@/components/WorkerIdCard';
 import { TradeIcon } from '@/components/TradeIcon';
 import { KaamScoreBreakdown } from '@/components/KaamScoreBadge';
+import { WorkerReviewsSection } from '@/components/WorkerReviewsSection';
 
 const BeforeAfterSlider = dynamic(
   () => import('@/components/BeforeAfterSlider').then((m) => m.BeforeAfterSlider),
@@ -56,16 +57,10 @@ export function WorkerProfileClient({ id }: { id: string }) {
 
   const worker = useMemo(
     () =>
-      workers.find(
-        (w) => w.id.toLowerCase() === decodeURIComponent(id).toLowerCase()
-      ),
+      workers.find((w) => w.id.toLowerCase() === decodeURIComponent(id).toLowerCase()),
     [workers, id]
   );
 
-  const [rating, setRating] = useState(5);
-  const [author, setAuthor] = useState('');
-  const [comment, setComment] = useState('');
-  const [submitted, setSubmitted] = useState(false);
   const [showContact, setShowContact] = useState(false);
 
   const workerReviews = useMemo(
@@ -100,8 +95,7 @@ export function WorkerProfileClient({ id }: { id: string }) {
   const avgRating =
     workerReviews.length > 0
       ? (
-          workerReviews.reduce((sum, r) => sum + r.rating, 0) /
-          workerReviews.length
+          workerReviews.reduce((sum, r) => sum + r.rating, 0) / workerReviews.length
         ).toFixed(1)
       : '5.0';
 
@@ -113,23 +107,6 @@ export function WorkerProfileClient({ id }: { id: string }) {
   const isCustomer = can(role, 'leaveReview');
   const hiredByCustomer = hasHiredWorker(worker.id);
   const kaamScore = kaamScores[worker.id] ?? computeKaamScore(worker, reviews);
-
-  const handleReviewSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!comment.trim() || !isCustomer || !hiredByCustomer) return;
-    const ok = addReview({
-      workerId: worker.id,
-      rating,
-      author: author.trim() || 'Verified Customer',
-      comment: comment.trim(),
-    });
-    if (!ok) return;
-    setAuthor('');
-    setComment('');
-    setRating(5);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 2500);
-  };
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -148,7 +125,6 @@ export function WorkerProfileClient({ id }: { id: string }) {
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Left column: Printable QR ID Card & Direct Contact */}
           <div className="space-y-4 lg:col-span-5">
             <WorkerIdCard
               worker={worker}
@@ -172,10 +148,7 @@ export function WorkerProfileClient({ id }: { id: string }) {
                   </PrimaryButton>
                 </a>
               ) : isCustomer ? (
-                <PrimaryButton
-                  type="button"
-                  onClick={() => setShowContact(true)}
-                >
+                <PrimaryButton type="button" onClick={() => setShowContact(true)}>
                   <Eye className="h-5 w-5" />
                   {copy.profile.showContact} · {maskPhone(worker.phone)}
                 </PrimaryButton>
@@ -233,7 +206,6 @@ export function WorkerProfileClient({ id }: { id: string }) {
             </Card>
           </div>
 
-          {/* Right column: Bio, Skills, Before/After Portfolio, Reviews */}
           <div className="space-y-6 lg:col-span-7">
             <Card className="p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -268,16 +240,13 @@ export function WorkerProfileClient({ id }: { id: string }) {
               </div>
             </Card>
 
-            {/* Before & After Portfolio */}
             <Card className="p-6">
               <h2 className="text-xl font-bold text-slate-900">
                 {copy.profile.beforeAfter}
               </h2>
 
               {worker.projects.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">
-                  {copy.profile.noProjects}
-                </p>
+                <p className="mt-3 text-sm text-slate-500">{copy.profile.noProjects}</p>
               ) : (
                 <div className="mt-5 space-y-8">
                   {worker.projects.map((project) => (
@@ -304,102 +273,22 @@ export function WorkerProfileClient({ id }: { id: string }) {
                         hint={copy.profile.dragSlider}
                       />
 
-                      <p className="text-sm text-slate-600">
-                        {project.description}
-                      </p>
+                      <p className="text-sm text-slate-600">{project.description}</p>
                     </div>
                   ))}
                 </div>
               )}
             </Card>
 
-            {/* Customer Reviews */}
-            <Card className="p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-slate-900">
-                  {copy.profile.reviews} ({workerReviews.length})
-                </h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-700">
-                  <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  {avgRating}
-                </span>
-              </div>
-
-              <div className="mt-4 space-y-3">
-                {workerReviews.map((review) => (
-                  <div
-                    key={review.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-bold text-slate-900">
-                        {review.author}
-                      </p>
-                      <div className="flex items-center gap-0.5">
-                        {Array.from({ length: review.rating }).map((_, idx) => (
-                          <Star
-                            key={idx}
-                            className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="mt-1.5 text-sm text-slate-600">
-                      {review.comment}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Leave a Review Section (Customer + Hired only) */}
-              <div className="mt-6 border-t border-slate-100 pt-5">
-                <p className="text-sm font-bold text-slate-900">
-                  {copy.profile.addReview}
-                </p>
-
-                {!isCustomer ? (
-                  <p className="mt-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                    {copy.profile.reviewCustomerOnly}
-                  </p>
-                ) : !hiredByCustomer ? (
-                  <p className="mt-2 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-amber-800">
-                    {copy.profile.reviewHireRequired}
-                  </p>
-                ) : (
-                  <form onSubmit={handleReviewSubmit} className="mt-3 space-y-3">
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <input
-                        type="text"
-                        value={author}
-                        onChange={(e) => setAuthor(e.target.value)}
-                        placeholder="Your name (e.g. Priya Sharma)"
-                        className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                      />
-                      <select
-                        value={rating}
-                        onChange={(e) => setRating(Number(e.target.value))}
-                        aria-label="Rating"
-                        className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                      >
-                        <option value={5}>5 Stars — Excellent</option>
-                        <option value={4}>4 Stars — Good</option>
-                        <option value={3}>3 Stars — Average</option>
-                      </select>
-                    </div>
-                    <textarea
-                      rows={2}
-                      value={comment}
-                      onChange={(e) => setComment(e.target.value)}
-                      placeholder="Share how the work quality and punctuality were..."
-                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
-                    />
-                    <PrimaryButton type="submit">
-                      {submitted ? 'Review Added!' : copy.profile.addReview}
-                    </PrimaryButton>
-                  </form>
-                )}
-              </div>
-            </Card>
+            <WorkerReviewsSection
+              workerId={worker.id}
+              workerReviews={workerReviews}
+              avgRating={avgRating}
+              isCustomer={isCustomer}
+              hiredByCustomer={hiredByCustomer}
+              language={language}
+              onAddReview={addReview}
+            />
           </div>
         </div>
       </div>

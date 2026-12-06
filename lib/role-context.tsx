@@ -1,6 +1,12 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import type { UserRole } from '@/types';
 
 const ROLE_STORAGE_KEY = 'kaam-setu-role-v1';
@@ -24,8 +30,12 @@ interface RoleContextValue {
   resetRoleState: () => void;
 }
 
+/** React context holding active demo role, single owned worker ID, and global toast state. */
 export const RoleContext = createContext<RoleContextValue | null>(null);
 
+/**
+ * Provides role state (`worker` / `customer`) persisted in `localStorage` and toast notifications.
+ */
 export function RoleProvider({ children }: { children: React.ReactNode }) {
   const [role, setRoleState] = useState<UserRole>('customer');
   const [roleChosen, setRoleChosen] = useState(false);
@@ -129,6 +139,9 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Returns active role context helpers; must be called inside `RoleProvider`.
+ */
 export function useRole() {
   const ctx = useContext(RoleContext);
   if (!ctx) {

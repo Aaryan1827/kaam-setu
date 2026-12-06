@@ -27,20 +27,14 @@ import { WorkerIdBadge } from '@/components/ui/Badges';
 
 export function JobsClient() {
   const { role, currentWorkerId } = useRole();
-  const {
-    jobs,
-    workers,
-    applyToJob,
-    acceptApplicant,
-    language,
-  } = useStore();
+  const { jobs, workers, applyToJob, acceptApplicant, language } = useStore();
   const copy = tCopy(language);
 
   const [selectedTrade, setSelectedTrade] = useState<Trade | 'All'>('All');
   const [selectedCity, setSelectedCity] = useState<string>('All');
 
   const activeWorker = currentWorkerId
-    ? workers.find((w) => w.id === currentWorkerId) ?? null
+    ? (workers.find((w) => w.id === currentWorkerId) ?? null)
     : null;
 
   const canPost = can(role, 'postJob');
@@ -161,14 +155,16 @@ export function JobsClient() {
         <div className="grid gap-4 md:grid-cols-2">
           {filteredJobs.map((job) => {
             const tradeMeta = getTradeMeta(job.trade);
-            const hasApplied =
-              activeWorker && job.applicants.includes(activeWorker.id);
+            const hasApplied = activeWorker && job.applicants.includes(activeWorker.id);
             const isHired =
-              activeWorker &&
-              (job.acceptedWorkerIds ?? []).includes(activeWorker.id);
+              activeWorker && (job.acceptedWorkerIds ?? []).includes(activeWorker.id);
 
             return (
-              <Card key={job.id} interactive className="flex flex-col justify-between p-6">
+              <Card
+                key={job.id}
+                interactive
+                className="flex flex-col justify-between p-6"
+              >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
@@ -181,9 +177,7 @@ export function JobsClient() {
                         <span className="text-xs font-semibold text-blue-600">
                           {getTradeLabel(job.trade, language)}
                         </span>
-                        <p className="font-mono text-xs text-slate-400">
-                          {job.id}
-                        </p>
+                        <p className="font-mono text-xs text-slate-400">{job.id}</p>
                       </div>
                     </div>
 
@@ -192,9 +186,7 @@ export function JobsClient() {
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-lg font-bold text-slate-900">
-                    {job.title}
-                  </h2>
+                  <h2 className="mt-4 text-lg font-bold text-slate-900">{job.title}</h2>
 
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {job.description}
@@ -235,8 +227,9 @@ export function JobsClient() {
                             <Link href={`/worker/${wid}`}>
                               <WorkerIdBadge id={wid} />
                             </Link>
-                            {canPost && job.isCustomerCreated && (
-                              accepted ? (
+                            {canPost &&
+                              job.isCustomerCreated &&
+                              (accepted ? (
                                 <span className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-semibold text-[#16A34A]">
                                   {copy.jobs.hired}
                                 </span>
@@ -248,8 +241,7 @@ export function JobsClient() {
                                 >
                                   {copy.jobs.acceptHire}
                                 </button>
-                              )
-                            )}
+                              ))}
                           </div>
                         );
                       })}
@@ -278,7 +270,10 @@ export function JobsClient() {
                       )
                     ) : (
                       <Link href="/onboard" className="block">
-                        <PillButton variant="secondary" className="w-full justify-center">
+                        <PillButton
+                          variant="secondary"
+                          className="w-full justify-center"
+                        >
                           <IdCard className="h-4 w-4 text-blue-600" />
                           {copy.nav.onboard}
                         </PillButton>

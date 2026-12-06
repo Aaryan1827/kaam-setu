@@ -15,9 +15,7 @@ import { PillButton, PrimaryButton } from '@/components/ui/Button';
 const CompareTable = dynamic(
   () => import('@/components/CompareTable').then((m) => m.CompareTable),
   {
-    loading: () => (
-      <div className="skeleton-shimmer h-96 w-full rounded-3xl" />
-    ),
+    loading: () => <div className="skeleton-shimmer h-96 w-full rounded-3xl" />,
   }
 );
 
@@ -68,9 +66,7 @@ export function CompareClient() {
             </h2>
             <p className="text-sm text-slate-500">{copy.compare.emptyDesc}</p>
             <Link href="/workers" className="block pt-2">
-              <PrimaryButton type="button">
-                {copy.compare.browseWorkers}
-              </PrimaryButton>
+              <PrimaryButton type="button">{copy.compare.browseWorkers}</PrimaryButton>
             </Link>
           </Card>
         </div>

@@ -16,16 +16,16 @@ India’s informal skilled workers—masons, electricians, plumbers, carpenters,
 
 ## Features & Problem Mapping
 
-| Feature | What It Does | How It Solves the Problem |
-| --- | --- | --- |
-| **Digital Worker ID & Printable QR Card** | Assigns a unique `KS-XXXX` ID and renders a printable QR card (`qrcode.react`) linking to `/worker/[id]`. | Replaces word-of-mouth anonymity with a portable, scannable identity. |
-| **Before & After Portfolio Slider** | Interactive comparison slider (`BeforeAfterSlider`) for project photos on worker profiles. | Gives customers visual proof of workmanship before hiring. |
-| **KaamScore (0–100) Trust Metric** | Pure scoring engine (`lib/kaamScore.ts`) with expandable breakdown & tiers (`Rising`, `Trusted`, `Expert`). | Summarizes reliability transparently without opaque algorithms. |
-| **Compare Workers (`/compare`)** | Customer-only comparison of up to 3 workers side by side with green `Best` row highlights. | Helps homeowners evaluate skills, experience, and KaamScore objectively. |
-| **Role-Based Access & Dashboards** | First-visit role modal (`Worker` / `Customer`), `Demo mode` toggle, `RoleGate`, and separate dashboards. | Separates worker identity/job-application tools from customer hiring/shortlisting tools. |
-| **Voice-First Onboarding (`/onboard`)** | Web Speech API (`en-IN`, `hi-IN`, `mr-IN`) + `/api/parse-profile` Gemini extraction + editable confirmation form. | Removes literacy and typing barriers for workers creating their profile. |
-| **Local Job Board & Hiring (`/jobs`)** | Customers post jobs (`/jobs/new` with AI scope helper); workers apply with their `KS-ID`; customers accept & hire. | Connects skilled workers directly with local work and enables verified-hire reviews. |
-| **Multilingual UI (`EN \| हिन्दी \| मराठी`)** | Full translation dictionary in `locales/{en,hi,mr}.json` persisted in `localStorage`. | Makes the platform accessible in English, Hindi, and Marathi. |
+| Feature                                      | What It Does                                                                                                       | How It Solves the Problem                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| **Digital Worker ID & Printable QR Card**    | Assigns a unique `KS-XXXX` ID and renders a printable QR card (`qrcode.react`) linking to `/worker/[id]`.          | Replaces word-of-mouth anonymity with a portable, scannable identity.                    |
+| **Before & After Portfolio Slider**          | Interactive comparison slider (`BeforeAfterSlider`) for project photos on worker profiles.                         | Gives customers visual proof of workmanship before hiring.                               |
+| **KaamScore (0–100) Trust Metric**           | Pure scoring engine (`lib/kaamScore.ts`) with expandable breakdown & tiers (`Rising`, `Trusted`, `Expert`).        | Summarizes reliability transparently without opaque algorithms.                          |
+| **Compare Workers (`/compare`)**             | Customer-only comparison of up to 3 workers side by side with green `Best` row highlights.                         | Helps homeowners evaluate skills, experience, and KaamScore objectively.                 |
+| **Role-Based Access & Dashboards**           | First-visit role modal (`Worker` / `Customer`), `Demo mode` toggle, `RoleGate`, and separate dashboards.           | Separates worker identity/job-application tools from customer hiring/shortlisting tools. |
+| **Voice-First Onboarding (`/onboard`)**      | Web Speech API (`en-IN`, `hi-IN`, `mr-IN`) + `/api/parse-profile` Gemini extraction + editable confirmation form.  | Removes literacy and typing barriers for workers creating their profile.                 |
+| **Local Job Board & Hiring (`/jobs`)**       | Customers post jobs (`/jobs/new` with AI scope helper); workers apply with their `KS-ID`; customers accept & hire. | Connects skilled workers directly with local work and enables verified-hire reviews.     |
+| **Multilingual UI (`EN \| हिन्दी \| मराठी`)** | Full translation dictionary in `locales/{en,hi,mr}.json` persisted in `localStorage`.                              | Makes the platform accessible in English, Hindi, and Marathi.                            |
 
 ---
 
@@ -52,27 +52,26 @@ Computed in `lib/kaamScore.ts` (`computeKaamScore(worker, reviews)`), capped at 
 
 ---
 
-## Architecture & Folder Overview
+## Architecture
 
 ```text
-app/
-  page.tsx                  # Landing page, hero stats, trade grid, featured workers
-  workers/page.tsx          # Search & filter directory (trade, city, verified, availability)
-  worker/[id]/page.tsx      # Public profile, printable QR ID, KaamScore breakdown, slider, reviews
-  jobs/page.tsx             # Local job board, apply (Worker) & accept/hire (Customer)
-  jobs/new/page.tsx         # Customer-only job posting form + AI scope helper
-  dashboard/page.tsx        # Role-specific Worker and Customer dashboards
-  onboard/page.tsx          # Worker-only voice-first onboarding + editable confirmation
-  compare/page.tsx          # Customer-only side-by-side worker comparison (2–3 workers)
-  api/ai/route.ts           # Gemini bio & job-scope assistant (with local fallback)
-  api/parse-profile/route.ts# Voice transcript -> structured JSON via @google/genai + zod
-components/                 # AppShell, RoleChooserModal, RoleGate, CompareBar, KaamScoreBadge, UI primitives
-data/                       # Seeded workers.json (15), jobs.json (8), reviews.json (20), trades.ts, i18n.ts
-lib/                        # store.tsx, role-context.tsx, compare-context.tsx, permissions.ts, kaamScore.ts
-locales/                    # en.json, hi.json, mr.json
-public/                     # logo.jpg, illustrated worker avatars (/avatars), before/after SVGs (/portfolio)
-types/index.ts              # Worker, Project, Job, Review, Trade, Language, UserRole
+app/          # Next.js App Router Server pages, error/not-found boundaries, and AI route handlers
+components/   # Modular client islands, role gates, ErrorBoundary, and reusable UI primitives (/ui)
+hooks/        # Custom React hooks (Web Speech API voice capture state machine)
+lib/          # Pure domain logic (KaamScore, permissions, filtering, masking, schemas) & contexts
+data/         # Seeded JSON datasets (15 workers, 8 jobs, 20 reviews), trade constants, and i18n lookup
+locales/      # English (en), Hindi (hi), and Marathi (mr) translation dictionaries
+public/       # Brand logo, illustrated worker avatars (/avatars), and before/after SVGs (/portfolio)
+types/        # Shared TypeScript interfaces (Worker, Project, Job, Review, Trade, Language, UserRole)
+tests/        # Vitest unit, mocked API route, and @testing-library/react component test suites
 ```
+
+## Design Decisions
+
+- **Client-Side Demo State (`localStorage` + `RoleContext`):** Chosen for zero-friction hackathon and Vercel deployment without database provisioning; easily swappable for Supabase Postgres + Auth later.
+- **Strict `zod` Validation on `/api/parse-profile`:** Normalizes case-insensitive trade names, coerces nulls, and clamps numeric bounds (`0–60` years, `<= 6` skills) so untrusted voice transcripts never corrupt client state.
+- **Why `gemini-4-hydrogen` (with `ThinkingLevel.LOW`):** Fast structured JSON extraction (`responseMimeType: "application/json"`, `responseSchema`) across English, Hindi, and Marathi transcripts, configurable via `GEMINI_MODEL`.
+- **Why In-Memory Rate Limiting (and Its Limits):** Zero-dependency `Map` caps requests at 10/min per IP and prunes expired/oldest entries (`maxEntries = 1000`); in multi-instance serverless deployments each instance tracks its own counter, so production should move this to Redis/Upstash.
 
 ---
 
@@ -97,10 +96,10 @@ types/index.ts              # Worker, Project, Job, Review, Trade, Language, Use
 
 ## Environment Variables
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `GEMINI_API_KEY` | For AI routes | `""` | Server-only Gemini API key used by `/api/parse-profile` and `/api/ai`. |
-| `GEMINI_MODEL` | No | `gemini-4-hydrogen` | Model name used by `/api/parse-profile`. |
+| Variable         | Required      | Default             | Description                                                            |
+| ---------------- | ------------- | ------------------- | ---------------------------------------------------------------------- |
+| `GEMINI_API_KEY` | For AI routes | `""`                | Server-only Gemini API key used by `/api/parse-profile` and `/api/ai`. |
+| `GEMINI_MODEL`   | No            | `gemini-4-hydrogen` | Model name used by `/api/parse-profile`.                               |
 
 > Never commit `.env.local`. It is excluded via `.gitignore`.
 
@@ -112,12 +111,26 @@ types/index.ts              # Worker, Project, Job, Review, Trade, Language, Use
 - `npm run build` — Build production bundle & run TypeScript checks
 - `npm run start` — Serve production build
 - `npm run lint` — Run ESLint
+- `npm run typecheck` — Run TypeScript (`tsc --noEmit`)
+- `npm run format` — Format source files with Prettier
+- `npm test` — Run Vitest unit, API, and component tests
+- `npm run test:coverage` — Run Vitest with V8 coverage thresholds & HTML/JSON report
 
 ---
 
 ## Testing
 
-No automated test runner (e.g., Jest/Vitest) is configured in `package.json`. Verification is performed via `npm run build` (TypeScript + Next.js route compilation) and manual end-to-end checks across routes and API endpoints.
+Automated tests are powered by **Vitest**, **@testing-library/react**, and **V8 coverage** (`vitest.config.ts`):
+
+- **Unit tests (`tests/kaamScore.test.ts`, `tests/permissions.test.ts`, `tests/lib.test.tsx`):**
+  - `computeKaamScore`: boundaries, caps, `Rising`/`Trusted`/`Expert` tiers, zero verified jobs, unconfirmed review filtering.
+  - `can(role, action)` & `canEditProfile`: all 14 role/action pairs and single-profile ownership.
+  - `maskPhone`, `i18n` (`en`/`hi`/`mr` + missing-key fallback), `filterWorkers`, `RoleProvider`, `CompareProvider`, and `StoreProvider` hire-gated review flow.
+- **API route tests (`tests/parseProfile.test.ts`, `tests/parseProfileApi.test.ts`):**
+  - Input/output `zod` normalization & clamping, rate-limiter window & eviction, valid transcript, empty/oversized/invalid JSON (`400`), missing `GEMINI_API_KEY` (`500`), upstream SDK errors (`502`, never leaking raw errors or keys), malformed model output (`502`), and `429` rate limiting using mocked `@google/genai` (never calls the live Gemini API).
+- **Component tests (`tests/components.test.tsx`):**
+  - `WorkerCard`, `KaamScoreBadge`, `AppShell` language switcher (`EN | हिन्दी | मराठी`), `RoleGate` redirects, `CompareBar` (max 3, enabled at 2+), and `BeforeAfterSlider`.
+- **CI (`.github/workflows/ci.yml`):** Runs `npm ci`, `npm run lint`, `npm run test:coverage`, uploads `coverage/`, and runs `npm run build` on every push and pull request. _(Playwright browser E2E smoke tests are omitted to keep local and CI runs fast.)_
 
 ---
 

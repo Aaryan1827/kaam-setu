@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import {
   ArrowRight,
@@ -31,9 +32,7 @@ const QrCodeBox = dynamic(
   () => import('@/components/QrCodeBox').then((m) => m.QrCodeBox),
   {
     ssr: false,
-    loading: () => (
-      <div className="skeleton-shimmer h-[56px] w-[56px] rounded-xl" />
-    ),
+    loading: () => <div className="skeleton-shimmer h-[56px] w-[56px] rounded-xl" />,
   }
 );
 
@@ -74,9 +73,7 @@ export function HomeClient() {
                 {copy.hero.subtitle}
               </p>
 
-              <p className="text-sm font-semibold text-blue-700">
-                {copy.tagline}
-              </p>
+              <p className="text-sm font-semibold text-blue-700">{copy.tagline}</p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link href="/workers" className="sm:w-auto">
@@ -88,16 +85,12 @@ export function HomeClient() {
                 <div className="flex gap-2.5">
                   {can(role, 'createWorkerProfile') && (
                     <Link
-                      href={
-                        currentWorkerId ? `/worker/${currentWorkerId}` : '/onboard'
-                      }
+                      href={currentWorkerId ? `/worker/${currentWorkerId}` : '/onboard'}
                       className="flex-1 sm:flex-initial"
                     >
                       <PillButton variant="secondary" className="w-full py-3.5 px-5">
                         <IdCard className="h-4 w-4 text-blue-600" />
-                        {currentWorkerId
-                          ? copy.nav.myProfile
-                          : copy.hero.ctaCreateId}
+                        {currentWorkerId ? copy.nav.myProfile : copy.hero.ctaCreateId}
                       </PillButton>
                     </Link>
                   )}
@@ -130,9 +123,7 @@ export function HomeClient() {
                     <p className="text-xl font-extrabold text-slate-900">
                       {stat.value}
                     </p>
-                    <p className="text-xs font-medium text-slate-500">
-                      {stat.label}
-                    </p>
+                    <p className="text-xs font-medium text-slate-500">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -144,11 +135,12 @@ export function HomeClient() {
                 <Card className="overflow-hidden border-slate-200 p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src={spotlight.photo}
                         alt={spotlight.name}
                         width={56}
                         height={56}
+                        unoptimized
                         className="h-14 w-14 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
                       />
                       <div>
@@ -162,7 +154,8 @@ export function HomeClient() {
                           {spotlight.name}
                         </p>
                         <p className="text-xs text-slate-500">
-                          {getTradeLabel(spotlight.trade, language)} · {spotlight.area}, {spotlight.city}
+                          {getTradeLabel(spotlight.trade, language)} · {spotlight.area},{' '}
+                          {spotlight.city}
                         </p>
                       </div>
                     </div>
@@ -219,9 +212,7 @@ export function HomeClient() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">
               {copy.sections.tradesTitle}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              {copy.sections.tradesSub}
-            </p>
+            <p className="mt-1 text-sm text-slate-500">{copy.sections.tradesSub}</p>
           </div>
           <Link
             href="/workers"
@@ -242,9 +233,7 @@ export function HomeClient() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">
               {copy.sections.featuredTitle}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              {copy.sections.featuredSub}
-            </p>
+            <p className="mt-1 text-sm text-slate-500">{copy.sections.featuredSub}</p>
           </div>
           <Link
             href="/workers"
@@ -299,9 +288,7 @@ export function HomeClient() {
                     {item.step}
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900">
-                  {item.title}
-                </h3>
+                <h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {item.desc}
                 </p>

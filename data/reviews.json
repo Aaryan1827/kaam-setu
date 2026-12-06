@@ -1,22 +1,162 @@
 [
-  { "id": "REV-1", "workerId": "KS-0001", "rating": 5, "comment": "Rameshwar ji leveled our entire living room marble perfectly. Zero hollow spots and always on time.", "author": "Anurag Jain", "date": "2026-10-12" },
-  { "id": "REV-2", "workerId": "KS-0001", "rating": 5, "comment": "Solved a 2-year bathroom seepage problem cleanly. Neat work and fair daily rate.", "author": "Sunita Rathore", "date": "2026-09-20" },
-  { "id": "REV-3", "workerId": "KS-0002", "rating": 5, "comment": "Labeled every MCB switch clearly and fixed our tripping geyser load in under two hours.", "author": "Deepak Bansal", "date": "2026-11-02" },
-  { "id": "REV-4", "workerId": "KS-0002", "rating": 4, "comment": "Very systematic wiring and clean earthing check. Recommended for older flats.", "author": "Neha Kapoor", "date": "2026-09-14" },
-  { "id": "REV-5", "workerId": "KS-0003", "rating": 5, "comment": "Mahesh traced a hidden wall leak without breaking half the bathroom. Saved us thousands.", "author": "Prashant Deshmukh", "date": "2026-10-05" },
-  { "id": "REV-6", "workerId": "KS-0003", "rating": 5, "comment": "Clean CPVC joints and explained how to maintain the pressure pump.", "author": "Rutuja Joshi", "date": "2026-08-19" },
-  { "id": "REV-7", "workerId": "KS-0004", "rating": 5, "comment": "Our modular kitchen looks showroom-grade. Hinges and drawers glide effortlessly.", "author": "Bhavin Patel", "date": "2026-10-15" },
-  { "id": "REV-8", "workerId": "KS-0004", "rating": 5, "comment": "Honest wood material guidance and finished before Diwali as promised.", "author": "Kavita Desai", "date": "2026-09-28" },
-  { "id": "REV-9", "workerId": "KS-0005", "rating": 5, "comment": "Covered all furniture properly before sanding and left crisp wall-to-ceiling lines.", "author": "Saurabh Mishra", "date": "2026-10-10" },
-  { "id": "REV-10", "workerId": "KS-0006", "rating": 5, "comment": "Strong weld joints on our sliding gate and super smooth bearings.", "author": "Manjunath Shetty", "date": "2026-11-01" },
-  { "id": "REV-11", "workerId": "KS-0006", "rating": 4, "comment": "Good fabrication finish and delivered on schedule.", "author": "Divya Hegde", "date": "2026-09-09" },
-  { "id": "REV-12", "workerId": "KS-0007", "rating": 5, "comment": "Installed our boutique lighting cleanly and balanced all three phases.", "author": "Garima Agarwal", "date": "2026-08-29" },
-  { "id": "REV-13", "workerId": "KS-0008", "rating": 4, "comment": "Solid granite countertop cut and neat wall plastering in the utility.", "author": "Amol Gokhale", "date": "2026-09-17" },
-  { "id": "REV-14", "workerId": "KS-0009", "rating": 5, "comment": "Harpreet built our study desk and TV unit with zero gaps against an uneven wall.", "author": "Simran Kaur", "date": "2026-10-22" },
-  { "id": "REV-15", "workerId": "KS-0010", "rating": 4, "comment": "Prompt visit and fixed the leaking washbasin angle valve quickly.", "author": "Alok Pandey", "date": "2026-09-19" },
-  { "id": "REV-16", "workerId": "KS-0011", "rating": 5, "comment": "Zero paint drops on our wooden floor. The accent wall looks vibrant.", "author": "Rhea Fernandes", "date": "2026-10-14" },
-  { "id": "REV-17", "workerId": "KS-0012", "rating": 5, "comment": "Sturdy child-safe balcony grill and very polite crew.", "author": "Hiren Trivedi", "date": "2026-09-03" },
-  { "id": "REV-18", "workerId": "KS-0013", "rating": 5, "comment": "True master craftsman for stone paving. Our courtyard drains rainwater effortlessly now.", "author": "Farhan Siddiqui", "date": "2026-08-12" },
-  { "id": "REV-19", "workerId": "KS-0014", "rating": 4, "comment": "Configured all smart switches neatly and labeled the neutral lines.", "author": "Tanvi Kulkarni", "date": "2026-10-25" },
-  { "id": "REV-20", "workerId": "KS-0015", "rating": 5, "comment": "Hard-water softener bypass works like a charm. Very knowledgeable.", "author": "Arjun Nambiar", "date": "2026-11-04" }
+  {
+    "id": "REV-1",
+    "workerId": "KS-0001",
+    "rating": 5,
+    "comment": "Rameshwar ji leveled our entire living room marble perfectly. Zero hollow spots and always on time.",
+    "author": "Anurag Jain",
+    "date": "2026-10-12"
+  },
+  {
+    "id": "REV-2",
+    "workerId": "KS-0001",
+    "rating": 5,
+    "comment": "Solved a 2-year bathroom seepage problem cleanly. Neat work and fair daily rate.",
+    "author": "Sunita Rathore",
+    "date": "2026-09-20"
+  },
+  {
+    "id": "REV-3",
+    "workerId": "KS-0002",
+    "rating": 5,
+    "comment": "Labeled every MCB switch clearly and fixed our tripping geyser load in under two hours.",
+    "author": "Deepak Bansal",
+    "date": "2026-11-02"
+  },
+  {
+    "id": "REV-4",
+    "workerId": "KS-0002",
+    "rating": 4,
+    "comment": "Very systematic wiring and clean earthing check. Recommended for older flats.",
+    "author": "Neha Kapoor",
+    "date": "2026-09-14"
+  },
+  {
+    "id": "REV-5",
+    "workerId": "KS-0003",
+    "rating": 5,
+    "comment": "Mahesh traced a hidden wall leak without breaking half the bathroom. Saved us thousands.",
+    "author": "Prashant Deshmukh",
+    "date": "2026-10-05"
+  },
+  {
+    "id": "REV-6",
+    "workerId": "KS-0003",
+    "rating": 5,
+    "comment": "Clean CPVC joints and explained how to maintain the pressure pump.",
+    "author": "Rutuja Joshi",
+    "date": "2026-08-19"
+  },
+  {
+    "id": "REV-7",
+    "workerId": "KS-0004",
+    "rating": 5,
+    "comment": "Our modular kitchen looks showroom-grade. Hinges and drawers glide effortlessly.",
+    "author": "Bhavin Patel",
+    "date": "2026-10-15"
+  },
+  {
+    "id": "REV-8",
+    "workerId": "KS-0004",
+    "rating": 5,
+    "comment": "Honest wood material guidance and finished before Diwali as promised.",
+    "author": "Kavita Desai",
+    "date": "2026-09-28"
+  },
+  {
+    "id": "REV-9",
+    "workerId": "KS-0005",
+    "rating": 5,
+    "comment": "Covered all furniture properly before sanding and left crisp wall-to-ceiling lines.",
+    "author": "Saurabh Mishra",
+    "date": "2026-10-10"
+  },
+  {
+    "id": "REV-10",
+    "workerId": "KS-0006",
+    "rating": 5,
+    "comment": "Strong weld joints on our sliding gate and super smooth bearings.",
+    "author": "Manjunath Shetty",
+    "date": "2026-11-01"
+  },
+  {
+    "id": "REV-11",
+    "workerId": "KS-0006",
+    "rating": 4,
+    "comment": "Good fabrication finish and delivered on schedule.",
+    "author": "Divya Hegde",
+    "date": "2026-09-09"
+  },
+  {
+    "id": "REV-12",
+    "workerId": "KS-0007",
+    "rating": 5,
+    "comment": "Installed our boutique lighting cleanly and balanced all three phases.",
+    "author": "Garima Agarwal",
+    "date": "2026-08-29"
+  },
+  {
+    "id": "REV-13",
+    "workerId": "KS-0008",
+    "rating": 4,
+    "comment": "Solid granite countertop cut and neat wall plastering in the utility.",
+    "author": "Amol Gokhale",
+    "date": "2026-09-17"
+  },
+  {
+    "id": "REV-14",
+    "workerId": "KS-0009",
+    "rating": 5,
+    "comment": "Harpreet built our study desk and TV unit with zero gaps against an uneven wall.",
+    "author": "Simran Kaur",
+    "date": "2026-10-22"
+  },
+  {
+    "id": "REV-15",
+    "workerId": "KS-0010",
+    "rating": 4,
+    "comment": "Prompt visit and fixed the leaking washbasin angle valve quickly.",
+    "author": "Alok Pandey",
+    "date": "2026-09-19"
+  },
+  {
+    "id": "REV-16",
+    "workerId": "KS-0011",
+    "rating": 5,
+    "comment": "Zero paint drops on our wooden floor. The accent wall looks vibrant.",
+    "author": "Rhea Fernandes",
+    "date": "2026-10-14"
+  },
+  {
+    "id": "REV-17",
+    "workerId": "KS-0012",
+    "rating": 5,
+    "comment": "Sturdy child-safe balcony grill and very polite crew.",
+    "author": "Hiren Trivedi",
+    "date": "2026-09-03"
+  },
+  {
+    "id": "REV-18",
+    "workerId": "KS-0013",
+    "rating": 5,
+    "comment": "True master craftsman for stone paving. Our courtyard drains rainwater effortlessly now.",
+    "author": "Farhan Siddiqui",
+    "date": "2026-08-12"
+  },
+  {
+    "id": "REV-19",
+    "workerId": "KS-0014",
+    "rating": 4,
+    "comment": "Configured all smart switches neatly and labeled the neutral lines.",
+    "author": "Tanvi Kulkarni",
+    "date": "2026-10-25"
+  },
+  {
+    "id": "REV-20",
+    "workerId": "KS-0015",
+    "rating": 5,
+    "comment": "Hard-water softener bypass works like a charm. Very knowledgeable.",
+    "author": "Arjun Nambiar",
+    "date": "2026-11-04"
+  }
 ]

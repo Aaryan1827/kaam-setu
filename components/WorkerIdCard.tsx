@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { MapPin, Phone, Printer, Share2, Check } from 'lucide-react';
 import type { Worker } from '@/types';
@@ -20,9 +21,7 @@ const QrCodeBox = dynamic(
   () => import('@/components/QrCodeBox').then((m) => m.QrCodeBox),
   {
     ssr: false,
-    loading: () => (
-      <div className="skeleton-shimmer h-[84px] w-[84px] rounded-xl" />
-    ),
+    loading: () => <div className="skeleton-shimmer h-[84px] w-[84px] rounded-xl" />,
   }
 );
 
@@ -68,9 +67,7 @@ export function WorkerIdCard({
               <p className="text-xs font-semibold tracking-widest uppercase opacity-90">
                 KAAM-SETU DIGITAL ID
               </p>
-              <p className="text-[11px] opacity-85">
-                Har Hunar Ki Pehchaan
-              </p>
+              <p className="text-[11px] opacity-85">Har Hunar Ki Pehchaan</p>
             </div>
             <span className="rounded-full bg-white/20 px-3 py-1 font-mono text-xs font-bold text-white backdrop-blur-sm">
               {worker.id}
@@ -80,24 +77,24 @@ export function WorkerIdCard({
 
         <div className="p-5">
           <div className="flex items-start gap-4">
-            <img
+            <Image
               src={worker.photo}
               alt={worker.name}
+              width={80}
+              height={80}
+              unoptimized
               className="h-20 w-20 shrink-0 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <WorkerIdBadge id={worker.id} />
-                {worker.verified && (
-                  <VerifiedBadge label={copy.workerCard.verified} />
-                )}
+                {worker.verified && <VerifiedBadge label={copy.workerCard.verified} />}
               </div>
               <h2 className="mt-1.5 truncate text-xl font-bold text-slate-900">
                 {worker.name}
               </h2>
               <p className="text-sm font-semibold text-blue-600">
-                {tradeLabel} ·{' '}
-                {worker.experienceYears} {copy.workerCard.yearsExp}
+                {tradeLabel} · {worker.experienceYears} {copy.workerCard.yearsExp}
               </p>
               <div className="mt-2">
                 <AvailabilityBadge

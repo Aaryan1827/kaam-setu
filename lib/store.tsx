@@ -23,7 +23,17 @@ interface StoreState {
   updateWorkerAvailability: (id: string, availability: Worker['availability']) => void;
   updateWorkerBio: (id: string, bio: string) => void;
   addProjectToWorker: (workerId: string, project: Omit<Project, 'id'>) => void;
-  addJob: (job: Omit<Job, 'id' | 'applicants' | 'acceptedWorkerIds' | 'isCustomerCreated' | 'createdAt' | 'status'>) => Job | null;
+  addJob: (
+    job: Omit<
+      Job,
+      | 'id'
+      | 'applicants'
+      | 'acceptedWorkerIds'
+      | 'isCustomerCreated'
+      | 'createdAt'
+      | 'status'
+    >
+  ) => Job | null;
   applyToJob: (jobId: string, workerId: string) => void;
   acceptApplicant: (jobId: string, workerId: string) => void;
   toggleShortlist: (workerId: string) => void;
@@ -36,6 +46,9 @@ const STORAGE_KEY = 'kaam-setu-state-v2';
 
 const StoreContext = createContext<StoreState | null>(null);
 
+/**
+ * Provides seeded workers, jobs, reviews, precomputed KaamScores, and role-enforced mutations.
+ */
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const { role, currentWorkerId, setCurrentWorkerId, resetRoleState } = useRole();
 
@@ -112,18 +125,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return newWorker;
   };
 
-  const updateWorkerAvailability = (id: string, availability: Worker['availability']) => {
+  const updateWorkerAvailability = (
+    id: string,
+    availability: Worker['availability']
+  ) => {
     if (!canEditProfile(role, currentWorkerId, id)) return;
-    setWorkers((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, availability } : w))
-    );
+    setWorkers((prev) => prev.map((w) => (w.id === id ? { ...w, availability } : w)));
   };
 
   const updateWorkerBio = (id: string, bio: string) => {
     if (!canEditProfile(role, currentWorkerId, id)) return;
-    setWorkers((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, bio } : w))
-    );
+    setWorkers((prev) => prev.map((w) => (w.id === id ? { ...w, bio } : w)));
   };
 
   const addProjectToWorker = (workerId: string, project: Omit<Project, 'id'>) => {
@@ -133,9 +145,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const id = `PRJ-${Date.now().toString().slice(-4)}`;
     setWorkers((prev) =>
       prev.map((w) =>
-        w.id === workerId
-          ? { ...w, projects: [{ ...project, id }, ...w.projects] }
-          : w
+        w.id === workerId ? { ...w, projects: [{ ...project, id }, ...w.projects] } : w
       )
     );
   };
@@ -143,7 +153,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const addJob = (
     input: Omit<
       Job,
-      'id' | 'applicants' | 'acceptedWorkerIds' | 'isCustomerCreated' | 'createdAt' | 'status'
+      | 'id'
+      | 'applicants'
+      | 'acceptedWorkerIds'
+      | 'isCustomerCreated'
+      | 'createdAt'
+      | 'status'
     >
   ): Job | null => {
     if (!can(role, 'postJob')) return null;
@@ -272,6 +287,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * Returns application data store and mutation handlers; must be called inside `StoreProvider`.
+ */
 export function useStore() {
   const ctx = useContext(StoreContext);
   if (!ctx) {

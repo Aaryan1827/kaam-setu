@@ -2,6 +2,7 @@
 
 import React, { memo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Bookmark, CheckSquare, MapPin, Square, Star } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useRole } from '@/lib/role-context';
@@ -23,13 +24,8 @@ import { TradeIcon } from '@/components/TradeIcon';
 export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker }) {
   const { role } = useRole();
   const { compareIds, toggleCompare } = useCompare();
-  const {
-    language,
-    reviews,
-    kaamScores,
-    shortlistedWorkerIds,
-    toggleShortlist,
-  } = useStore();
+  const { language, reviews, kaamScores, shortlistedWorkerIds, toggleShortlist } =
+    useStore();
   const copy = tCopy(language);
   const tradeLabel = getTradeLabel(worker.trade, language);
   const isShortlisted = shortlistedWorkerIds.includes(worker.id);
@@ -40,8 +36,7 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
   const avgRating =
     workerReviews.length > 0
       ? (
-          workerReviews.reduce((acc, r) => acc + r.rating, 0) /
-          workerReviews.length
+          workerReviews.reduce((acc, r) => acc + r.rating, 0) / workerReviews.length
         ).toFixed(1)
       : '4.8';
 
@@ -50,11 +45,12 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
       <Card interactive className="flex h-full flex-col justify-between p-5">
         <div>
           <div className="flex items-start gap-3.5">
-            <img
+            <Image
               src={worker.photo}
               alt={worker.name}
               width={64}
               height={64}
+              unoptimized
               className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
             />
             <div className="min-w-0 flex-1">
@@ -119,9 +115,7 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
             </div>
           </div>
 
-          <p className="mt-3 line-clamp-2 text-sm text-slate-600">
-            {worker.bio}
-          </p>
+          <p className="mt-3 line-clamp-2 text-sm text-slate-600">{worker.bio}</p>
 
           <div className="mt-3 flex items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">

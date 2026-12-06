@@ -1,3 +1,9 @@
+/**
+ * Masks a phone number while keeping the country/leading prefix and last 3 digits.
+ *
+ * @param phone Raw phone string (e.g. `+91 98000 00101`).
+ * @returns Masked phone string, or `•••••` if fewer than 5 digits are present.
+ */
 export function maskPhone(phone: string): string {
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 5) return '•••••';

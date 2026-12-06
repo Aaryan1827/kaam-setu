@@ -127,7 +127,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         code: 'upstream_error',
-        error: "Couldn't reach the voice service. Please try again or type your details.",
+        error:
+          "Couldn't reach the voice service. Please try again or type your details.",
       },
       { status: 502 }
     );

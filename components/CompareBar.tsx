@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Scale, X } from 'lucide-react';
 import { useRole } from '@/lib/role-context';
@@ -33,11 +34,14 @@ export function CompareBar() {
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex -space-x-2">
             {selectedWorkers.map((w) => (
-              <img
+              <Image
                 key={w.id}
                 src={w.photo}
                 alt={w.name}
                 title={w.name}
+                width={36}
+                height={36}
+                unoptimized
                 className="h-9 w-9 rounded-full border-2 border-white bg-sky-50 object-cover shadow-sm"
               />
             ))}

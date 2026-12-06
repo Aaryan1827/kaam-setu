@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  Droplets,
-  Flame,
-  Hammer,
-  PaintRoller,
-  Ruler,
-  Zap,
-} from 'lucide-react';
+import { Droplets, Flame, Hammer, PaintRoller, Ruler, Zap } from 'lucide-react';
 import type { Trade } from '@/types';
 
 export function TradeIcon({
