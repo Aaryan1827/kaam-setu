@@ -4,7 +4,7 @@ import React, { memo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Bookmark, CheckSquare, MapPin, Square, Star } from 'lucide-react';
-import type { Trade, Worker } from '@/types';
+import type { Worker } from '@/types';
 import { useRole } from '@/lib/role-context';
 import { useCompare } from '@/lib/compare-context';
 import { can } from '@/lib/permissions';
@@ -20,15 +20,6 @@ import {
 } from '@/components/ui/Badges';
 import { KaamScoreBadge } from '@/components/KaamScoreBadge';
 import { TradeIcon } from '@/components/TradeIcon';
-
-const TRADE_ACCENT_BAR: Record<Trade, string> = {
-  Mason: 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]',
-  Electrician: 'bg-gradient-to-r from-amber-500 to-yellow-400',
-  Plumber: 'bg-gradient-to-r from-cyan-600 to-sky-400',
-  Carpenter: 'bg-gradient-to-r from-orange-500 to-amber-400',
-  Painter: 'bg-gradient-to-r from-indigo-600 to-sky-400',
-  Welder: 'bg-gradient-to-r from-[#16A34A] to-emerald-400',
-};
 
 export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker }) {
   const { role } = useRole();
@@ -52,11 +43,8 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
 
   return (
     <Link href={`/worker/${worker.id}`} className="block h-full">
-      <Card interactive className="flex h-full flex-col overflow-hidden">
-        {/* Thin trade-coloured top accent bar */}
-        <div className={`h-1.5 w-full ${TRADE_ACCENT_BAR[worker.trade]}`} />
-
-        <div className="flex flex-1 flex-col p-5">
+      <Card interactive className="flex h-full flex-col p-5">
+        <div className="flex flex-1 flex-col">
           {/* Top Row: Larger avatar with green verified ring + KaamScore focal badge */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3.5 min-w-0">
@@ -160,10 +148,10 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
             )}
           </div>
 
-          {/* Pinned bottom meta & action row */}
-          <div className="mt-auto pt-4">
-            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-              <div className="flex min-w-0 items-center gap-2">
+          {/* Pinned bottom meta & action rows */}
+          <div className="mt-auto space-y-3 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="shrink-0 whitespace-nowrap">
                 <AvailabilityBadge
                   availability={worker.availability}
                   labels={{
@@ -172,41 +160,43 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
                     soon: copy.workerCard.soon,
                   }}
                 />
-                <span className="hidden min-w-0 items-center gap-1 truncate text-xs font-medium text-slate-600 sm:inline-flex">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                  <span className="truncate">{worker.city}</span>
-                </span>
               </div>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                <span>{worker.city}</span>
+              </span>
+            </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                {canShortlist && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      toggleCompare(worker.id, copy.compare.maxToast);
-                    }}
-                    className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer ${
-                      isCompared
-                        ? 'border-blue-500 bg-sky-50 text-blue-700'
-                        : 'border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    {isCompared ? (
-                      <CheckSquare className="h-3.5 w-3.5 text-blue-600" />
-                    ) : (
-                      <Square className="h-3.5 w-3.5 text-slate-500" />
-                    )}
-                    <span>{isCompared ? copy.compare.added : copy.compare.btn}</span>
-                  </button>
-                )}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              {canShortlist ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleCompare(worker.id, copy.compare.maxToast);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer ${
+                    isCompared
+                      ? 'border-blue-500 bg-sky-50 text-blue-700'
+                      : 'border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {isCompared ? (
+                    <CheckSquare className="h-3.5 w-3.5 text-blue-600" />
+                  ) : (
+                    <Square className="h-3.5 w-3.5 text-slate-500" />
+                  )}
+                  <span>{isCompared ? copy.compare.added : copy.compare.btn}</span>
+                </button>
+              ) : (
+                <span />
+              )}
 
-                <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-700">
-                  {copy.workerCard.viewProfile}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-700">
+                {copy.workerCard.viewProfile}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
             </div>
           </div>
         </div>

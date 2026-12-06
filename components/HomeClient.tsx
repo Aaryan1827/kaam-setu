@@ -235,7 +235,7 @@ export function HomeClient() {
                     style={{ animationDelay: '1.2s' }}
                   >
                     <BadgeCheck className="h-3.5 w-3.5" />
-                    <span>✓ {copy.workerCard.verified}</span>
+                    <span>{copy.workerCard.verified}</span>
                   </div>
                 )}
 
