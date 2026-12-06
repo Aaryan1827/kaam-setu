@@ -39,140 +39,166 @@ export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker 
           workerReviews.reduce((acc, r) => acc + r.rating, 0) / workerReviews.length
         ).toFixed(1)
       : '4.8';
+  const extraSkillsCount = Math.max(0, worker.skills.length - 3);
 
   return (
     <Link href={`/worker/${worker.id}`} className="block h-full">
-      <Card interactive className="flex h-full flex-col justify-between p-5">
-        <div>
-          <div className="flex items-start gap-3.5">
-            <Image
-              src={worker.photo}
-              alt={worker.name}
-              width={64}
-              height={64}
-              unoptimized
-              className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center justify-between gap-1.5">
+      <Card interactive className="flex h-full flex-col p-5">
+        <div className="flex flex-1 flex-col">
+          {/* Top Row: Larger avatar with green verified ring + KaamScore focal badge */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div
+                className={`aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-sky-50 ${
+                  worker.verified
+                    ? 'ring-2 ring-[#16A34A] ring-offset-2'
+                    : 'border border-slate-200/80'
+                }`}
+              >
+                <Image
+                  src={worker.photo}
+                  alt={worker.name}
+                  width={80}
+                  height={80}
+                  unoptimized
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <WorkerIdBadge id={worker.id} />
                   {worker.verified && <VerifiedTickOnly />}
-                  <KaamScoreBadge score={kaamScore} compact />
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
-                    <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {avgRating}
-                    <span className="font-normal text-slate-400">
-                      ({workerReviews.length})
-                    </span>
+                <h3 className="mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-slate-900">
+                  {worker.name}
+                </h3>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-sm font-semibold text-blue-700">
+                  <TradeIcon trade={worker.trade} className="h-4 w-4 shrink-0" />
+                  <span>{tradeLabel}</span>
+                  <span className="text-slate-400" aria-hidden="true">
+                    •
                   </span>
-                  {canShortlist && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleShortlist(worker.id);
-                      }}
-                      aria-label={
-                        isShortlisted
-                          ? copy.workerCard.shortlisted
-                          : copy.workerCard.shortlist
-                      }
-                      title={
-                        isShortlisted
-                          ? copy.workerCard.shortlisted
-                          : copy.workerCard.shortlist
-                      }
-                      className={`rounded-full p-1.5 transition-colors cursor-pointer ${
-                        isShortlisted
-                          ? 'bg-sky-100 text-blue-600'
-                          : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
-                      }`}
-                    >
-                      <Bookmark
-                        className={`h-3.5 w-3.5 ${isShortlisted ? 'fill-blue-600' : ''}`}
-                      />
-                    </button>
-                  )}
+                  <span className="font-medium text-slate-600">
+                    {worker.experienceYears} {copy.workerCard.yearsExp}
+                  </span>
                 </div>
               </div>
-
-              <h3 className="mt-1.5 line-clamp-2 text-lg leading-snug font-bold text-slate-900">
-                {worker.name}
-              </h3>
-
-              <div className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-blue-600">
-                <TradeIcon trade={worker.trade} className="h-4 w-4 shrink-0" />
-                <span>{tradeLabel}</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-500">
-                  {worker.experienceYears} {copy.workerCard.yearsExp}
-                </span>
-              </div>
             </div>
-          </div>
 
-          <p className="mt-3 line-clamp-2 text-sm text-slate-600">{worker.bio}</p>
-
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5">
-              {worker.skills.slice(0, 3).map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
             {canShortlist && (
               <button
                 type="button"
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  toggleCompare(worker.id, copy.compare.maxToast);
+                  toggleShortlist(worker.id);
                 }}
-                className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  isCompared
-                    ? 'border-blue-500 bg-sky-50 text-blue-700'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                aria-label={
+                  isShortlisted
+                    ? copy.workerCard.shortlisted
+                    : copy.workerCard.shortlist
+                }
+                title={
+                  isShortlisted
+                    ? copy.workerCard.shortlisted
+                    : copy.workerCard.shortlist
+                }
+                className={`shrink-0 rounded-lg p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer ${
+                  isShortlisted
+                    ? 'bg-sky-100 text-blue-700'
+                    : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
                 }`}
               >
-                {isCompared ? (
-                  <CheckSquare className="h-3.5 w-3.5 text-blue-600" />
-                ) : (
-                  <Square className="h-3.5 w-3.5 text-slate-400" />
-                )}
-                <span>{isCompared ? copy.compare.added : copy.compare.btn}</span>
+                <Bookmark
+                  className={`h-4 w-4 ${isShortlisted ? 'fill-blue-700' : ''}`}
+                />
               </button>
             )}
           </div>
-        </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <AvailabilityBadge
-              availability={worker.availability}
-              labels={{
-                available: copy.workerCard.available,
-                busy: copy.workerCard.busy,
-                soon: copy.workerCard.soon,
-              }}
-            />
-            <span className="hidden min-w-0 items-center gap-1 truncate text-xs text-slate-500 sm:inline-flex">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-              <span className="truncate">{worker.city}</span>
+          {/* Focal KaamScore ring + Star Rating */}
+          <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-slate-50/90 px-3 py-2 ring-1 ring-slate-200/70">
+            <KaamScoreBadge score={kaamScore} />
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <span>{avgRating}</span>
+              <span className="font-normal text-slate-600">
+                ({workerReviews.length})
+              </span>
             </span>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-600">
-            {copy.workerCard.viewProfile}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </span>
+          <p className="mt-3 line-clamp-2 text-sm text-slate-600">{worker.bio}</p>
+
+          {/* Max 3 skills + "+n" */}
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
+            {worker.skills.slice(0, 3).map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700"
+              >
+                {skill}
+              </span>
+            ))}
+            {extraSkillsCount > 0 && (
+              <span className="rounded-full border border-slate-200/80 bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                +{extraSkillsCount}
+              </span>
+            )}
+          </div>
+
+          {/* Pinned bottom meta & action rows */}
+          <div className="mt-auto space-y-3 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="shrink-0 whitespace-nowrap">
+                <AvailabilityBadge
+                  availability={worker.availability}
+                  labels={{
+                    available: copy.workerCard.available,
+                    busy: copy.workerCard.busy,
+                    soon: copy.workerCard.soon,
+                  }}
+                />
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                <span>{worker.city}</span>
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              {canShortlist ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleCompare(worker.id, copy.compare.maxToast);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer ${
+                    isCompared
+                      ? 'border-blue-500 bg-sky-50 text-blue-700'
+                      : 'border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {isCompared ? (
+                    <CheckSquare className="h-3.5 w-3.5 text-blue-600" />
+                  ) : (
+                    <Square className="h-3.5 w-3.5 text-slate-500" />
+                  )}
+                  <span>{isCompared ? copy.compare.added : copy.compare.btn}</span>
+                </button>
+              ) : (
+                <span />
+              )}
+
+              <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-blue-700">
+                {copy.workerCard.viewProfile}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </div>
         </div>
       </Card>
     </Link>

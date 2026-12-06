@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -35,6 +35,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { role, setRole, currentWorkerId, toast, clearToast } = useRole();
   const { language, setLanguage } = useStore();
   const copy = tCopy(language);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const navItems =
     role === 'worker'
@@ -196,18 +200,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <CompareBar />
 
-      {/* Desktop Footer */}
-      <footer className="hidden border-t border-slate-200 bg-white py-6 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-sm text-slate-500 lg:px-8">
-          <p className="font-medium text-slate-700">KAAM-SETU — {copy.tagline}</p>
-          <div className="flex items-center gap-5">
-            <Link href="/workers" className="hover:text-blue-600">
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white">
+        <div className="h-1 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#16A34A]" />
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div>
+            <p className="text-base font-extrabold tracking-tight text-white">
+              {copy.brand}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-300">{copy.tagline}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-200">
+            <Link href="/workers" className="hover:text-sky-300">
               {copy.nav.workers}
             </Link>
-            <Link href="/jobs" className="hover:text-blue-600">
+            <Link href="/jobs" className="hover:text-sky-300">
               {copy.nav.jobs}
             </Link>
-            <Link href="/dashboard" className="hover:text-blue-600">
+            <Link href="/dashboard" className="hover:text-sky-300">
               {copy.nav.dashboard}
             </Link>
           </div>
@@ -218,7 +228,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 md:hidden">
         <nav
           aria-label="Mobile navigation"
-          className="flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 p-1.5 shadow-lg backdrop-blur-md"
+          className="flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/95 p-1.5 ks-shadow-lg backdrop-blur-md"
         >
           {navItems.map((item) => {
             const Icon = item.icon;

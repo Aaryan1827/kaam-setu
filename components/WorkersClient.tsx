@@ -90,7 +90,7 @@ export function WorkersClient() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={copy.filters.searchPlaceholder}
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 pr-11 pl-12 text-base text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-sky-100"
+              className="ks-input w-full py-2.5 pr-11 pl-12 text-base ks-shadow-sm"
             />
             {query && (
               <button

@@ -108,7 +108,7 @@ function NewJobContent() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Install 12-way MCB box & inverter backup line"
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                className="ks-input w-full px-4 py-2.5 text-base"
               />
             </div>
 
@@ -124,7 +124,7 @@ function NewJobContent() {
                   id="job-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                  className="ks-input w-full px-4 py-2.5 text-base"
                 >
                   {CITIES.map((c) => (
                     <option key={c} value={c}>
@@ -145,7 +145,7 @@ function NewJobContent() {
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                   placeholder="e.g. Vaishali Nagar"
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                  className="ks-input w-full px-4 py-2.5 text-base"
                 />
               </div>
             </div>
@@ -163,7 +163,7 @@ function NewJobContent() {
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
                   placeholder="₹4,500"
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                  className="ks-input w-full px-4 py-2.5 text-base"
                 />
               </div>
               <div>
@@ -178,7 +178,7 @@ function NewJobContent() {
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   placeholder="2 days"
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                  className="ks-input w-full px-4 py-2.5 text-base"
                 />
               </div>
               <div>
@@ -193,7 +193,7 @@ function NewJobContent() {
                   value={postedBy}
                   onChange={(e) => setPostedBy(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                  className="ks-input w-full px-4 py-2.5 text-base"
                 />
               </div>
             </div>
@@ -223,7 +223,7 @@ function NewJobContent() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the work clearly, or type a few words and click AI Scope Helper..."
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+                className="ks-input w-full px-4 py-2.5 text-base"
               />
             </div>
 

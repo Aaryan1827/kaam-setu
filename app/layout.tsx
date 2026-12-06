@@ -1,10 +1,17 @@
 import type { Metadata } from 'next';
-import { Inter, Noto_Sans_Devanagari } from 'next/font/google';
+import { Inter, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { RoleProvider } from '@/lib/role-context';
 import { CompareProvider } from '@/lib/compare-context';
 import { StoreProvider } from '@/lib/store';
 import { AppShell } from '@/components/AppShell';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${devanagari.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-slate-50 font-sans text-slate-900">
         <RoleProvider>

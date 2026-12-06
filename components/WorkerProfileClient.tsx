@@ -4,10 +4,13 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import {
+  Award,
   Bookmark,
   Calendar,
   CheckSquare,
   Eye,
+  Layers,
+  Lock,
   MapPin,
   MessageSquarePlus,
   Phone,
@@ -41,7 +44,7 @@ const BeforeAfterSlider = dynamic(
 );
 
 export function WorkerProfileClient({ id }: { id: string }) {
-  const { role, currentWorkerId } = useRole();
+  const { role, setRole, currentWorkerId } = useRole();
   const { compareIds, toggleCompare } = useCompare();
   const {
     workers,
@@ -77,7 +80,7 @@ export function WorkerProfileClient({ id }: { id: string }) {
             <h2 className="text-xl font-bold text-slate-900">
               No profile found for {id}
             </h2>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-slate-600">
               This Worker ID may have been cleared from local storage.
             </p>
             <div className="mt-6">
@@ -109,7 +112,7 @@ export function WorkerProfileClient({ id }: { id: string }) {
   const kaamScore = kaamScores[worker.id] ?? computeKaamScore(worker, reviews);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 pb-20 md:pb-8">
       <PageHeader
         title={`${worker.name} · ${worker.id}`}
         subtitle={`${tradeLabel} · ${worker.area}, ${worker.city}`}
@@ -125,6 +128,7 @@ export function WorkerProfileClient({ id }: { id: string }) {
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
+          {/* Left column: Printable QR ID Card & Contact */}
           <div className="space-y-4 lg:col-span-5">
             <WorkerIdCard
               worker={worker}
@@ -133,13 +137,14 @@ export function WorkerProfileClient({ id }: { id: string }) {
 
             <Card className="space-y-3 p-5">
               {isOwner && (
-                <div className="flex items-center justify-between rounded-2xl border border-green-200 bg-green-50 px-4 py-2.5 text-xs font-semibold text-[#16A34A]">
+                <div className="flex items-center justify-between rounded-xl border border-green-200 bg-green-50 px-4 py-2.5 text-xs font-semibold text-[#15803D]">
                   <span>{copy.profile.ownProfileBadge}</span>
                   <Link href="/dashboard" className="underline">
                     {copy.profile.manageOwnProfile}
                   </Link>
                 </div>
               )}
+
               {isOwner || (isCustomer && showContact) ? (
                 <a href={`tel:${worker.phone.replace(/\s+/g, '')}`}>
                   <PrimaryButton type="button">
@@ -153,13 +158,26 @@ export function WorkerProfileClient({ id }: { id: string }) {
                   {copy.profile.showContact} · {maskPhone(worker.phone)}
                 </PrimaryButton>
               ) : (
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs text-slate-600">
-                  <p className="font-mono font-semibold text-slate-800">
+                <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-slate-50 p-4 text-center">
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-700 ks-shadow-sm ring-1 ring-slate-200/80">
+                    <Lock className="h-4 w-4 text-blue-700" />
+                  </span>
+                  <p className="font-mono text-sm font-bold text-slate-800">
                     {maskPhone(worker.phone)}
                   </p>
-                  <p className="mt-1">{copy.profile.contactCustomerOnly}</p>
+                  <p className="text-xs leading-relaxed text-slate-600">
+                    {copy.profile.contactCustomerOnly}
+                  </p>
+                  <PillButton
+                    type="button"
+                    onClick={() => setRole('customer')}
+                    className="w-full justify-center text-xs"
+                  >
+                    Switch to Customer view
+                  </PillButton>
                 </div>
               )}
+
               {canShortlist && (
                 <div className="grid grid-cols-2 gap-2.5">
                   <PillButton
@@ -186,18 +204,19 @@ export function WorkerProfileClient({ id }: { id: string }) {
                     {isCompared ? (
                       <CheckSquare className="h-4 w-4 text-blue-600" />
                     ) : (
-                      <Square className="h-4 w-4 text-slate-400" />
+                      <Square className="h-4 w-4 text-slate-500" />
                     )}
                     {isCompared ? copy.compare.added : copy.compare.btn}
                   </PillButton>
                 </div>
               )}
-              <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3 text-sm">
+
+              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-sm">
                 <span className="flex items-center gap-2 font-medium text-slate-700">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                   Rating: {avgRating} / 5 ({workerReviews.length})
                 </span>
-                <span className="flex items-center gap-1 text-xs font-semibold text-[#16A34A]">
+                <span className="flex items-center gap-1 text-xs font-semibold text-[#15803D]">
                   <ShieldCheck className="h-4 w-4" />
                   {worker.verified ? 'ID Checked' : 'Pending Check'}
                 </span>
@@ -206,47 +225,58 @@ export function WorkerProfileClient({ id }: { id: string }) {
             </Card>
           </div>
 
+          {/* Right column: Bio & Skills, Proof of Work, Reviews */}
           <div className="space-y-6 lg:col-span-7">
             <Card className="p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm font-semibold text-blue-600">
-                  <TradeIcon trade={worker.trade} className="h-4 w-4" />
-                  <span>{tradeLabel}</span>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-blue-700">
+                    <Award className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h2 className="text-lg font-bold text-slate-900">
+                      {copy.profile.skills}
+                    </h2>
+                    <p className="flex items-center gap-1.5 text-xs font-semibold text-blue-700">
+                      <TradeIcon trade={worker.trade} className="h-3.5 w-3.5" />
+                      <span>{tradeLabel}</span>
+                    </p>
+                  </div>
                 </div>
-                <span className="flex items-center gap-1 text-sm text-slate-500">
-                  <MapPin className="h-4 w-4 text-slate-400" />
+                <span className="flex items-center gap-1 text-sm font-medium text-slate-600">
+                  <MapPin className="h-4 w-4 text-slate-500" />
                   {worker.area}, {worker.city}
                 </span>
               </div>
 
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
+              <p className="mt-4 text-base leading-relaxed text-slate-700">
                 {worker.bio}
               </p>
 
-              <div className="mt-5">
-                <p className="mb-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                  {copy.profile.skills}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {worker.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-sky-200 bg-sky-50/70 px-3.5 py-1 text-sm font-medium text-blue-700"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {worker.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-sky-200 bg-sky-50/70 px-3.5 py-1 text-sm font-medium text-blue-700"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </Card>
 
             <Card className="p-6">
-              <h2 className="text-xl font-bold text-slate-900">
-                {copy.profile.beforeAfter}
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-blue-700">
+                  <Layers className="h-4 w-4" />
+                </span>
+                <h2 className="text-xl font-bold text-slate-900">
+                  {copy.profile.beforeAfter}
+                </h2>
+              </div>
 
               {worker.projects.length === 0 ? (
-                <p className="mt-3 text-sm text-slate-500">{copy.profile.noProjects}</p>
+                <p className="mt-3 text-sm text-slate-600">{copy.profile.noProjects}</p>
               ) : (
                 <div className="mt-5 space-y-8">
                   {worker.projects.map((project) => (
@@ -256,11 +286,11 @@ export function WorkerProfileClient({ id }: { id: string }) {
                           <h3 className="text-base font-bold text-slate-900">
                             {project.title}
                           </h3>
-                          <p className="text-xs font-medium text-blue-600">
+                          <p className="text-xs font-semibold text-blue-700">
                             {project.category}
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
                           <Calendar className="h-3.5 w-3.5" />
                           {project.date}
                         </span>
@@ -290,6 +320,69 @@ export function WorkerProfileClient({ id }: { id: string }) {
               onAddReview={addReview}
             />
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Sticky Action Bar */}
+      <div className="fixed inset-x-0 bottom-20 z-30 px-4 md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/95 p-2 ks-shadow-lg backdrop-blur-md">
+          {isOwner || (isCustomer && showContact) ? (
+            <a href={`tel:${worker.phone.replace(/\s+/g, '')}`} className="flex-1">
+              <PrimaryButton type="button" className="py-2 text-sm">
+                <Phone className="h-4 w-4" />
+                {copy.profile.callWorker}
+              </PrimaryButton>
+            </a>
+          ) : isCustomer ? (
+            <PrimaryButton
+              type="button"
+              onClick={() => setShowContact(true)}
+              className="flex-1 py-2 text-sm"
+            >
+              <Eye className="h-4 w-4" />
+              {copy.profile.showContact}
+            </PrimaryButton>
+          ) : (
+            <PillButton
+              type="button"
+              onClick={() => setRole('customer')}
+              className="flex-1 text-xs"
+            >
+              <Lock className="h-3.5 w-3.5 text-blue-700" />
+              Customer view
+            </PillButton>
+          )}
+
+          {canShortlist && (
+            <>
+              <PillButton
+                type="button"
+                aria-label={copy.workerCard.shortlist}
+                onClick={() => toggleShortlist(worker.id)}
+                className="px-3"
+              >
+                <Bookmark
+                  className={`h-4 w-4 ${
+                    isShortlisted ? 'fill-blue-600 text-blue-600' : 'text-slate-600'
+                  }`}
+                />
+              </PillButton>
+              <PillButton
+                type="button"
+                aria-label={copy.compare.btn}
+                onClick={() => toggleCompare(worker.id, copy.compare.maxToast)}
+                className={`px-3 ${
+                  isCompared ? 'border-blue-500 bg-sky-50 text-blue-700' : ''
+                }`}
+              >
+                {isCompared ? (
+                  <CheckSquare className="h-4 w-4 text-blue-600" />
+                ) : (
+                  <Square className="h-4 w-4 text-slate-600" />
+                )}
+              </PillButton>
+            </>
+          )}
         </div>
       </div>
     </div>
