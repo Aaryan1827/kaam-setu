@@ -100,13 +100,13 @@ export function WorkerReviewsSection({
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="Your name (e.g. Priya Sharma)"
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="ks-input px-4 py-2.5 text-sm"
               />
               <select
                 value={rating}
                 onChange={(e) => setRating(Number(e.target.value))}
                 aria-label="Rating"
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="ks-input px-4 py-2.5 text-sm"
               >
                 <option value={5}>5 Stars — Excellent</option>
                 <option value={4}>4 Stars — Good</option>
@@ -118,7 +118,7 @@ export function WorkerReviewsSection({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Share how the work quality and punctuality were..."
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-sm"
             />
             <PrimaryButton type="submit">
               {submitted ? 'Review Added!' : copy.profile.addReview}

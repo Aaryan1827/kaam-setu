@@ -226,13 +226,13 @@ export function WorkerDashboard() {
                 value={projectTitle}
                 onChange={(e) => setProjectTitle(e.target.value)}
                 placeholder="Project title (e.g. Kitchen Tiling)"
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="ks-input px-4 py-2.5 text-sm"
               />
               <input
                 value={projectCategory}
                 onChange={(e) => setProjectCategory(e.target.value)}
                 placeholder="Category (e.g. Flooring)"
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="ks-input px-4 py-2.5 text-sm"
               />
             </div>
             <textarea
@@ -240,7 +240,7 @@ export function WorkerDashboard() {
               value={projectDesc}
               onChange={(e) => setProjectDesc(e.target.value)}
               placeholder="What problem did you fix and what tools/materials were used?"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-sm"
             />
             <PrimaryButton type="submit">
               {projectAdded ? 'Added to Portfolio!' : copy.dashboard.addProject}

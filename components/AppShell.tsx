@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
@@ -35,6 +35,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { role, setRole, currentWorkerId, toast, clearToast } = useRole();
   const { language, setLanguage } = useStore();
   const copy = tCopy(language);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const navItems =
     role === 'worker'
@@ -218,7 +222,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 md:hidden">
         <nav
           aria-label="Mobile navigation"
-          className="flex items-center gap-1 rounded-full border border-slate-200/90 bg-white/95 p-1.5 shadow-lg backdrop-blur-md"
+          className="flex items-center gap-1 rounded-full border border-slate-200/80 bg-white/95 p-1.5 ks-shadow-lg backdrop-blur-md"
         >
           {navItems.map((item) => {
             const Icon = item.icon;

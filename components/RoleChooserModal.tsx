@@ -24,7 +24,7 @@ export function RoleChooserModal() {
       aria-labelledby="role-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-sm"
     >
-      <Card className="w-full max-w-xl overflow-hidden border-slate-200 bg-white shadow-xl">
+      <Card className="w-full max-w-xl overflow-hidden bg-white ks-shadow-lg">
         <div className="bg-gradient-to-b from-sky-100 via-white to-white px-6 pt-6 pb-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -78,7 +78,7 @@ export function RoleChooserModal() {
           <button
             type="button"
             onClick={() => chooseRole('worker')}
-            className="group flex flex-col items-start rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md cursor-pointer"
+            className="group flex flex-col items-start ks-card ks-card-interactive p-5 text-left hover:border-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-50 text-[#16A34A] transition-colors group-hover:bg-[#16A34A] group-hover:text-white">
               <HardHat className="h-6 w-6" />
@@ -94,7 +94,7 @@ export function RoleChooserModal() {
           <button
             type="button"
             onClick={() => chooseRole('customer')}
-            className="group flex flex-col items-start rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md cursor-pointer"
+            className="group flex flex-col items-start ks-card ks-card-interactive p-5 text-left hover:border-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 cursor-pointer"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
               <Briefcase className="h-6 w-6" />

@@ -154,7 +154,7 @@ export function VoiceCaptureCard({
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             placeholder={copy.onboard.typeFallbackPlaceholder}
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+            className="ks-input w-full px-4 py-3 text-base"
           />
           <PrimaryButton
             type="button"

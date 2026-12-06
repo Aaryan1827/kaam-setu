@@ -30,7 +30,7 @@ export function CompareBar() {
 
   return (
     <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 md:bottom-5">
-      <div className="flex w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-slate-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-md">
+      <div className="flex w-full max-w-2xl items-center justify-between gap-3 rounded-full border border-slate-200/80 bg-white/95 px-4 py-2.5 ks-shadow-lg backdrop-blur-md">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex -space-x-2">
             {selectedWorkers.map((w) => (

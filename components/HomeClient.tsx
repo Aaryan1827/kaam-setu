@@ -116,14 +116,11 @@ export function HomeClient() {
                   { value: `${CITIES.length}`, label: copy.stats.cities },
                   { value: `${jobs.length}`, label: copy.stats.jobs },
                 ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 shadow-sm"
-                  >
+                  <div key={stat.label} className="ks-card px-4 py-3">
                     <p className="text-xl font-extrabold text-slate-900">
                       {stat.value}
                     </p>
-                    <p className="text-xs font-medium text-slate-500">{stat.label}</p>
+                    <p className="text-xs font-medium text-slate-600">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -206,17 +203,20 @@ export function HomeClient() {
       </section>
 
       {/* Trade Icon Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <p className="text-xs font-bold tracking-widest text-blue-700 uppercase">
+              {copy.stats.trades}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
               {copy.sections.tradesTitle}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">{copy.sections.tradesSub}</p>
+            <p className="mt-1 text-sm text-slate-600">{copy.sections.tradesSub}</p>
           </div>
           <Link
             href="/workers"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline"
           >
             {copy.sections.viewAll}
             <ArrowRight className="h-4 w-4" />
@@ -227,17 +227,20 @@ export function HomeClient() {
       </section>
 
       {/* Featured Workers */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <p className="text-xs font-bold tracking-widest text-blue-700 uppercase">
+              {copy.nav.workers}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
               {copy.sections.featuredTitle}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">{copy.sections.featuredSub}</p>
+            <p className="mt-1 text-sm text-slate-600">{copy.sections.featuredSub}</p>
           </div>
           <Link
             href="/workers"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:underline"
           >
             {copy.sections.viewAll}
             <ArrowRight className="h-4 w-4" />
@@ -252,10 +255,15 @@ export function HomeClient() {
       </section>
 
       {/* How It Works */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 className="mb-6 text-2xl font-bold tracking-tight text-slate-900">
-          {copy.sections.howTitle}
-        </h2>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+        <div className="mb-6">
+          <p className="text-xs font-bold tracking-widest text-blue-700 uppercase">
+            {copy.brand}
+          </p>
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+            {copy.sections.howTitle}
+          </h2>
+        </div>
         <div className="grid gap-4 md:grid-cols-3">
           {[
             {
@@ -284,7 +292,7 @@ export function HomeClient() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-50 text-blue-600">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="font-mono text-sm font-bold text-slate-300">
+                  <span className="font-mono text-sm font-bold text-slate-500">
                     {item.step}
                   </span>
                 </div>

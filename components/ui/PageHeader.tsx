@@ -21,7 +21,7 @@ export function PageHeader({
   const router = useRouter();
 
   return (
-    <header className="border-b border-slate-200/70 bg-gradient-to-b from-sky-100 via-white to-white">
+    <header className="border-b border-slate-200/80 bg-gradient-to-b from-sky-100/80 via-sky-50/40 to-white">
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
           {backHref ? (
@@ -39,7 +39,7 @@ export function PageHeader({
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-0.5 truncate text-xs text-slate-500 sm:text-sm">
+              <p className="mt-0.5 truncate text-xs text-slate-600 sm:text-sm">
                 {subtitle}
               </p>
             )}

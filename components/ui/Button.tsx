@@ -5,6 +5,9 @@ interface PrimaryButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   fullWidth?: boolean;
 }
 
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]/60 focus-visible:ring-offset-2';
+
 export function PrimaryButton({
   children,
   className = '',
@@ -15,7 +18,7 @@ export function PrimaryButton({
     <button
       className={`${
         fullWidth ? 'w-full' : 'inline-flex'
-      } items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-5 py-3.5 text-base font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.55)] transition-all duration-200 hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${className}`}
+      } min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-5 py-2.5 text-base font-semibold text-white ks-shadow-md transition-all duration-150 hover:brightness-105 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${FOCUS_RING} ${className}`}
       {...props}
     >
       {children}
@@ -35,14 +38,14 @@ export function PillButton({
 }: PillButtonProps) {
   const styles =
     variant === 'primary'
-      ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8] text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)] hover:brightness-105'
+      ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8] text-white ks-shadow-md hover:brightness-105'
       : variant === 'ghost'
         ? 'bg-transparent text-slate-600 hover:bg-slate-100'
-        : 'border border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-slate-50';
+        : 'border border-slate-200/80 bg-white text-slate-800 ks-shadow-sm hover:bg-slate-50';
 
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-150 cursor-pointer disabled:opacity-60 ${styles} ${className}`}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${FOCUS_RING} ${styles} ${className}`}
       {...props}
     >
       {children}
@@ -62,7 +65,7 @@ export function IconSquareButton({
   className = '',
   ...props
 }: IconSquareButtonProps) {
-  const base = `inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:shadow-md cursor-pointer ${className}`;
+  const base = `inline-flex h-11 w-11 min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 ks-shadow-sm transition-all duration-150 hover:bg-slate-50 hover:ks-shadow-md active:scale-[0.98] cursor-pointer ${FOCUS_RING} ${className}`;
   if (href) {
     return (
       <Link href={href} aria-label={label} className={base}>

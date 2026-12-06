@@ -109,7 +109,7 @@ export function OnboardConfirmForm({
               value={values.name}
               onChange={(e) => onChange({ ...values, name: e.target.value })}
               placeholder="e.g. Rakesh Vishwakarma"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
 
@@ -125,7 +125,7 @@ export function OnboardConfirmForm({
               value={values.nameLocal}
               onChange={(e) => onChange({ ...values, nameLocal: e.target.value })}
               placeholder="e.g. राकेश विश्वकर्मा"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
         </div>
@@ -178,7 +178,7 @@ export function OnboardConfirmForm({
               list="city-suggestions"
               value={values.city}
               onChange={(e) => onChange({ ...values, city: e.target.value })}
-              className="w-full rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-3.5 py-2.5 text-base"
             />
             <datalist id="city-suggestions">
               {CITIES.map((c) => (
@@ -198,7 +198,7 @@ export function OnboardConfirmForm({
               value={values.area}
               onChange={(e) => onChange({ ...values, area: e.target.value })}
               placeholder="e.g. Mansarovar"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
           <div>
@@ -217,7 +217,7 @@ export function OnboardConfirmForm({
               onChange={(e) =>
                 onChange({ ...values, experienceYears: Number(e.target.value) })
               }
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
         </div>
@@ -236,7 +236,7 @@ export function OnboardConfirmForm({
               value={values.phone}
               onChange={(e) => onChange({ ...values, phone: e.target.value })}
               placeholder="+91 98110 22334"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
           <div>
@@ -251,7 +251,7 @@ export function OnboardConfirmForm({
               value={values.dailyRate}
               onChange={(e) => onChange({ ...values, dailyRate: e.target.value })}
               placeholder="₹850 / day"
-              className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-500"
+              className="ks-input w-full px-4 py-2.5 text-base"
             />
           </div>
         </div>
@@ -282,7 +282,7 @@ export function OnboardConfirmForm({
               value={customSkill}
               onChange={(e) => setCustomSkill(e.target.value)}
               placeholder="Add custom skill..."
-              className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="ks-input flex-1 px-4 py-2.5 text-sm"
             />
             <PillButton type="button" onClick={addCustomSkill}>
               Add
