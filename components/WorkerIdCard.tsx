@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useSyncExternalStore } from 'react';
-import { QRCodeSVG } from 'qrcode.react';
+import dynamic from 'next/dynamic';
 import { MapPin, Phone, Printer, Share2, Check } from 'lucide-react';
 import type { Worker } from '@/types';
 import { useStore } from '@/lib/store';
@@ -15,6 +15,16 @@ import {
   VerifiedBadge,
   WorkerIdBadge,
 } from '@/components/ui/Badges';
+
+const QrCodeBox = dynamic(
+  () => import('@/components/QrCodeBox').then((m) => m.QrCodeBox),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="skeleton-shimmer h-[84px] w-[84px] rounded-xl" />
+    ),
+  }
+);
 
 export function WorkerIdCard({
   worker,
@@ -122,7 +132,7 @@ export function WorkerIdCard({
             </div>
 
             <div className="shrink-0 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-              <QRCodeSVG
+              <QrCodeBox
                 value={profileUrl}
                 size={84}
                 bgColor="#FFFFFF"

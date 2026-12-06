@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import {
   AlertCircle,
@@ -17,8 +19,16 @@ import {
 import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
 import { tCopy } from '@/data/i18n';
-import { RoleChooserModal } from '@/components/RoleChooserModal';
-import { CompareBar } from '@/components/CompareBar';
+
+const RoleChooserModal = dynamic(
+  () => import('@/components/RoleChooserModal').then((m) => m.RoleChooserModal),
+  { ssr: false }
+);
+
+const CompareBar = dynamic(
+  () => import('@/components/CompareBar').then((m) => m.CompareBar),
+  { ssr: false }
+);
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -93,9 +103,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <nav className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <img
+            <Image
               src="/logo.jpg"
               alt="KAAM-SETU"
+              width={54}
+              height={40}
+              sizes="54px"
+              priority
               className="h-10 w-auto rounded-xl object-contain"
             />
             <div className="leading-tight">

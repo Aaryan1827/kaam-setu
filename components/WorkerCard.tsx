@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { memo } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Bookmark, CheckSquare, MapPin, Square, Star } from 'lucide-react';
 import type { Worker } from '@/types';
@@ -20,16 +20,22 @@ import {
 import { KaamScoreBadge } from '@/components/KaamScoreBadge';
 import { TradeIcon } from '@/components/TradeIcon';
 
-export function WorkerCard({ worker }: { worker: Worker }) {
+export const WorkerCard = memo(function WorkerCard({ worker }: { worker: Worker }) {
   const { role } = useRole();
   const { compareIds, toggleCompare } = useCompare();
-  const { language, reviews, shortlistedWorkerIds, toggleShortlist } = useStore();
+  const {
+    language,
+    reviews,
+    kaamScores,
+    shortlistedWorkerIds,
+    toggleShortlist,
+  } = useStore();
   const copy = tCopy(language);
   const tradeLabel = getTradeLabel(worker.trade, language);
   const isShortlisted = shortlistedWorkerIds.includes(worker.id);
   const canShortlist = can(role, 'shortlistWorker');
   const isCompared = compareIds.includes(worker.id);
-  const kaamScore = computeKaamScore(worker, reviews);
+  const kaamScore = kaamScores[worker.id] ?? computeKaamScore(worker, reviews);
   const workerReviews = reviews.filter((r) => r.workerId === worker.id);
   const avgRating =
     workerReviews.length > 0
@@ -47,6 +53,8 @@ export function WorkerCard({ worker }: { worker: Worker }) {
             <img
               src={worker.photo}
               alt={worker.name}
+              width={64}
+              height={64}
               className="h-16 w-16 shrink-0 rounded-2xl border border-slate-200 bg-sky-50 object-cover"
             />
             <div className="min-w-0 flex-1">
@@ -175,4 +183,4 @@ export function WorkerCard({ worker }: { worker: Worker }) {
       </Card>
     </Link>
   );
-}
+});

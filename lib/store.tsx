@@ -1,17 +1,19 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import initialWorkers from '@/data/workers.json';
 import initialJobs from '@/data/jobs.json';
 import initialReviews from '@/data/reviews.json';
 import { useRole } from '@/lib/role-context';
 import { can, canEditProfile } from '@/lib/permissions';
+import { computeKaamScore, type KaamScoreResult } from '@/lib/kaamScore';
 import type { Job, Language, Project, Review, Worker } from '@/types';
 
 interface StoreState {
   workers: Worker[];
   jobs: Job[];
   reviews: Review[];
+  kaamScores: Record<string, KaamScoreResult>;
   language: Language;
   customerName: string;
   shortlistedWorkerIds: string[];
@@ -232,12 +234,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const kaamScores = useMemo(() => {
+    const map: Record<string, KaamScoreResult> = {};
+    for (const worker of workers) {
+      map[worker.id] = computeKaamScore(worker, reviews);
+    }
+    return map;
+  }, [workers, reviews]);
+
   return (
     <StoreContext.Provider
       value={{
         workers,
         jobs,
         reviews,
+        kaamScores,
         language,
         customerName: 'Meera Nair',
         shortlistedWorkerIds,

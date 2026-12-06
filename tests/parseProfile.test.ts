@@ -92,6 +92,19 @@ describe('rate limiter', () => {
     // Resets after 60s window
     expect(limiter.isRateLimited('1.2.3.4', t0 + 60_000)).toBe(false);
   });
+
+  it('cleans up expired entries when maxEntries is reached', () => {
+    const limiter = createRateLimiter(10, 60_000, 3);
+    const t0 = 1_000_000;
+    limiter.isRateLimited('ip-1', t0);
+    limiter.isRateLimited('ip-2', t0);
+    limiter.isRateLimited('ip-3', t0);
+    expect(limiter.size()).toBe(3);
+
+    // After window expires, adding ip-4 prunes expired ip-1/2/3
+    limiter.isRateLimited('ip-4', t0 + 60_001);
+    expect(limiter.size()).toBe(1);
+  });
 });
 
 describe('POST /api/parse-profile (mocked Gemini)', () => {

@@ -34,6 +34,20 @@ body {
   animation: shimmer 1.6s infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-ping,
+  .animate-spin {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media print {
   body * {
     visibility: hidden;

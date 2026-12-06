@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { Briefcase, HardHat } from 'lucide-react';
 import { useRole } from '@/lib/role-context';
 import { useStore } from '@/lib/store';
@@ -27,9 +28,12 @@ export function RoleChooserModal() {
         <div className="bg-gradient-to-b from-sky-100 via-white to-white px-6 pt-6 pb-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <img
+              <Image
                 src="/logo.jpg"
                 alt="KAAM-SETU"
+                width={54}
+                height={40}
+                sizes="54px"
                 className="h-10 w-auto rounded-xl object-contain"
               />
               <span className="text-base font-extrabold tracking-tight text-slate-900">

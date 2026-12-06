@@ -155,7 +155,10 @@ export async function POST(request: NextRequest) {
     if (!validated.success) {
       throw new Error(validated.error.issues[0]?.message || 'Schema mismatch');
     }
-    return NextResponse.json(validated.data, { status: 200 });
+    return NextResponse.json(validated.data, {
+      status: 200,
+      headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' },
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Output validation failed';
     console.error(`[parse-profile] output_validation: ${msg}`);

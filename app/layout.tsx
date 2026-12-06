@@ -8,12 +8,14 @@ import { AppShell } from '@/components/AppShell';
 
 const inter = Inter({
   subsets: ['latin'],
+  display: 'swap',
   variable: '--font-inter',
 });
 
 const devanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari'],
   weight: ['400', '500', '600', '700'],
+  display: 'swap',
   variable: '--font-devanagari',
 });
 

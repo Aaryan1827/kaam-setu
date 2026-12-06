@@ -54,13 +54,36 @@ export const ParsedProfileSchema = z.object({
   language: z.preprocess(nullToEmptyString, z.string().max(20)),
 });
 
-export function createRateLimiter(maxRequests = 10, windowMs = 60_000) {
+export function createRateLimiter(
+  maxRequests = 10,
+  windowMs = 60_000,
+  maxEntries = 1000
+) {
   const store = new Map<string, { count: number; resetAt: number }>();
+
+  function prune(now: number) {
+    for (const [key, entry] of store.entries()) {
+      if (now >= entry.resetAt) {
+        store.delete(key);
+      }
+    }
+    while (store.size >= maxEntries) {
+      const oldestKey = store.keys().next().value;
+      if (oldestKey === undefined) break;
+      store.delete(oldestKey);
+    }
+  }
 
   return {
     isRateLimited(ip: string, now = Date.now()): boolean {
       const entry = store.get(ip);
       if (!entry || now >= entry.resetAt) {
+        if (entry) {
+          store.delete(ip);
+        }
+        if (store.size >= maxEntries) {
+          prune(now);
+        }
         store.set(ip, { count: 1, resetAt: now + windowMs });
         return false;
       }
@@ -69,6 +92,9 @@ export function createRateLimiter(maxRequests = 10, windowMs = 60_000) {
       }
       entry.count += 1;
       return false;
+    },
+    size(): number {
+      return store.size;
     },
     reset(): void {
       store.clear();
